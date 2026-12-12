@@ -3,13 +3,12 @@ import { Check, Copy, Instagram, Linkedin, Mail, Send, ArrowUpRight, GraduationC
 import {
   ARTIST_PROFILE,
   ARTISTIC_JOURNEY_HIGHLIGHTS,
-  BRANDING_AND_DESIGN_ITEMS,
   CREATIVE_PROCESS_STEPS,
   EDUCATION_CREDENTIALS,
   PORTFOLIO_NAV_LANDMARKS,
   TOOL_WORKFLOW_GROUPS,
 } from '../data/creativeData';
-import { CustomArtworkPlate, EditorialImage, PetalsStudioLogo } from './ArtworkPlates';
+import { EditorialImage } from './ArtworkPlates';
 
 export const ProcessAndToolsSections: React.FC = () => (
   <>
@@ -97,68 +96,6 @@ export const ProcessAndToolsSections: React.FC = () => (
       </div>
     </section>
   </>
-);
-
-export const BrandingSection: React.FC = () => (
-  <section id="branding-design" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
-    <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
-        <div>
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
-            My Projects · Branding &amp; Visual Design
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
-            VISUAL IDENTITY — Branding &amp; Creative Design
-          </h2>
-        </div>
-        <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
-          Studio branding, Indian ethnic fashion direction, original watercolor creator assets, and graphic design
-          experiments.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {BRANDING_AND_DESIGN_ITEMS.map((item) => (
-          <article
-            key={item.id}
-            className="rounded-2xl overflow-hidden floating-card grid grid-cols-1 sm:grid-cols-12"
-          >
-            <div className="sm:col-span-5 min-h-[180px] sm:min-h-full overflow-hidden bg-white flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[#181B19]/8">
-              {item.id === 'brand-petals' ? (
-                <div className="p-5 flex flex-col items-center justify-center">
-                  <PetalsStudioLogo size="md" />
-                  <div className="mt-3 flex items-center gap-2" aria-label="PETALS Brand Color Palette">
-                    {['#FFFFFF', '#F7F7F5', '#5F7367', '#11241C', '#B46B43'].map((hex) => (
-                      <span
-                        key={hex}
-                        className="w-4 h-4 rounded-full border border-[#181B19]/15"
-                        style={{ backgroundColor: hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <CustomArtworkPlate variant={item.plateVariant} title={item.title} />
-              )}
-            </div>
-
-            <div className="sm:col-span-7 p-5 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-medium text-[#93512E]">{item.kicker}</p>
-                <h3 className="font-display text-2xl font-medium text-[#11241C] mt-0.5">{item.title}</h3>
-                <p className="text-base font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
-                <p className="mt-2.5 text-base md:text-[17px] leading-[1.65] text-[#4E544F]">{item.description}</p>
-              </div>
-
-              <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-base text-[#181B19]">
-                {item.deliverables.join(' · ')}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
 );
 
 export const EducationArtisticContactSections: React.FC = () => {

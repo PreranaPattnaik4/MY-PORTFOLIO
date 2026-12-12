@@ -136,14 +136,54 @@ export const CustomArtworkPlate: React.FC<{
 
     case 'alora':
       return (
-        <div className={`relative w-full h-full overflow-hidden bg-[#E8EEE9] flex items-center justify-center p-6 ${className}`}>
+        <div className={`relative w-full h-full overflow-hidden bg-[#E5F0EE] flex items-center justify-center p-6 ${className}`}>
           <svg viewBox="0 0 440 440" className="w-full h-full max-h-[340px]" fill="none" aria-hidden="true">
-            <circle cx="220" cy="200" r="136" fill="#1B372B" fillOpacity="0.08" stroke="#5F7367" strokeOpacity="0.4" />
-            <path d="M120 270 Q220 185 320 270" stroke="#5F7367" strokeWidth="1.5" />
-            <path d="M220 115 C195 160, 195 210, 220 265 C245 210, 245 160, 220 115Z" fill="#738C82" fillOpacity="0.26" stroke="#11241C" strokeOpacity="0.55" />
-            <circle cx="220" cy="145" r="14" fill="#B46B43" fillOpacity="0.6" />
+            <circle cx="220" cy="195" r="136" fill="#5A9E96" fillOpacity="0.14" stroke="#5A9E96" strokeOpacity="0.45" />
+            <path d="M95 255 Q160 220 220 255 T345 255" stroke="#5A9E96" strokeWidth="1.6" />
+            <path d="M115 280 Q170 252 220 280 T325 280" stroke="#93512E" strokeOpacity="0.45" strokeWidth="1.3" />
+            <path d="M220 110 C196 155, 198 205, 220 255 C242 205, 244 155, 220 110Z" fill="#5A9E96" fillOpacity="0.28" stroke="#11241C" strokeOpacity="0.55" />
+            <circle cx="220" cy="145" r="15" fill="#F2C6BD" fillOpacity="0.75" stroke="#93512E" strokeOpacity="0.6" />
             <text x="220" y="390" textAnchor="middle" fill="#11241C" fontSize="10" letterSpacing="3">
-              ALORA · MOONMIST REFERENCE SHEET
+              ALORA · THE LITTLE MERMAID
+            </text>
+          </svg>
+        </div>
+      );
+
+    case 'dottie':
+      return (
+        <div className={`relative w-full h-full overflow-hidden bg-[#FAF4EB] flex items-center justify-center p-6 ${className}`}>
+          <svg viewBox="0 0 440 440" className="w-full h-full max-h-[340px]" fill="none" aria-hidden="true">
+            <circle cx="220" cy="195" r="138" fill="#F2D7A4" fillOpacity="0.24" />
+            {/* Dottie Pencil centerpiece */}
+            <rect x="204" y="110" width="32" height="165" rx="4" fill="#F4C768" stroke="#11241C" strokeWidth="1.5" />
+            <polygon points="204,110 236,110 220,76" fill="#F5DFC4" stroke="#11241C" strokeWidth="1.5" />
+            <polygon points="215,87 225,87 220,76" fill="#181B19" />
+            <rect x="204" y="260" width="32" height="18" rx="3" fill="#E8939A" stroke="#11241C" strokeWidth="1.4" />
+            {/* 4 Crayon companions: Berry Pink, Bun Black, Bloo Blue, Sunny Yellow */}
+            <rect x="114" y="168" width="22" height="106" rx="4" fill="#D96B8A" fillOpacity="0.85" stroke="#11241C" strokeOpacity="0.6" />
+            <rect x="152" y="152" width="22" height="122" rx="4" fill="#2E3230" fillOpacity="0.88" stroke="#11241C" strokeOpacity="0.6" />
+            <rect x="266" y="152" width="22" height="122" rx="4" fill="#4A86B8" fillOpacity="0.85" stroke="#11241C" strokeOpacity="0.6" />
+            <rect x="304" y="168" width="22" height="106" rx="4" fill="#F0C04E" fillOpacity="0.88" stroke="#11241C" strokeOpacity="0.6" />
+            <text x="220" y="390" textAnchor="middle" fill="#93512E" fontSize="10" letterSpacing="3">
+              DOTTIE PENCIL &amp; THE CRAYONS
+            </text>
+          </svg>
+        </div>
+      );
+
+    case 'pip':
+      return (
+        <div className={`relative w-full h-full overflow-hidden bg-[#F5EFE6] flex items-center justify-center p-6 ${className}`}>
+          <svg viewBox="0 0 440 440" className="w-full h-full max-h-[340px]" fill="none" aria-hidden="true">
+            <circle cx="220" cy="198" r="136" fill="#E4ECE4" fillOpacity="0.68" />
+            <circle cx="220" cy="186" r="64" fill="#D47A42" fillOpacity="0.34" stroke="#93512E" strokeWidth="1.6" />
+            <path d="M262 215 C318 205, 326 128, 278 106 C250 96, 238 135, 256 168" fill="#D47A42" fillOpacity="0.28" stroke="#93512E" strokeWidth="1.6" />
+            <ellipse cx="220" cy="216" rx="34" ry="26" fill="#FAF5EA" fillOpacity="0.85" />
+            <path d="M194 218 Q220 236 246 218" stroke="#2B241F" strokeWidth="1.5" />
+            <ellipse cx="220" cy="236" rx="8" ry="10" fill="#7A4B2A" stroke="#2B241F" strokeWidth="1.2" />
+            <text x="220" y="390" textAnchor="middle" fill="#5F7367" fontSize="10" letterSpacing="3">
+              PIP · WOODLAND SQUIRREL COMPANION
             </text>
           </svg>
         </div>

@@ -22,7 +22,9 @@ export type PlateVariant =
   | 'storybook_spread'
   | 'kindness'
   | 'creativity_book'
-  | 'affirmations';
+  | 'affirmations'
+  | 'dottie'
+  | 'pip';
 
 export interface OriginalCharacter {
   id: string;
@@ -53,16 +55,34 @@ export interface StorybookItem {
   productionShowcase: string[];
 }
 
-export interface GalleryWork {
+export type ProjectFilterGroup =
+  | 'All Projects'
+  | 'Fantasy Universes'
+  | "Children's Books & Stories"
+  | 'Character & Video';
+
+export interface OriginalCreativeProject {
   id: string;
+  number: string;
   title: string;
-  collection: string;
-  series: string;
-  technique: string;
-  aspect: 'portrait' | 'landscape' | 'square';
+  category: string;
+  filterGroup: Exclude<ProjectFilterGroup, 'All Projects'>;
+  creativeFocus: string;
+  summary: string[];
+  creativeVision?: string;
+  characterSections?: {
+    heading: string;
+    description?: string;
+    details: string[];
+  }[];
+  creativeDevelopment: string[];
+  aiAssistedWorkflow: string[];
+  plannedOutputs?: string[];
+  portfolioPresentation: string;
+  creativeSkills: string;
+  projectStatus?: string;
   imageUrl?: string;
   plateVariant: PlateVariant;
-  notes: string;
 }
 
 export interface VideoCategoryProject {
@@ -132,11 +152,11 @@ export const ARTISTIC_JOURNEY_HIGHLIGHTS = [
     note: 'Crafting emotionally resonant storybooks, character designs, and hand-drawn illustrations that bring magical worlds to life.',
   },
   {
-    title: 'Traditional Folk & Cultural Expression',
-    medium: 'Pattachitra-Inspired Storytelling & Mineral Tones',
-    imageUrl: '/src/assets/images/panchatantra_pattachitra_1797059165591.jpg',
-    plateVariant: 'panchatantra' as PlateVariant,
-    note: 'Drawing inspiration from heritage linework, ornamental borders, and rhythmic narrative panels.',
+    title: 'Botanical & Floral Watercolors',
+    medium: 'Cold-Press Botanical Studies · @petals.illustrations',
+    imageUrl: '/src/assets/images/petals_botanical_watercolor_1797059165370.jpg',
+    plateVariant: 'botanical' as PlateVariant,
+    note: 'Exploring organic water blooms, delicate blush-ivory petals, and soothing botanical composition.',
   },
   {
     title: 'Watercolor & Gouache Visual Experiments',
@@ -166,194 +186,209 @@ export const PETALS_STUDIO_DATA = {
 
 export const FANTASY_UNIVERSES = [
   {
-    id: 'rosebella-saga',
-    index: 'A',
-    title: 'RoseBella – The Crystal Rose Saga',
-    featuredStory: 'Crystal Rose – The Crystal Rose: Beneath the Whispering Waves',
-    subtitle: 'Original Interconnected Underwater Fantasy Universe',
+    id: 'crystal-rose-saga',
+    index: '01',
+    title: 'The Crystal Rose Saga',
+    featuredStory: 'Key Characters: RoseBella · Lumina · Vespera',
+    subtitle: 'Original Fantasy Storytelling Universe',
     imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
     plateVariant: 'rosebella' as PlateVariant,
     overview:
-      'An interconnected original fantasy saga set across luminous underwater kingdoms, centering on RoseBella and the mystery of the Crystal Rose beneath the whispering waves.',
+      'An interconnected fantasy universe exploring mermaids, magical kingdoms, family relationships, forgotten memories, ancient magic, mysteries, emotional conflicts and redemption.',
     creativeElements: [
-      'Mermaid characters and aquatic royal lineages',
-      'Magical underwater kingdoms and luminous coral sanctuaries',
-      'Family relationships and unspoken bonds',
-      'Forgotten memories and ancient underwater magic',
-      'Mysteries, emotional conflicts, and redemption arcs',
-      'Interconnected long-form worldbuilding and visual lore',
+      'Fantasy universe and story-world development',
+      'Character concepts and visual identity',
+      'Magical kingdom and environment exploration',
+      'Character-led visual storytelling',
+      'Fantasy illustrations and scene development',
+      'Visual continuity across interconnected stories',
     ],
   },
   {
     id: 'moonlight-veils-moonmist',
-    index: 'B',
-    title: 'Moonlight Veils – The MoonMist Series',
-    featuredStory: 'Original Fantasy Storytelling Universe under PETALS Creative Studio',
-    subtitle: 'Twilight Botanical Worldbuilding & Cinematic Visual Exploration',
+    index: '02',
+    title: 'Moonlight Veils: The MoonMist Series',
+    featuredStory: 'Developed under PETALS Creative Studio',
+    subtitle: 'Original Fantasy Universe',
     imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
     plateVariant: 'moonmist' as PlateVariant,
     overview:
-      'An atmospheric fantasy realm shaped under PETALS Creative Studio—blending nocturnal silver mist, botanical lore, original characters, and painterly cinematic visual development.',
+      'Explores imaginative fantasy storytelling through atmospheric visual environments, distinctive character concepts and illustrated story worlds.',
     creativeElements: [
-      'Enchanted twilight worldbuilding and silver-mist canopies',
-      'Original fantasy characters including Lunaria and Alora',
-      'Illustrated episodic storytelling and lore keys',
-      'Character costume, lantern, and veil look-development',
-      'Cinematic lighting studies and motion concept explorations',
-      'Consistent watercolor-and-gouache fantasy aesthetic',
+      'Fantasy world and concept development',
+      'Character visual development',
+      'Atmospheric environment design',
+      'Story-inspired illustration',
+      'Colour palette and mood exploration',
+      'Visual consistency across a fantasy series',
+    ],
+  },
+  {
+    id: 'aura-starberry-skies',
+    index: '07',
+    title: "Aura's Magical Journey in Starberry Skies",
+    featuredStory: 'Original Children’s Fantasy Universe · Teaser',
+    subtitle: 'Whimsical Worldbuilding & Animated Storytelling',
+    plateVariant: 'aura' as PlateVariant,
+    overview:
+      'A whimsical fantasy world where candy cottages, floating clouds, magical friends and heartwarming adventures come to life—created to inspire wonder and imagination.',
+    creativeElements: [
+      'Whimsical fantasy worldbuilding',
+      'Character and story development',
+      'Candy-inspired fantasy environments',
+      'Floating cloud and magical landscape concepts',
+      'Original illustrated storybooks & fantasy art',
+      'Teaser and animated storytelling exploration',
     ],
   },
 ];
 
 export const ORIGINAL_CHARACTERS: OriginalCharacter[] = [
   {
-    id: 'char-lunaria',
-    name: 'Lunaria',
-    universe: 'MoonMist Series',
-    role: 'Celestial Keeper & Luminous Guide',
-    palette: ['#DCE6E2', '#1B372B', '#D9C3A3'],
-    imageUrl: '/src/assets/images/gallery_fantasy_character_1797057871814.jpg',
-    plateVariant: 'moonlight',
-    personality: 'Serene, observant, deeply attuned to nocturnal rhythms and forgotten echoes of the forest.',
-    visualIdentity: 'Silvery-luminous hair catching moonlight, calm poised gaze, surrounded by drifting starlight motes.',
-    costumeAndAccessories: 'Translucent moonlight veil drapery layered over sage-botanical embroidered robes with a warm copper sanctuary lantern.',
-    expressionsAndPoses: 'Quiet contemplative stillness, gentle lantern-bearing posture, serene watchful expressions.',
-    consistencyNotes: 'Preserve flowing translucent veil layers, botanical filigree patterns, and warm copper lantern focal contrast.',
-  },
-  {
     id: 'char-rosebella',
     name: 'RoseBella',
-    universe: 'The Crystal Rose Saga',
-    role: 'Protagonist of Beneath the Whispering Waves',
+    universe: 'Project 01 · The Crystal Rose Saga',
+    role: 'Key Character — The Crystal Rose Saga',
     palette: ['#5A9E96', '#F3D1C9', '#FAF8F4'],
     imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
     plateVariant: 'rosebella',
-    personality: 'Compassionate, resilient, guided by emotional truth while uncovering forgotten memories and ancient ocean magic.',
-    visualIdentity: 'Ethereal mermaid presence rendered in seafoam-emerald washes and soft luminous rose highlights.',
-    costumeAndAccessories: 'Crystal rose emblem, sea-pearl accents, iridescent fin drapery moving naturally in underwater currents.',
-    expressionsAndPoses: 'Graceful buoyant swimming silhouettes, tender reflective glances toward the Crystal Rose relic.',
-    consistencyNotes: 'Maintain watercolor-gouache underwater translucency and delicate crystal-rose glow motif.',
-  },
-  {
-    id: 'char-flora',
-    name: 'Flora',
-    universe: 'Flora: Whispers in the Wind',
-    role: 'Botanical Storyteller',
-    palette: ['#6F8A75', '#E8D8C4', '#C47D5B'],
-    plateVariant: 'flora',
-    personality: 'Gentle, curious, and quietly attentive to the hidden language of leaves, petals, and passing breezes.',
-    visualIdentity: 'Soft earthy watercolor warmth with wind-swept hair and delicate wildflower silhouettes.',
-    costumeAndAccessories: 'Layered meadow-linen tunic, woven botanical ribbon, and pressed-flower satchel.',
-    expressionsAndPoses: 'Listening intently with tilted head, flowing wind-carried scarf poses, gentle smiling expressions.',
-    consistencyNotes: 'Keep natural wind motion lines and soft sage-and-blush watercolor wash harmony.',
+    personality:
+      'Rooted in emotional conflict, family relationships, forgotten memories, and redemption within the interconnected Crystal Rose Saga.',
+    visualIdentity:
+      'Ethereal mermaid heroine in luminous seafoam-emerald washes and delicate rose highlights.',
+    costumeAndAccessories:
+      'Crystal rose motif, pearl accents, and translucent underwater fin drapery.',
+    expressionsAndPoses:
+      'Character portraits, buoyant underwater motion poses, and story scene studies.',
+    consistencyNotes:
+      'Maintain interconnected Crystal Rose Saga visual continuity and painterly watercolor-gouache finish.',
   },
   {
     id: 'char-vespera',
     name: 'Vespera',
-    universe: 'Original Fantasy Character Study',
-    role: 'Dusk & Twilight Persona',
+    universe: 'Project 01 · The Crystal Rose Saga',
+    role: 'Key Character — The Crystal Rose Saga',
     palette: ['#232D2B', '#8E7391', '#D9C3A3'],
     plateVariant: 'vespera',
-    personality: 'Poised, enigmatic, and introspective—embodying the quiet transition between sunset amber and evening shadow.',
-    visualIdentity: 'Deep twilight tones balanced with luminous ivory and subtle antique gold gouache highlights.',
-    costumeAndAccessories: 'Structured evening cloak, crescent-inspired filigree pin, layered nocturnal folds.',
-    expressionsAndPoses: 'Three-quarter profile turnarounds, poised dramatic stillness, subtle raised brow and calm gaze.',
-    consistencyNotes: 'Preserve high-contrast dusk lighting and crisp cloak silhouette without drifting into dark sci-fi neon.',
-  },
-  {
-    id: 'char-aura',
-    name: 'Aura',
-    universe: 'Starberry Skies',
-    role: 'Dreamer of Starlit Horizons',
-    palette: ['#E9C5C7', '#7F8FA6', '#FAF8F4'],
-    plateVariant: 'aura',
-    personality: 'Imaginative, hopeful, and wonder-filled—seeing constellations woven inside everyday twilight clouds.',
-    visualIdentity: 'Soft berry-blush and twilight-indigo watercolor washes sprinkled with delicate gouache starlight specks.',
-    costumeAndAccessories: 'Airy starberry-toned layered shawl, delicate celestial hairpin, softly glowing keepsake.',
-    expressionsAndPoses: 'Upward sky-gazing silhouettes, joyful wonder, expressive open-hand gestures.',
-    consistencyNotes: 'Keep storybook watercolor softness and dreamy pastel harmony.',
-  },
-  {
-    id: 'char-rubi',
-    name: 'Rubi',
-    universe: 'Original Character Development',
-    role: 'Warm-Toned Heroine Concept',
-    palette: ['#9E3B33', '#E8D5B7', '#1C2621'],
-    plateVariant: 'rubi',
-    personality: 'Spirited, expressive, and steadfast—radiating warmth and courage in every scene.',
-    visualIdentity: 'Rich ruby-terracotta accents anchored against warm ivory and deep forest contrast.',
-    costumeAndAccessories: 'Tailored crimson-copper wrap, heirloom brooch, textured woven sash.',
-    expressionsAndPoses: 'Confident stride studies, expressive brow and smile sheet, dynamic cloak turnarounds.',
-    consistencyNotes: 'Maintain warm mineral-pigment ruby tones without oversaturated digital neon.',
+    personality:
+      'Carries the mysteries, ancient magic, and quiet dramatic tension woven through The Crystal Rose Saga.',
+    visualIdentity:
+      'Dignified dusk and twilight palette balanced with antique gold and ivory highlights.',
+    costumeAndAccessories:
+      'Structured twilight mantle, celestial filigree details, and layered drapery.',
+    expressionsAndPoses:
+      'Three-quarter portrait studies and atmospheric fantasy scene silhouettes.',
+    consistencyNotes:
+      'Preserve high-contrast dusk lighting and cohesive saga visual continuity.',
   },
   {
     id: 'char-lumina',
     name: 'Lumina',
-    universe: "Children's Storybook Series",
-    role: 'Age 8 Protagonist — The Forest That Forgot to Smile',
-    palette: ['#6F8567', '#F2E7D5', '#C27E4D'],
+    universe: 'Project 01 & Project 03 · Lumina: The Forest That Forgot to Smile',
+    role: 'Main Character (Age 8) & Crystal Rose Key Character',
+    palette: ['#6F8567', '#5A3A28', '#F4EFE4'],
     imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
     plateVariant: 'lumina',
-    personality: 'Kind-hearted, observant, and quietly brave 8-year-old explorer accompanied by Pip the squirrel.',
-    visualIdentity: 'Warm watercolor storybook child proportions, tousled wavy brown hair, rosy cheeks, curious bright eyes.',
-    costumeAndAccessories: 'Soft sage-green hooded cloak over striped knit sweater, small crossbody satchel, mossy ankle boots.',
-    expressionsAndPoses: 'Kneeling beside forest roots with Pip, gentle wonder, encouraging smiles, expressive storybook gestures.',
-    consistencyNotes: 'Strict age-8 proportions, sage cloak + crossbody bag silhouette, hand-painted watercolor picture-book style.',
+    personality:
+      'Warm, observant eight-year-old girl exploring woodland secrets and emotional storytelling worlds.',
+    visualIdentity:
+      'Long, flowing dark chocolate-brown wavy hair with a large sage-green ribbon tied at the back.',
+    costumeAndAccessories:
+      'Sage-green floral dress, cream lace socks, brown Mary Jane shoes, and large sage-green hair ribbon.',
+    expressionsAndPoses:
+      'Storybook woodland poses with Pip, gentle curiosity, and character reference turnarounds.',
+    consistencyNotes:
+      'Strictly preserve dark chocolate-brown wavy hair, sage-green floral dress, cream lace socks, brown Mary Jane shoes, and sage-green ribbon.',
   },
   {
-    id: 'char-coco',
-    name: 'Coco',
-    universe: 'Coco & Milo',
-    role: 'Original Children’s Bird Protagonist',
-    palette: ['#F2B8A2', '#FAF2E6', '#E58A9B'],
-    imageUrl: '/src/assets/images/coco_milo_storybook_1797059165520.jpg',
-    plateVariant: 'cocomilo',
-    personality: 'Affectionate, graceful, and joyful—bringing warmth and gentle charm to every woodland morning.',
-    visualIdentity: 'Soft peach and cream plumage with delicate watercolor feather layering and expressive round eyes.',
-    costumeAndAccessories: 'Defining signature pearl necklace and small pink flower accessory nestled beside her crown.',
-    expressionsAndPoses: 'Perched affectionately beside Milo, cheerful head tilts, gentle wing gestures, joyful chirp expressions.',
-    consistencyNotes: 'Never omit Coco’s peach-and-cream plumage, pearl necklace, or pink flower accessory.',
+    id: 'char-pip',
+    name: 'Pip',
+    universe: 'Project 03 · Lumina: The Forest That Forgot to Smile',
+    role: 'Companion — Woodland Squirrel',
+    palette: ['#D47A42', '#FAF5EA', '#7A4B2A'],
+    plateVariant: 'pip',
+    personality:
+      'Expressive, devoted woodland companion beside Lumina throughout her forest journey.',
+    visualIdentity:
+      'Warm-orange squirrel with cream muzzle, chest and belly, large expressive brown eyes, and curled bushy tail.',
+    costumeAndAccessories:
+      'Thin dark cord necklace carrying a small brown acorn pendant.',
+    expressionsAndPoses:
+      'Curled tail perches, alert woodland expressions, and companion scenes alongside Lumina.',
+    consistencyNotes:
+      'Always keep warm-orange coat, cream muzzle/chest/belly, large brown eyes, bushy tail, thin dark cord necklace, and small brown acorn pendant.',
   },
   {
-    id: 'char-milo',
-    name: 'Milo',
-    universe: 'Coco & Milo',
-    role: 'Original Children’s Bird Companion',
-    palette: ['#9D6B43', '#496852', '#F5EDE0'],
-    imageUrl: '/src/assets/images/coco_milo_storybook_1797059165520.jpg',
-    plateVariant: 'cocomilo',
-    personality: 'Thoughtful, loyal, and protective companion—always ready with quiet encouragement and cozy humor.',
-    visualIdentity: 'Warm caramel-brown feathers rendered in delicate layered brushstrokes.',
-    costumeAndAccessories: 'Defining signature forest-green knitted scarf draped snugly around his neck.',
-    expressionsAndPoses: 'Attentive side-by-side perches with Coco, curious head turns, warm reassuring expressions.',
-    consistencyNotes: 'Always preserve Milo’s caramel-brown feather palette and forest-green scarf.',
+    id: 'char-flora',
+    name: 'Flora',
+    universe: 'Project 04 · Flora: Whispers in the Wind',
+    role: 'Character Illustration & Short-Video Protagonist',
+    palette: ['#2B2421', '#F7F4EC', '#6F8A75'],
+    plateVariant: 'flora',
+    personality:
+      'Graceful original character expressed through atmospheric illustrations and still-to-motion storytelling.',
+    visualIdentity:
+      'Dark brown-black hair styled in a long braid accented with a small flower hair accessory.',
+    costumeAndAccessories:
+      'Ivory/off-white dress paired with her small flower hair accessory.',
+    expressionsAndPoses:
+      'Expressive portraits, wind-swept poses, visual references, and short-video motion moments.',
+    consistencyNotes:
+      'Maintain dark brown-black hair, long braid, small flower hair accessory, and ivory/off-white dress across illustrations and video.',
   },
   {
-    id: 'char-vasudha',
-    name: 'Vasudha',
-    universe: 'Indian Heritage Storytelling',
-    role: 'Classical Indian Heritage Muse',
-    palette: ['#C88A2E', '#7A3E1D', '#F5E9D3'],
-    imageUrl: '/src/assets/images/vasudha_heritage_portrait_1797059165057.jpg',
-    plateVariant: 'vasudha',
-    personality: 'Dignified, rooted, and luminous—carrying the grace of Indian heritage, wisdom, and cultural storytelling.',
-    visualIdentity: 'Classical Indian portrait aesthetic in warm golden, ochre, and deep amber watercolor-gouache tones.',
-    costumeAndAccessories: 'Handwoven golden silk sari drapery, antique temple gold jewelry, fresh white jasmine blossoms in hair.',
-    expressionsAndPoses: 'Poised classical three-quarter portraiture, serene thoughtful smile, dignified hand gestures.',
-    consistencyNotes: 'Preserve golden-amber palette, classical portrait dignity, and authentic heritage adornment.',
+    id: 'char-dottie-pencil',
+    name: 'Dottie Pencil & The Crayons',
+    universe: 'Project 05 · The Little Pencil Who Found His Place',
+    role: 'Fixed Main Character & Crayon Supporting Cast',
+    palette: ['#F4C768', '#D96B8A', '#4A86B8'],
+    plateVariant: 'dottie',
+    personality:
+      'Playful, expressive stationery characters bringing heart and humor to an original children’s story.',
+    visualIdentity:
+      'Dottie Pencil (fixed main character name) alongside crayon companions Berry Pink, Bun Black, Bloo Blue, and Sunny Yellow.',
+    costumeAndAccessories:
+      'Expressive pencil silhouette paired with color-coded crayon characters following cute first-name + colour naming.',
+    expressionsAndPoses:
+      'Expressive stationery character poses, interactions, and illustrated storybook scenes.',
+    consistencyNotes:
+      'Always use the fixed name Dottie Pencil and keep established crayon names: Berry Pink, Bun Black, Bloo Blue, Sunny Yellow.',
   },
   {
     id: 'char-alora',
     name: 'Alora',
-    universe: 'MoonMist Series',
-    role: 'MoonMist Wanderer & Lore Character',
-    palette: ['#738C82', '#EAE2D3', '#B46B43'],
+    universe: 'Project 06 · Alora: The Little Mermaid',
+    role: 'Protagonist — Children’s Fantasy Story, Illustration & Animation',
+    palette: ['#5A9E96', '#F2C6BD', '#11241C'],
     plateVariant: 'alora',
-    personality: 'Adventurous yet poetic—navigating ancient mist-veiled paths across the MoonMist realm.',
-    visualIdentity: 'Muted sage and antique ivory tones balanced by subtle copper lantern accents.',
-    costumeAndAccessories: 'Layered traveler mantle, botanical clasp, twilight-woven sash.',
-    expressionsAndPoses: 'Full-body turnaround studies, cautious forest traversal, expressive cloak silhouettes.',
-    consistencyNotes: 'Keep cohesive alignment with MoonMist environment palette and watercolor-gouache brush texture.',
+    personality:
+      'Magical young mermaid explorer navigating an imaginative underwater fantasy world.',
+    visualIdentity:
+      'Enchanting children’s mermaid character rendered across illustrated storybook pages and animation clips.',
+    costumeAndAccessories:
+      'Oceanic mermaid tail, delicate aquatic accents, and sunlit reef color palette.',
+    expressionsAndPoses:
+      'Underwater swimming studies, storybook scene spreads, and animated motion clips.',
+    consistencyNotes:
+      'Unify character artwork, underwater environment designs, storybook spreads, and animation.',
+  },
+  {
+    id: 'char-aura',
+    name: 'Aura',
+    universe: "Project 07 · Aura's Magical Journey in Starberry Skies",
+    role: 'Protagonist — Starberry Skies Universe (Teaser)',
+    palette: ['#E9C5C7', '#7F8FA6', '#FAF8F4'],
+    plateVariant: 'aura',
+    personality:
+      'Joyful dreamer inspiring wonder, creativity, and heartwarming adventure across Starberry Skies.',
+    visualIdentity:
+      'Whimsical pastel watercolor character surrounded by candy cottages, floating clouds, and magical friends.',
+    costumeAndAccessories:
+      'Dreamy storybook fantasy attire harmonized with the colorful Starberry Skies world.',
+    expressionsAndPoses:
+      'Sky-gazing wonder poses, teaser scenes, and joyful fantasy storytelling moments.',
+    consistencyNotes:
+      'Preserve whimsical candy-inspired environment harmony and teaser storybook warmth.',
   },
 ];
 
@@ -361,300 +396,377 @@ export const CHILDRENS_STORYBOOKS: StorybookItem[] = [
   {
     id: 'book-lumina-forest',
     index: '01',
-    title: 'Lumina – The Forest That Forgot to Smile',
-    seriesOrFocus: "Lumina Children's Storybook Series",
-    statusNote: 'Original Illustrated Storybook Concept & Visual Development',
+    title: 'Lumina: The Forest That Forgot to Smile',
+    seriesOrFocus: "Project 03 · Children's Illustrated Storybook",
+    statusNote: 'Character Design · Storybook Illustration · Woodland Worldbuilding',
     imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
     plateVariant: 'lumina',
     summary:
-      'Following 8-year-old Lumina and her lively companion Pip the squirrel as they wander through a quiet woodland seeking why the forest lost its joyful warmth.',
-    characters: 'Lumina (age 8) & Pip the Squirrel',
-    aesthetic: 'Premium hand-painted watercolor & gouache children’s picture-book aesthetic',
+      'A children’s storytelling project built around eight-year-old Lumina and her squirrel companion Pip, combining character-led storytelling with imaginative woodland scenes.',
+    characters: 'Lumina (sage-green floral dress, wavy chocolate-brown hair, sage ribbon, cream lace socks, brown Mary Janes) & Pip (warm-orange squirrel with acorn pendant)',
+    aesthetic: 'Warm, engaging watercolor woodland picture-book aesthetic',
     productionShowcase: [
-      'Cover composition & title lockup studies',
-      'Character consistency sheets for Lumina and Pip',
-      'Double-page woodland spread pacing & typography zones',
+      'Character reference sheets for Lumina and Pip',
+      'Forest environment illustrations & key story scenes',
+      'Book cover design & selected interior pages',
     ],
   },
   {
-    id: 'book-seeds-kindness',
+    id: 'book-little-pencil',
     index: '02',
-    title: 'The Little Seeds of Kindness',
-    seriesOrFocus: 'Emotional Values & Children’s Storytelling',
-    statusNote: 'Illustrated Storytelling Project (Concept & Visuals)',
-    plateVariant: 'kindness',
+    title: 'The Little Pencil Who Found His Place',
+    seriesOrFocus: "Project 05 · Original Children's Story & Illustrated Book",
+    statusNote: "Character Creation · Children's Storytelling · Illustration",
+    plateVariant: 'dottie',
     summary:
-      'A tender picture-book journey showing young readers how small everyday acts of care bloom into enduring friendships and kinder communities.',
-    characters: 'Woodland children & botanical motifs',
-    aesthetic: 'Soft sage, warm ivory, and gentle blush watercolor washes',
+      'An original children’s story exploring a playful stationery world where expressive characters—led by Dottie Pencil and the crayons—communicate a meaningful tale for young readers.',
+    characters: 'Dottie Pencil (fixed main character) & Crayon Characters: Berry Pink, Bun Black, Bloo Blue, Sunny Yellow',
+    aesthetic: 'Playful expressive character illustration crafted for children’s publishing',
     productionShowcase: [
-      'Thematic storyboard arc for early readers',
-      'Botanical border ornaments and spread pacing',
-      'Emotional color-script progression from quiet soil to sunlit bloom',
+      'Dottie Pencil & crayon character lineup',
+      'Selected story scene illustrations & expressive poses',
+      'Book cover & sample interior pages',
     ],
   },
   {
-    id: 'book-first-creativity',
+    id: 'book-alora-mermaid',
     index: '03',
-    title: 'My First Creativity Book',
-    seriesOrFocus: 'Children’s Creativity & Activity Book',
-    statusNote: 'Interactive Book Concept & Page Layout Design',
-    plateVariant: 'creativity_book',
+    title: 'Alora: The Little Mermaid',
+    seriesOrFocus: "Project 06 · Children's Fantasy Story | Illustration | Animation",
+    statusNote: 'Fantasy Character Development · Underwater Worldbuilding · Storybook Production',
+    plateVariant: 'alora',
     summary:
-      'An inviting creativity and guided imagination book crafted to nurture young children’s curiosity through drawing prompts, color exploration, and gentle storytelling.',
-    characters: 'Guided creative prompts & whimsical spot illustrations',
-    aesthetic: 'Tactile sketchbook paper aesthetic with approachable hand-painted accents',
+      'An original children’s fantasy project developed across storytelling, illustrations, animations, and storybook formats exploring a magical mermaid and her underwater world.',
+    characters: 'Alora & Underwater World Companions',
+    aesthetic: 'Luminous underwater fantasy storybook and animated illustration style',
     productionShowcase: [
-      'Interactive activity page templates',
-      'Spot illustrations and playful editorial typography',
-      'Print-ready margin and framing layouts',
+      'Alora character artwork & underwater environment illustrations',
+      'Selected story scenes & storybook pages',
+      'Connected animated storytelling clips',
     ],
   },
   {
-    id: 'book-believe-in-me',
+    id: 'book-starberry-skies',
     index: '04',
-    title: 'I Believe in Me: Affirmations for Dreamers',
-    seriesOrFocus: 'Inspirational Children’s Affirmation Book',
-    statusNote: 'Illustrated Affirmation Book Concept',
-    plateVariant: 'affirmations',
+    title: "Aura's Magical Journey in Starberry Skies",
+    seriesOrFocus: "Project 07 · Original Children's Fantasy Universe | Teaser",
+    statusNote: 'Teaser introduction · Future storybooks & animated stories coming soon',
+    plateVariant: 'aura',
     summary:
-      'An uplifting illustrated collection of daily affirmations helping young dreamers build confidence, self-compassion, and courage in their own unique voice.',
-    characters: 'Dreamers, starlight motifs & botanical wreaths',
-    aesthetic: 'Warm golden ivory, muted sage, and comforting gouache highlights',
+      'A whimsical fantasy universe where candy cottages, floating clouds, magical friends, and heartwarming adventures come to life to inspire wonder and creativity.',
+    characters: 'Aura & Magical Friends of Starberry Skies',
+    aesthetic: 'Colorful candy-inspired fantasy landscapes & floating cloud storybook art',
     productionShowcase: [
-      'Paired affirmation typography and focal illustration spreads',
-      'Cohesive color palette for bedtime and morning reading',
-      'Cover hierarchy and interior rhythm',
-    ],
-  },
-  {
-    id: 'book-coco-milo',
-    index: '05',
-    title: 'Coco & Milo',
-    seriesOrFocus: 'Original Character-Driven Children’s Series',
-    statusNote: 'Original Character IP & Illustrated Story Concept',
-    imageUrl: '/src/assets/images/coco_milo_storybook_1797059165520.jpg',
-    plateVariant: 'cocomilo',
-    summary:
-      'Heartwarming everyday adventures of two inseparable bird friends—Coco (peach-and-cream plumage with her pearl necklace and pink flower accessory) and Milo (caramel-brown feathers with his cozy green scarf).',
-    characters: 'Coco & Milo',
-    aesthetic: 'Charming hand-painted watercolor & gouache character art on warm ivory paper',
-    productionShowcase: [
-      'Strict character consistency sheets preserving Coco & Milo’s signature accessories',
-      'Seasonal branch & blossom environment studies',
-      'Dialogue-friendly page compositions for young readers',
-    ],
-  },
-  {
-    id: 'book-forest-forgot-smile',
-    index: '06',
-    title: 'The Forest That Forgot to Smile',
-    seriesOrFocus: 'Companion Illustrated Storytelling Project · Lumina World',
-    statusNote: 'Associated Worldbuilding & Visual Development Project',
-    imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
-    plateVariant: 'storybook_spread',
-    summary:
-      'Deepening the atmospheric woodland world surrounding Lumina’s journey—focusing on environmental mood shifts from slumbering moss groves to sun-dappled clearings.',
-    characters: 'The Living Woodland, Lumina & Pip',
-    aesthetic: 'Layered translucent forest washes and golden morning light shafts',
-    productionShowcase: [
-      'Environment moodboard & tonal progression script',
-      'Sequential storyboard layouts mapping emotional beats',
-      'Publishing-ready visual rhythm studies',
+      'Teaser visual presentation & Aura character artwork',
+      'Candy cottages, floating clouds & fantasy environment visuals',
+      'Planned original illustrated storybooks & animated stories',
     ],
   },
 ];
 
-export const PANCHATANTRA_STORY = {
-  hindiTitle: 'शेर और चतुर खरगोश',
-  englishTitle: 'The Lion and the Clever Rabbit',
-  series: 'Panchatantra Illustrated Stories',
-  style: 'Traditional Pattachitra-Inspired Art · 13-Scene Visual Storytelling',
-  imageUrl: '/src/assets/images/panchatantra_pattachitra_1797059165591.jpg',
-  description:
-    'A classic Panchatantra fable reimagined through traditional Odisha Pattachitra-inspired painting aesthetics—combining rhythmic 13-scene visual storytelling, ornate floral borders, mineral-inspired pigments, and expressive folk-art character narration.',
-  scenesOverview: [
-    'Scenes 01–03: The proud lion’s decree & the anxious woodland council',
-    'Scenes 04–06: The clever rabbit’s turn & a deliberate quiet journey',
-    'Scenes 07–09: Arrival at the sunlit grove & the tale of a rival king',
-    'Scenes 10–11: Approach to the ancient stone forest well',
-    'Scenes 12–13: The reflection in the water & wisdom triumphing over force',
-  ],
-};
-
-export const INDIAN_HERITAGE_COLLECTION = [
-  {
-    id: 'her-konark',
-    title: 'Konark Sun Temple',
-    subtitle: 'Architectural Stone Reliefs & Solar Chariot Motifs',
-    plateVariant: 'konark' as PlateVariant,
-    notes: 'Studying the carved sandstone wheels, geometric symmetry, and golden coastal light of Odisha’s iconic monument.',
-  },
-  {
-    id: 'her-odisha',
-    title: 'Odisha Traditional Crafts',
-    subtitle: 'Pattachitra Scrollwork, Pipili Appliqué & Palm-Leaf Rhythm',
-    plateVariant: 'odisha' as PlateVariant,
-    notes: 'Celebrating handcrafted heritage borders, natural mineral palettes, and centuries-old narrative craft.',
-  },
-  {
-    id: 'her-dance',
-    title: 'Indian Classical Dance',
-    subtitle: 'Mudras, Odissi Grace & Rhythmic Posture Studies',
-    plateVariant: 'dance' as PlateVariant,
-    notes: 'Capturing expressive hand gestures, flowing silk movement, and sculptural poise in painterly studies.',
-  },
-  {
-    id: 'her-folk-myth',
-    title: 'Folk Art & Indian Mythology',
-    subtitle: 'Sacred Narratives & Cultural Visual Heritage',
-    imageUrl: '/src/assets/images/panchatantra_pattachitra_1797059165591.jpg',
-    plateVariant: 'panchatantra' as PlateVariant,
-    notes: 'Bridging timeless Indian fables and mythological symbolism with contemporary generative visual development.',
-  },
+export const ORIGINAL_PROJECT_FILTERS: ProjectFilterGroup[] = [
+  'All Projects',
+  'Fantasy Universes',
+  "Children's Books & Stories",
+  'Character & Video',
 ];
 
-export const VISUAL_COLLECTIONS = [
-  'All Collections',
-  'Fantasy Character Concept Art',
-  'Magical Environments & Landscapes',
-  'Storybook & Children’s Illustrations',
-  'Botanical & Floral Watercolors',
-  'Indian Heritage & Folk Art',
-  'Cinematic & Experimental Studies',
-] as const;
-
-export type VisualCollectionFilter = (typeof VISUAL_COLLECTIONS)[number];
-
-export const VISUAL_GALLERY_WORKS: GalleryWork[] = [
+export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
   {
-    id: 'vw-crystal-rose',
-    title: 'Beneath the Whispering Waves',
-    collection: 'Magical Environments & Landscapes',
-    series: 'RoseBella – The Crystal Rose Saga',
-    technique: 'PETALS Watercolor & Gouache Hybrid',
-    aspect: 'landscape',
+    id: 'project-01-crystal-rose',
+    number: 'Project 01',
+    title: 'The Crystal Rose Saga',
+    category: 'Original Fantasy Storytelling Universe',
+    filterGroup: 'Fantasy Universes',
+    creativeFocus: 'Fantasy Worldbuilding | Character Development | Visual Storytelling',
+    summary: [
+      'The Crystal Rose Saga is an interconnected fantasy universe exploring mermaids, magical kingdoms, family relationships, forgotten memories, ancient magic, mysteries, emotional conflicts and redemption.',
+      'The saga brings together imaginative settings and character-driven storytelling, creating opportunities for rich visual development and interconnected narratives.',
+    ],
+    characterSections: [
+      {
+        heading: 'Key Characters',
+        details: ['RoseBella', 'Lumina', 'Vespera'],
+      },
+    ],
+    creativeDevelopment: [
+      'Fantasy universe and story-world development',
+      'Character concepts and visual identity',
+      'Magical kingdom and environment exploration',
+      'Character-led visual storytelling',
+      'Fantasy illustrations and scene development',
+      'Visual continuity across interconnected stories',
+    ],
+    aiAssistedWorkflow: [
+      'Develop story concepts and organize established story details.',
+      'Establish the visual direction of the fantasy universe.',
+      'Develop character references and visual identities.',
+      'Explore magical environments and important story scenes.',
+      'Generate and refine illustrations using AI-assisted workflows.',
+      'Curate selected visuals into a cohesive saga presentation.',
+    ],
+    portfolioPresentation:
+      'Showcase the project through a cinematic title visual, character portraits, fantasy environments and selected story illustrations.',
+    creativeSkills:
+      'Fantasy Visual Development, Character Development, Worldbuilding, Generative AI Illustration and Visual Storytelling.',
     imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
     plateVariant: 'rosebella',
-    notes: 'Underwater kingdom key art featuring coral sanctuaries and the luminous Crystal Rose centerpiece.',
   },
   {
-    id: 'vw-lunaria-veil',
-    title: 'Lunaria of the Silver Canopy',
-    collection: 'Fantasy Character Concept Art',
-    series: 'Moonlight Veils – MoonMist',
-    technique: 'Watercolor Washes & Opaque Gouache Light',
-    aspect: 'portrait',
-    imageUrl: '/src/assets/images/gallery_fantasy_character_1797057871814.jpg',
-    plateVariant: 'moonlight',
-    notes: 'Character study emphasizing translucent veil drapery, botanical embroidery, and warm lantern contrast.',
-  },
-  {
-    id: 'vw-moonmist-forest',
-    title: 'MoonMist Enchanted Clearing',
-    collection: 'Magical Environments & Landscapes',
-    series: 'Moonlight Veils – MoonMist',
-    technique: 'Atmospheric Visual Development',
-    aspect: 'landscape',
+    id: 'project-02-moonlight-veils',
+    number: 'Project 02',
+    title: 'Moonlight Veils: The MoonMist Series',
+    category: 'Original Fantasy Universe',
+    filterGroup: 'Fantasy Universes',
+    creativeFocus: 'Fantasy Visual Development | Worldbuilding | Character Illustration',
+    summary: [
+      'Moonlight Veils belongs to the MoonMist Series, an original fantasy storytelling project developed under PETALS Creative Studio.',
+      'The project explores imaginative fantasy storytelling through atmospheric visual environments, distinctive character concepts and illustrated story worlds.',
+    ],
+    creativeDevelopment: [
+      'Fantasy world and concept development',
+      'Character visual development',
+      'Atmospheric environment design',
+      'Story-inspired illustration',
+      'Colour palette and mood exploration',
+      'Visual consistency across a fantasy series',
+    ],
+    aiAssistedWorkflow: [
+      'Establish the story universe and its creative direction.',
+      'Develop visual references for characters and environments.',
+      'Explore atmosphere, lighting, colour and composition.',
+      'Generate fantasy illustrations using appropriate AI tools.',
+      'Refine selected visuals to maintain the intended artistic identity.',
+      'Organize the artwork into a cohesive visual presentation.',
+    ],
+    portfolioPresentation:
+      'Present Moonlight Veils through a cinematic hero artwork, fantasy environment gallery, character studies and selected visual-development explorations.',
+    creativeSkills:
+      'Fantasy Concept Development, Visual Worldbuilding, Character Illustration, AI-Assisted Visual Production and Art Direction.',
     imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
     plateVariant: 'moonmist',
-    notes: 'Enchanted forest environment study exploring nocturnal mist layers and drifting petals.',
   },
   {
-    id: 'vw-lumina-pip',
-    title: 'Lumina & Pip in the Quiet Woods',
-    collection: 'Storybook & Children’s Illustrations',
-    series: 'Lumina – The Forest That Forgot to Smile',
-    technique: 'Hand-Painted Watercolor Storybook Style',
-    aspect: 'landscape',
+    id: 'project-03-lumina-forest',
+    number: 'Project 03',
+    title: 'Lumina: The Forest That Forgot to Smile',
+    category: "Children's Illustrated Storybook",
+    filterGroup: "Children's Books & Stories",
+    creativeFocus: 'Character Design | Storybook Illustration | Woodland Worldbuilding',
+    summary: [
+      "The Forest That Forgot to Smile is a children's storytelling project built around Lumina and her woodland world.",
+      'The project combines character-led storytelling with imaginative forest environments and illustrated scenes designed to create a warm, engaging storybook experience.',
+    ],
+    characterSections: [
+      {
+        heading: 'Main Character: Lumina (Eight-Year-Old Girl)',
+        description: 'Her established visual identity includes:',
+        details: [
+          'Long, flowing dark chocolate-brown wavy hair',
+          'Sage-green floral dress',
+          'Cream lace socks',
+          'Brown Mary Jane shoes',
+          'Large sage-green ribbon tied at the back of her hair',
+        ],
+      },
+      {
+        heading: 'Companion: Pip (Warm-Orange Squirrel)',
+        description: 'Pip is a warm-orange squirrel with:',
+        details: [
+          'Cream muzzle, chest and belly',
+          'Large expressive brown eyes',
+          'Curled, bushy tail',
+          'Thin dark cord necklace',
+          'Small brown acorn pendant',
+        ],
+      },
+    ],
+    creativeDevelopment: [
+      "Children's story development",
+      'Character design and reference creation',
+      'Character consistency across illustrations',
+      'Woodland environment development',
+      'Story scene planning',
+      'Illustrated storybook production',
+    ],
+    aiAssistedWorkflow: [
+      'Develop the story and identify its key scenes.',
+      'Establish approved character references for Lumina and Pip.',
+      'Define the woodland environment and artistic direction.',
+      'Create visual compositions for important story moments.',
+      'Generate and refine illustrations using AI-assisted tools.',
+      'Arrange the selected artwork into a cohesive storybook sequence.',
+    ],
+    portfolioPresentation:
+      'Include character reference sheets, forest environment illustrations, story scenes, book cover design and selected interior pages.',
+    creativeSkills:
+      "Children's Visual Storytelling, Character Design, Character Consistency, Storybook Illustration and AI-Assisted Creative Production.",
     imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
     plateVariant: 'lumina',
-    notes: 'Double-page picture-book mood study uniting warm sunlit canopy with mossy woodland foregrounds.',
   },
   {
-    id: 'vw-coco-milo',
-    title: 'Coco & Milo on the Blossom Branch',
-    collection: 'Storybook & Children’s Illustrations',
-    series: 'Coco & Milo',
-    technique: 'Watercolor & Gouache Character Illustration',
-    aspect: 'landscape',
-    imageUrl: '/src/assets/images/coco_milo_storybook_1797059165520.jpg',
-    plateVariant: 'cocomilo',
-    notes: 'Consistent character pairing preserving Coco’s pearl necklace and flower and Milo’s green scarf.',
-  },
-  {
-    id: 'vw-vasudha',
-    title: 'Vasudha — Golden Amber Portrait',
-    collection: 'Indian Heritage & Folk Art',
-    series: 'Indian Heritage Storytelling',
-    technique: 'Classical Watercolor & Gouache Portraiture',
-    aspect: 'portrait',
-    imageUrl: '/src/assets/images/vasudha_heritage_portrait_1797059165057.jpg',
-    plateVariant: 'vasudha',
-    notes: 'Classical Indian portrait bathed in warm ochre, temple gold, and fresh jasmine accents.',
-  },
-  {
-    id: 'vw-panchatantra',
-    title: 'शेर और चतुर खरगोश | The Lion & the Clever Rabbit',
-    collection: 'Indian Heritage & Folk Art',
-    series: 'Panchatantra Illustrated Stories',
-    technique: 'Odisha Pattachitra Folk-Art Aesthetic',
-    aspect: 'landscape',
-    imageUrl: '/src/assets/images/panchatantra_pattachitra_1797059165591.jpg',
-    plateVariant: 'panchatantra',
-    notes: 'Traditional mineral-pigment scene composition with intricate floral lotus border.',
-  },
-  {
-    id: 'vw-petals-roses',
-    title: 'Garden Roses & Falling Petals',
-    collection: 'Botanical & Floral Watercolors',
-    series: 'petals.illustrations',
-    technique: 'Cold-Press Botanical Watercolor',
-    aspect: 'portrait',
-    imageUrl: '/src/assets/images/petals_botanical_watercolor_1797059165370.jpg',
-    plateVariant: 'botanical',
-    notes: 'Personal botanical study celebrating organic water blooms, blush ivory tones, and sage foliage.',
-  },
-  {
-    id: 'vw-sanctuary-arch',
-    title: 'Threshold of Warm Light',
-    collection: 'Cinematic & Experimental Studies',
-    series: 'Visual Development & Film Look-Dev',
-    technique: 'Anamorphic Atmospheric Concept Frame',
-    aspect: 'landscape',
-    imageUrl: '/src/assets/images/cinema_ai_film_still_1797057874847.jpg',
-    plateVariant: 'cinema',
-    notes: 'Cinematic lighting experiment balancing cool forest fog against warm copper sanctuary glow.',
-  },
-  {
-    id: 'vw-flora-sheet',
-    title: 'Flora — Costume & Expression Sheet',
-    collection: 'Fantasy Character Concept Art',
-    series: 'Flora: Whispers in the Wind',
-    technique: 'Character Turnaround & Watercolor Study',
-    aspect: 'square',
+    id: 'project-04-flora-whispers',
+    number: 'Project 04',
+    title: 'Flora: Whispers in the Wind',
+    category: 'Character Illustration & Short-Video Project',
+    filterGroup: 'Character & Video',
+    creativeFocus: 'Character Visual Development | AI Illustration | Short-Form Video',
+    summary: [
+      'Flora: Whispers in the Wind is a character-focused creative project developed through Generative AI illustrations and a short video.',
+      'The project explores how an original character can be expressed through distinctive visual identity, expressive illustrations and motion-based storytelling.',
+    ],
+    characterSections: [
+      {
+        heading: "Flora's Established Visual Identity",
+        details: [
+          'Dark brown-black hair',
+          'Long braid',
+          'Small flower hair accessory',
+          'Ivory/off-white dress',
+        ],
+      },
+    ],
+    creativeDevelopment: [
+      'Character appearance and visual identity',
+      'Character illustration',
+      'Costume and appearance consistency',
+      'Visual exploration and composition',
+      'Short-video creative production',
+      'Still-to-motion storytelling',
+    ],
+    aiAssistedWorkflow: [
+      "Establish Flora's character identity and visual references.",
+      'Explore character poses, expressions and compositions.',
+      'Generate character illustrations using appropriate AI tools.',
+      'Plan visual moments for the short video.',
+      'Explore AI-assisted video generation.',
+      'Review the final visuals for character consistency and presentation quality.',
+    ],
+    portfolioPresentation:
+      "Show Flora's character portrait, selected illustrations, visual references and the short video together.",
+    creativeSkills:
+      'Character Visual Development, Generative AI Illustration, Visual Consistency, AI Video Exploration and Creative Production.',
     plateVariant: 'flora',
-    notes: 'Expression exploration and wind-blown botanical scarf studies.',
   },
   {
-    id: 'vw-vespera-study',
-    title: 'Vespera — Twilight Silhouette Study',
-    collection: 'Fantasy Character Concept Art',
-    series: 'Original Character Studies',
-    technique: 'Dusk Gouache & Ink Linework',
-    aspect: 'square',
-    plateVariant: 'vespera',
-    notes: 'Exploring dignified nocturnal cloak geometry and warm-gold twilight rim lighting.',
+    id: 'project-05-little-pencil',
+    number: 'Project 05',
+    title: 'The Little Pencil Who Found His Place',
+    category: "Original Children's Story & Illustrated Book",
+    filterGroup: "Children's Books & Stories",
+    creativeFocus: "Character Creation | Children's Storytelling | Illustration",
+    summary: [
+      "The Little Pencil Who Found His Place is an original children's story developed through storytelling, character illustrations and book creation.",
+      'The project explores a playful character-based world, using expressive stationery characters and illustrated scenes to communicate a meaningful story for young readers.',
+    ],
+    characterSections: [
+      {
+        heading: 'Main Character',
+        details: ['Dottie Pencil (fixed name of the main pencil character)'],
+      },
+      {
+        heading: 'Crayon Characters',
+        description: 'Distinctive naming style: a cute first name followed by the colour name.',
+        details: ['Berry Pink', 'Bun Black', 'Bloo Blue', 'Sunny Yellow'],
+      },
+    ],
+    creativeDevelopment: [
+      "Original children's story development",
+      'Character naming and personality exploration',
+      'Character illustration and visual references',
+      'Expressive character poses',
+      'Story scene illustration',
+      'Illustrated book development',
+    ],
+    aiAssistedWorkflow: [
+      'Develop the story concept and narrative sequence.',
+      'Establish the main character and supporting cast.',
+      'Create visual references for Dottie Pencil and the crayons.',
+      'Explore character expressions, interactions and story scenes.',
+      'Generate and refine illustrations using AI-assisted workflows.',
+      "Arrange the illustrations into a cohesive children's book.",
+    ],
+    portfolioPresentation:
+      'Showcase Dottie Pencil, the crayon character lineup, selected story illustrations, book cover and sample interior pages.',
+    creativeSkills:
+      "Children's Storytelling, Character Design, Character Development, Illustration Direction and Illustrated Publishing.",
+    plateVariant: 'dottie',
   },
   {
-    id: 'vw-aura-starberry',
-    title: 'Aura — Starberry Skies Mood Plate',
-    collection: 'Cinematic & Experimental Studies',
-    series: 'Starberry Skies',
-    technique: 'Pastel Watercolor & Starlight Gouache',
-    aspect: 'square',
+    id: 'project-06-alora-mermaid',
+    number: 'Project 06',
+    title: 'Alora: The Little Mermaid',
+    category: "Children's Fantasy Story | Illustration | Animation",
+    filterGroup: 'Character & Video',
+    creativeFocus: 'Fantasy Character Development | Underwater Worldbuilding | Storybook Production',
+    summary: [
+      "Alora: The Little Mermaid is an original children's fantasy project developed across storytelling, illustrations, animations and storybook formats.",
+      'The project explores a magical mermaid character and an imaginative underwater world through visual storytelling.',
+    ],
+    creativeDevelopment: [
+      'Mermaid character development',
+      'Fantasy story exploration',
+      'Underwater environment concepts',
+      'Character illustrations',
+      'Storybook visual development',
+      'Animated storytelling',
+    ],
+    aiAssistedWorkflow: [
+      'Develop the story concept and character identity.',
+      'Establish the visual direction of the underwater world.',
+      'Explore character designs and environment references.',
+      'Plan illustrations around the story sequence.',
+      'Develop AI-assisted visual and motion content using the tools actually used.',
+      'Present the illustrations, book and animation as connected creative outputs.',
+    ],
+    portfolioPresentation:
+      "Include Alora's character artwork, underwater environment illustrations, selected story scenes, book pages and available animation clips.",
+    creativeSkills:
+      "Fantasy Character Development, Environment Design, Children's Visual Storytelling, AI Illustration and Animation Exploration.",
+    plateVariant: 'alora',
+  },
+  {
+    id: 'project-07-starberry-skies',
+    number: 'Project 07',
+    title: "Aura's Magical Journey in Starberry Skies",
+    category: "Original Children's Fantasy Universe | Teaser",
+    filterGroup: 'Fantasy Universes',
+    creativeFocus: 'Whimsical Worldbuilding | Fantasy Illustration | Animated Storytelling',
+    summary: [
+      "Welcome to Aura's Magical Journey in Starberry Skies—a whimsical fantasy world where candy cottages, floating clouds, magical friends and heartwarming adventures come to life.",
+      'This teaser offers the very first glimpse into a story universe created to inspire wonder, imagination and joy for children and dreamers of all ages.',
+    ],
+    creativeVision:
+      'To create a colourful, imaginative fantasy universe filled with charming characters, magical environments and stories that encourage wonder and creativity.',
+    creativeDevelopment: [
+      'Whimsical fantasy worldbuilding',
+      'Character and story development',
+      'Candy-inspired fantasy environments',
+      'Floating cloud and magical landscape concepts',
+      'Fantasy illustration',
+      'Teaser and animated storytelling exploration',
+    ],
+    aiAssistedWorkflow: [
+      'Establish the creative identity of Starberry Skies.',
+      'Develop the visual direction of its magical environments.',
+      'Explore Aura and the supporting magical characters.',
+      'Create visual scenes that introduce the fantasy universe.',
+      'Develop and refine teaser visuals and motion using the tools actually used.',
+      'Present the teaser as the introduction to a developing story universe.',
+    ],
+    plannedOutputs: [
+      'Original illustrated storybooks',
+      'Enchanting fantasy illustrations',
+      'Magical animated stories',
+      'New characters and magical worlds',
+      'Further adventures and storytelling experiences',
+    ],
+    portfolioPresentation:
+      "Showcase the teaser, Aura's character artwork, candy cottages, floating clouds and selected fantasy environment visuals.",
+    creativeSkills:
+      "Whimsical Visual Development, Fantasy Worldbuilding, Children's Creative Storytelling, Generative AI Illustration and Teaser Production.",
+    projectStatus: 'Teaser introduction. Future storybooks and animated stories are coming soon.',
     plateVariant: 'aura',
-    notes: 'Soft celestial gradient washes and dreamy storybook lighting tests.',
   },
 ];
 
@@ -670,50 +782,49 @@ export const VIDEO_PROJECTS: VideoCategoryProject[] = [
   {
     id: 'vid-cinematic-experiments',
     category: 'Cinematic Experiments',
-    title: 'The Copper Threshold — Lighting & Camera Exploration',
-    disciplineFocus: 'AI Cinematic Storytelling · Camera & Lighting Study',
+    title: 'Moonlight Veils: The MoonMist Series — Atmosphere & Lighting Study',
+    disciplineFocus: 'Project 02 · Fantasy Visual Development & Camera Exploration',
     aspectLabel: '2.39:1 Anamorphic Slate',
     placeholderStatus: 'Playable Video Placeholder — Motion Concept Slate Ready',
     concept:
-      'Exploring atmospheric pacing, slow dolly push-ins, volumetric fog transitions, and acoustic score synchronization before final video rendering.',
+      'Exploring atmospheric pacing, moonlight mist transitions, colour palette depth, and acoustic score synchronization for Moonlight Veils.',
     pipeline: ['Imagen Keyframes', 'Google Veo / Flow Motion Pass', 'Lyria Soundscape Sketch', 'DaVinci Resolve Grade'],
     cameraAndLightingNotes: [
-      'Slow 24fps forward push-in establishing sanctuary depth.',
-      'Warm copper archway illumination contrasted against cool twilight forest shadow.',
+      'Slow 24fps forward push-in across MoonMist twilight sanctuaries.',
+      'Silver moonlight balanced with warm lantern contrast.',
     ],
-    imageUrl: '/src/assets/images/cinema_ai_film_still_1797057874847.jpg',
-    plateVariant: 'cinema',
+    imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
+    plateVariant: 'moonmist',
   },
   {
     id: 'vid-character-animation',
     category: 'Character Animation',
-    title: 'Lunaria & Moonlight Veils — Cloth & Lantern Motion',
-    disciplineFocus: 'Character Animation · Consistency & Secondary Motion',
+    title: 'Flora: Whispers in the Wind — Short-Video Motion Study',
+    disciplineFocus: 'Project 04 · Character Visual Development & Still-to-Motion Storytelling',
     aspectLabel: '4:5 Portrait Motion Slate',
-    placeholderStatus: 'Playable Video Placeholder — Awaiting Video File',
+    placeholderStatus: 'Playable Video Placeholder — Short-Video Concept',
     concept:
-      'Testing delicate silk veil drift, subtle eye-light blinks, and warm lantern sway while keeping Lunaria’s character identity consistent across frames.',
-    pipeline: ['Character Consistency Reference', 'Kling / Runway Image-to-Video', 'Temporal Smoothing', 'Compositing'],
+      "Translating Flora's established visual identity—dark brown-black long braid, small flower hair accessory, and ivory dress—into delicate still-to-motion storytelling.",
+    pipeline: ['Flora Visual Reference', 'Kling / Runway Image-to-Video', 'Character Consistency Review', 'Compositing'],
     cameraAndLightingNotes: [
-      'Lock facial expression keys with soft diffused moonlight fill.',
-      'Isolate fabric motion vectors for poetic, unhurried movement.',
+      'Maintain costume and hair-braid consistency across gentle wind-motion frames.',
+      'Soft natural breeze pacing across botanical meadow lighting.',
     ],
-    imageUrl: '/src/assets/images/gallery_fantasy_character_1797057871814.jpg',
-    plateVariant: 'moonlight',
+    plateVariant: 'flora',
   },
   {
     id: 'vid-fantasy-film',
     category: 'Fantasy Film Development',
-    title: 'RoseBella & MoonMist — Story Trailer & Scene Storyboards',
-    disciplineFocus: 'AI-Generated Short Films · Fantasy Scene Animation & Trailers',
+    title: 'The Crystal Rose Saga — Story Trailer & Scene Concepts',
+    disciplineFocus: 'Project 01 · Fantasy Worldbuilding & Character-Led Storytelling',
     aspectLabel: '16:9 Trailer Concept Slate',
     placeholderStatus: 'Playable Video Placeholder — Storyboard & Trailer Concept',
     concept:
-      'Developing multi-shot fantasy trailers for PETALS universes—bridging underwater crystal currents and drifting MoonMist clearings through structured storyboards.',
-    pipeline: ['Written Beat Sheet', 'Watercolor Look-Dev Keys', 'Luma / Google Veo Transitions', 'Lyria Ambient Score'],
+      'Developing multi-shot fantasy concepts for The Crystal Rose Saga—featuring RoseBella, Lumina, and Vespera across luminous underwater kingdoms and ancient magic.',
+    pipeline: ['Saga Story Details', 'Character & Kingdom Look-Dev', 'Luma / Google Veo Transitions', 'Lyria Ambient Score'],
     cameraAndLightingNotes: [
       'Underwater caustic light ripples across RoseBella’s coral sanctuary.',
-      'Cross-dissolve cadence linking still watercolor plates to gentle motion.',
+      'Visual continuity linking character portraits to magical kingdom vistas.',
     ],
     imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
     plateVariant: 'rosebella',
@@ -721,16 +832,16 @@ export const VIDEO_PROJECTS: VideoCategoryProject[] = [
   {
     id: 'vid-storybook-animation',
     category: 'Storybook Animation',
-    title: 'Lumina & Coco & Milo — Living Picture-Book Pages',
-    disciplineFocus: 'Children’s Animated Storytelling · Page-Turn Motion',
+    title: 'Alora: The Little Mermaid & Lumina — Storybook Motion',
+    disciplineFocus: 'Projects 03 & 06 · Children’s Fantasy & Woodland Storybook Animation',
     aspectLabel: '16:9 Storybook Motion Slate',
     placeholderStatus: 'Playable Video Placeholder — Storybook Animation Study',
     concept:
-      'Gently animating hand-painted watercolor spreads—rustling mossy ferns, fluttering songbird feathers, and dappled sunlight—without losing delicate paper grain.',
-    pipeline: ['Layered Illustration Plates', 'Nano Banana / Imagen Style Match', 'Subtle Parallax & Motion', 'Gentle Narration'],
+      'Bringing Alora’s underwater mermaid story and Lumina & Pip’s woodland world to gentle life while preserving hand-painted watercolor texture.',
+    pipeline: ['Approved Character References', 'Underwater & Woodland Plates', 'Subtle Motion & Parallax', 'Gentle Narration'],
     cameraAndLightingNotes: [
-      'Maintain authentic paper texture during camera pans.',
-      'Warm, calming frame rates suited for children’s bedtime storytelling.',
+      'Preserve Lumina and Pip visual consistency during woodland camera pans.',
+      'Soft luminous reef motion tailored for Alora: The Little Mermaid.',
     ],
     imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
     plateVariant: 'lumina',
@@ -738,19 +849,18 @@ export const VIDEO_PROJECTS: VideoCategoryProject[] = [
   {
     id: 'vid-ai-production',
     category: 'AI Video Production',
-    title: 'Promotional Reels, Storyboards & Sound Experimentation',
-    disciplineFocus: 'AI Promotional Videos · Storyboard & Audio-Visual Pipelines',
-    aspectLabel: '16:9 Studio Production Reel',
-    placeholderStatus: 'Playable Video Placeholder — Production Pipeline Study',
+    title: "Aura's Magical Journey in Starberry Skies — Universe Teaser",
+    disciplineFocus: 'Project 07 · Teaser & Animated Storytelling Exploration',
+    aspectLabel: '16:9 Teaser Production Reel',
+    placeholderStatus: 'Playable Video Placeholder — Teaser Introduction',
     concept:
-      'Combining storyboard framing, camera choreography, generative visuals, and Lyria / Premiere Pro / After Effects audio-visual timing for studio teasers.',
-    pipeline: ['Storyboard Composition', 'Google Flow & Veo Trials', 'After Effects Typography', 'Premiere & Audition Mix'],
+      'Combining candy cottages, floating clouds, Aura’s whimsical world, and audio-visual pacing into a joyful teaser introducing Starberry Skies.',
+    pipeline: ['Starberry Skies Concept', 'Google Flow & Veo Trials', 'After Effects Title Cards', 'Premiere & Audition Mix'],
     cameraAndLightingNotes: [
-      'Rhythmic beat cutting aligned to minimalist acoustic cues.',
-      'Consistent copper-and-ivory title cards closing each reel.',
+      'Bright dreamy pastel sky pans across candy cottages and floating clouds.',
+      'Playful teaser pacing inviting future storybooks and animated stories.',
     ],
-    imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
-    plateVariant: 'moonmist',
+    plateVariant: 'aura',
   },
 ];
 
@@ -828,49 +938,6 @@ export const TOOL_WORKFLOW_GROUPS = [
     title: 'Multimedia & Production',
     subtitle: 'Editing, motion compositing, audio refinement, and generative music tools explored in studio reels.',
     tools: ['DaVinci Resolve', 'Adobe Premiere Pro', 'After Effects', 'Adobe Audition', 'Lyria'],
-  },
-];
-
-export const BRANDING_AND_DESIGN_ITEMS = [
-  {
-    id: 'brand-petals',
-    kicker: 'Studio Identity',
-    title: 'PETALS Creative Studio Branding',
-    tagline: 'Watercolor Multicolored Petal Emblem · Copper Wordmark',
-    plateVariant: 'botanical' as PlateVariant,
-    description:
-      'Complete visual identity uniting a hand-painted watercolor multicolored petal emblem above bold PETALS typography and copper CREATIVE STUDIO lettering beneath—anchored by warm ivory, muted sage, deep forest green, and copper accents.',
-    deliverables: ['Official Watercolor Petal Logo', 'Editorial Typography & Color System', 'Website Creative Direction', 'Promotional Materials'],
-  },
-  {
-    id: 'brand-pick-the-looks',
-    kicker: 'Instagram Fashion Brand',
-    title: 'PICK THE LOOKS',
-    tagline: 'Ethnic • Elegant • Timeless',
-    plateVariant: 'pickthelooks' as PlateVariant,
-    description:
-      'An Instagram fashion brand celebrating Indian ethnic fashion through curated visual moodboards, graceful styling narratives, social creatives, and editorial-grade promotional layouts.',
-    deliverables: ['Fashion Moodboards', 'Ethnic Fashion Visual Concepts', 'Instagram Creatives', 'Editorial Promotional Design'],
-  },
-  {
-    id: 'brand-canva-creator',
-    kicker: 'Digital Assets & Templates',
-    title: 'Canva Creator Portfolio',
-    tagline: 'Original Watercolor Assets & Botanical Design Elements',
-    plateVariant: 'canva' as PlateVariant,
-    description:
-      'A curated collection of original watercolor assets, botanical illustrations, stickers, seamless patterns, digital design elements, and editable creative templates crafted for visual storytellers.',
-    deliverables: ['Original Watercolor Assets', 'Botanical Illustrations & Stickers', 'Seamless Patterns', 'Editable Creative Templates'],
-  },
-  {
-    id: 'brand-campaigns',
-    kicker: 'Campaign Visuals',
-    title: 'Creative Campaigns & Graphic Experiments',
-    tagline: 'Posters, Brand Visuals & AI-Assisted Concepts',
-    plateVariant: 'campaign' as PlateVariant,
-    description:
-      'Exploratory graphic design combining typography, promotional posters, social media visuals, and AI-assisted advertising concepts that balance visual poise with clear communication.',
-    deliverables: ['Promotional Posters', 'Social Media Creatives', 'AI-Assisted Ad Concepts', 'Graphic Design Experiments'],
   },
 ];
 

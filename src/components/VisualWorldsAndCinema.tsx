@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Film, Layers, Maximize2, Pause, Play, X } from 'lucide-react';
+import { ArrowUpRight, Film, Layers, Pause, Play, X } from 'lucide-react';
 import {
   AI_VIDEO_TOOLS_EXPLORED,
-  GalleryWork,
-  PETALS_STUDIO_DATA,
+  ORIGINAL_CREATIVE_PROJECTS,
+  ORIGINAL_PROJECT_FILTERS,
+  OriginalCreativeProject,
+  ProjectFilterGroup,
   VIDEO_EXPERIMENTS_CATEGORIES,
   VIDEO_PROJECTS,
-  VISUAL_COLLECTIONS,
-  VISUAL_GALLERY_WORKS,
-  VisualCollectionFilter,
 } from '../data/creativeData';
 import { CustomArtworkPlate, EditorialImage } from './ArtworkPlates';
 
@@ -165,29 +164,18 @@ export const VideoAnimationSection: React.FC = () => {
 };
 
 export const VisualWorldsSection: React.FC = () => {
-  const [collectionFilter, setCollectionFilter] = useState<VisualCollectionFilter>('All Collections');
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [filterGroup, setFilterGroup] = useState<ProjectFilterGroup>('All Projects');
+  const [selectedProject, setSelectedProject] = useState<OriginalCreativeProject | null>(null);
 
-  const filteredWorks = useMemo(() => {
-    if (collectionFilter === 'All Collections') return VISUAL_GALLERY_WORKS;
-    return VISUAL_GALLERY_WORKS.filter((work) => work.collection === collectionFilter);
-  }, [collectionFilter]);
-
-  const activeLightboxWork: GalleryWork | null =
-    lightboxIdx !== null && filteredWorks[lightboxIdx] ? filteredWorks[lightboxIdx] : null;
+  const visibleProjects = useMemo(() => {
+    if (filterGroup === 'All Projects') return ORIGINAL_CREATIVE_PROJECTS;
+    return ORIGINAL_CREATIVE_PROJECTS.filter((project) => project.filterGroup === filterGroup);
+  }, [filterGroup]);
 
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (!selectedProject) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % filteredWorks.length));
-      }
-      if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) =>
-          prev === null ? null : (prev - 1 + filteredWorks.length) % filteredWorks.length
-        );
-      }
+      if (e.key === 'Escape') setSelectedProject(null);
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
@@ -195,195 +183,301 @@ export const VisualWorldsSection: React.FC = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [lightboxIdx, filteredWorks.length]);
+  }, [selectedProject]);
 
   return (
     <section id="my-projects" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
       <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
-        {/* MY PROJECTS Portfolio Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
+        {/* MY PROJECTS Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
           <div>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
-              Curated Creative Showcase
+              Original Creative Projects
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C]">
               MY PROJECTS
             </h2>
           </div>
-          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
-            Visual Worlds &amp; AI Visual Development and Visual Identity &amp; Branding works crafted across painterly
-            and generative mediums.
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-xl leading-relaxed">
+            Seven original fantasy universes, character-driven stories, illustrated children&apos;s books, and
+            AI-assisted visual development projects. Click any project to view its full creative dossier and workflow.
           </p>
         </div>
 
-        {/* Visual Worlds Sub-heading */}
-        <div id="visual-development" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-1.5">
-              Curated Exhibition · PETALS Master Painting Style
-            </p>
-            <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C] text-balance">
-              VISUAL WORLDS — AI Art &amp; Visual Development
-            </h3>
-          </div>
-          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
-            {PETALS_STUDIO_DATA.masterPaintingStyle} Click any artwork to open the full-screen gallery view.
-          </p>
-        </div>
-
-        {/* Collection Filter Bar */}
-        <div role="tablist" aria-label="Filter Visual Worlds gallery" className="flex flex-wrap gap-2 mb-7">
-          {VISUAL_COLLECTIONS.map((col) => {
-            const active = collectionFilter === col;
+        {/* Category Filter Tabs */}
+        <div role="tablist" aria-label="Filter Original Creative Projects" className="flex flex-wrap gap-2 mb-7">
+          {ORIGINAL_PROJECT_FILTERS.map((tab) => {
+            const active = filterGroup === tab;
             return (
               <button
-                key={col}
+                key={tab}
                 role="tab"
                 aria-selected={active}
                 type="button"
-                onClick={() => {
-                  setCollectionFilter(col);
-                  setLightboxIdx(null);
-                }}
+                onClick={() => setFilterGroup(tab)}
                 className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#11241C] text-[#FAF8F4]'
                     : 'bg-[#F7F7F5] border border-[#181B19]/10 text-[#4E544F] hover:bg-[#E3EAE3] hover:text-[#11241C]'
                 }`}
               >
-                {col}
+                {tab}
               </button>
             );
           })}
         </div>
 
-        {/* Wide 4-Column Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filteredWorks.map((work, idx) => (
-            <figure
-              key={work.id}
-              onClick={() => setLightboxIdx(idx)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setLightboxIdx(idx);
-                }
-              }}
-              className="group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
-            >
-              <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-[#F7F7F5]">
-                {work.imageUrl ? (
-                  <EditorialImage
-                    src={work.imageUrl}
-                    alt={`${work.title} — ${work.series}`}
-                    fallbackTitle={work.title}
-                    plateVariant={work.plateVariant}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <CustomArtworkPlate
-                    variant={work.plateVariant}
-                    title={work.title}
-                    className="transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                )}
-                <div className="pointer-events-none absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#11241C]/85 text-[#FAF8F4] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 className="w-4 h-4" />
+        {/* Projects Grid: Featured Project 01 + 3 + 3 on Desktop when All Projects is shown */}
+        <div id="visual-development" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleProjects.map((project, idx) => {
+            const isLeadFeature = filterGroup === 'All Projects' && idx === 0;
+            return (
+              <article
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                className={`group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E] ${
+                  isLeadFeature ? 'md:col-span-2 lg:col-span-3 grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col justify-between'
+                }`}
+              >
+                <div
+                  className={
+                    isLeadFeature
+                      ? 'lg:col-span-5 h-60 sm:h-72 lg:h-full min-h-[280px] overflow-hidden bg-[#F7F7F5]'
+                      : 'h-48 sm:h-52 w-full overflow-hidden bg-[#F7F7F5]'
+                  }
+                >
+                  {project.imageUrl ? (
+                    <EditorialImage
+                      src={project.imageUrl}
+                      alt={`${project.number} — ${project.title}`}
+                      fallbackTitle={project.title}
+                      plateVariant={project.plateVariant}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <CustomArtworkPlate
+                      variant={project.plateVariant}
+                      title={project.title}
+                      className="transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  )}
                 </div>
-              </div>
 
-              <figcaption className="p-4">
-                <h4 className="font-display text-xl font-medium text-[#11241C]">{work.title}</h4>
-                <p className="mt-0.5 text-base text-[#5F7367]">
-                  {work.series} · {work.technique}
-                </p>
-              </figcaption>
-            </figure>
-          ))}
+                <div
+                  className={
+                    isLeadFeature
+                      ? 'lg:col-span-7 p-6 md:p-7 flex flex-col justify-between'
+                      : 'p-5 md:p-6 flex-1 flex flex-col justify-between'
+                  }
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F7367] mb-1.5">
+                      <span className="font-mono font-semibold text-[#93512E]">{project.number}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-medium">{project.category}</span>
+                    </div>
+
+                    <h3
+                      className={`font-display font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors ${
+                        isLeadFeature ? 'text-2xl md:text-3xl' : 'text-2xl'
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-1 text-sm font-medium text-[#93512E]">{project.creativeFocus}</p>
+
+                    <div className="mt-3 space-y-2 text-base md:text-[17px] leading-[1.65] text-[#4E544F]">
+                      {project.summary.map((para) => (
+                        <p key={para}>{para}</p>
+                      ))}
+                    </div>
+
+                    {project.characterSections && project.characterSections.length > 0 && (
+                      <div className="mt-4 pt-3.5 border-t border-[#181B19]/10 space-y-2">
+                        {project.characterSections.map((sec) => (
+                          <p key={sec.heading} className="text-base text-[#181B19] leading-relaxed">
+                            <strong className="font-semibold text-[#11241C]">{sec.heading}:</strong>{' '}
+                            <span className="text-[#4E544F]">{sec.details.join(' · ')}</span>
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    {project.projectStatus && (
+                      <p className="mt-3 text-base font-medium text-[#93512E]">{project.projectStatus}</p>
+                    )}
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#181B19]/10 flex items-center justify-between gap-3">
+                    <span className="text-sm text-[#5F7367] line-clamp-1">{project.creativeSkills}</span>
+                    <span className="inline-flex items-center gap-1.5 text-base font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
+                      <span>Inspect Project</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* Fullscreen Artwork Lightbox */}
-      {activeLightboxWork && lightboxIdx !== null && (
+      {/* Full Original Creative Project Dossier Modal */}
+      {selectedProject && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Fullscreen view: ${activeLightboxWork.title}`}
-          className="fixed inset-0 z-50 bg-[#050A08]/95 backdrop-blur-md flex flex-col justify-between p-4 md:p-8 text-[#FAF8F4]"
-          onClick={() => setLightboxIdx(null)}
+          aria-labelledby="project-modal-title"
+          className="fixed inset-0 z-50 bg-[#0B1410]/75 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 overflow-y-auto"
+          onClick={() => setSelectedProject(null)}
         >
-          <div className="flex items-center justify-between gap-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-xs text-[#D9C3A3] flex items-center gap-2 min-w-0">
-              <span className="font-mono tabular-nums">
-                {String(lightboxIdx + 1).padStart(2, '0')} / {String(filteredWorks.length).padStart(2, '0')}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="truncate">{activeLightboxWork.collection}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(null)}
-              aria-label="Close fullscreen gallery"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#FAF8F4]/10 hover:bg-[#FAF8F4]/20 text-[#FAF8F4] transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
           <div
-            className="flex-1 flex items-center justify-center my-4 min-h-0"
+            className="w-full max-w-5xl bg-white text-[#181B19] rounded-2xl border border-[#181B19]/15 overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            {filteredWorks.length > 1 && (
+            <div className="flex items-center justify-between px-6 py-4 bg-[#F7F7F5] border-b border-[#181B19]/10 shrink-0">
+              <p className="text-xs font-medium tracking-[0.08em] uppercase text-[#93512E]">
+                {selectedProject.number} · {selectedProject.category}
+              </p>
               <button
                 type="button"
-                onClick={() => setLightboxIdx((lightboxIdx - 1 + filteredWorks.length) % filteredWorks.length)}
-                aria-label="Previous artwork"
-                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#FAF8F4]/10 hover:bg-[#FAF8F4]/20 text-[#FAF8F4] mr-4 transition-colors cursor-pointer shrink-0"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
+                className="w-10 h-10 rounded-lg bg-white border border-[#181B19]/10 hover:bg-[#11241C] hover:text-[#FAF8F4] text-[#11241C] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <X className="w-5 h-5" />
               </button>
-            )}
-
-            <div className="max-w-4xl w-full max-h-[70vh] rounded-xl overflow-hidden bg-[#121C17] border border-[#FAF8F4]/15 flex items-center justify-center">
-              {activeLightboxWork.imageUrl ? (
-                <EditorialImage
-                  src={activeLightboxWork.imageUrl}
-                  alt={activeLightboxWork.title}
-                  fallbackTitle={activeLightboxWork.title}
-                  plateVariant={activeLightboxWork.plateVariant}
-                  className="max-h-[70vh] w-auto object-contain mx-auto"
-                />
-              ) : (
-                <div className="w-full h-[55vh]">
-                  <CustomArtworkPlate variant={activeLightboxWork.plateVariant} title={activeLightboxWork.title} />
-                </div>
-              )}
             </div>
 
-            {filteredWorks.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setLightboxIdx((lightboxIdx + 1) % filteredWorks.length)}
-                aria-label="Next artwork"
-                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#FAF8F4]/10 hover:bg-[#FAF8F4]/20 text-[#FAF8F4] ml-4 transition-colors cursor-pointer shrink-0"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            )}
-          </div>
+            <div className="overflow-y-auto p-6 md:p-8 space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div className="md:col-span-5 rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 aspect-[4/3]">
+                  {selectedProject.imageUrl ? (
+                    <EditorialImage
+                      src={selectedProject.imageUrl}
+                      alt={selectedProject.title}
+                      fallbackTitle={selectedProject.title}
+                      plateVariant={selectedProject.plateVariant}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <CustomArtworkPlate variant={selectedProject.plateVariant} title={selectedProject.title} />
+                  )}
+                </div>
 
-          <div className="max-w-3xl mx-auto w-full text-center space-y-1.5" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
-              {activeLightboxWork.title}
-            </h3>
-            <p className="text-base text-[#D9C3A3]">
-              {activeLightboxWork.series} · {activeLightboxWork.technique}
-            </p>
-            <p className="text-base md:text-[17px] text-[#FAF8F4]/75 max-w-2xl mx-auto">{activeLightboxWork.notes}</p>
+                <div className="md:col-span-7 space-y-3">
+                  <h3 id="project-modal-title" className="font-display text-3xl md:text-4xl font-medium text-[#11241C]">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-base font-medium text-[#93512E]">{selectedProject.creativeFocus}</p>
+                  <div className="space-y-2.5 text-base md:text-[17px] leading-[1.68] text-[#4E544F]">
+                    {selectedProject.summary.map((para) => (
+                      <p key={para}>{para}</p>
+                    ))}
+                  </div>
+                  {selectedProject.creativeVision && (
+                    <div className="p-4 rounded-xl bg-[#F7F7F5] border border-[#181B19]/10">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-1">
+                        Creative Vision
+                      </p>
+                      <p className="text-base text-[#181B19] leading-relaxed">{selectedProject.creativeVision}</p>
+                    </div>
+                  )}
+                  {selectedProject.projectStatus && (
+                    <p className="text-base font-semibold text-[#93512E] pt-1">
+                      Project Status: <span className="font-normal text-[#181B19]">{selectedProject.projectStatus}</span>
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {selectedProject.characterSections && selectedProject.characterSections.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#181B19]/10">
+                  {selectedProject.characterSections.map((sec) => (
+                    <div key={sec.heading} className="p-4 rounded-xl bg-[#F7F7F5] border border-[#181B19]/10">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-2">
+                        {sec.heading}
+                      </h4>
+                      {sec.description && (
+                        <p className="text-base text-[#4E544F] mb-1.5">{sec.description}</p>
+                      )}
+                      <ul className="space-y-1 text-base text-[#181B19]">
+                        {sec.details.map((detail) => (
+                          <li key={detail}>· {detail}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[#181B19]/10">
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-2.5">
+                    Creative Development
+                  </h4>
+                  <ul className="space-y-1.5 text-base md:text-[17px] text-[#4E544F]">
+                    {selectedProject.creativeDevelopment.map((item) => (
+                      <li key={item}>· {item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-2.5">
+                    AI-Assisted Workflow
+                  </h4>
+                  <ol className="space-y-1.5 text-base md:text-[17px] text-[#4E544F]">
+                    {selectedProject.aiAssistedWorkflow.map((step, i) => (
+                      <li key={step} className="flex items-baseline gap-2.5">
+                        <span className="font-mono text-xs text-[#93512E] tabular-nums">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+
+              {selectedProject.plannedOutputs && (
+                <div className="pt-5 border-t border-[#181B19]/10">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-2.5">
+                    Planned Creative Outputs
+                  </h4>
+                  <p className="text-base md:text-[17px] text-[#181B19]">
+                    {selectedProject.plannedOutputs.join(' · ')}
+                  </p>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#181B19]/10">
+                <div className="p-4 rounded-xl bg-[#F7F7F5] border border-[#181B19]/10">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-1">
+                    Portfolio Presentation
+                  </p>
+                  <p className="text-base text-[#4E544F] leading-relaxed">
+                    {selectedProject.portfolioPresentation}
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#F7F7F5] border border-[#181B19]/10">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-1">
+                    Creative Skills
+                  </p>
+                  <p className="text-base text-[#181B19] leading-relaxed">{selectedProject.creativeSkills}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

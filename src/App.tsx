@@ -5,7 +5,6 @@ import { StartupStudioSection, OriginalIPSection } from './components/StudioAndO
 import { StorybooksSection } from './components/StorybooksAndHeritage';
 import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
 import {
-  BrandingSection,
   EducationArtisticContactSections,
   ProcessAndToolsSections,
 } from './components/BrandingProcessToolsContact';
@@ -35,9 +34,8 @@ export default function App() {
         {/* 7. AI Video, Animation & Cinematic Production */}
         <VideoAnimationSection />
 
-        {/* 8. My Projects (Visual Worlds · Visual Identity) */}
+        {/* 8. My Projects (Original Creative Projects 01-07) */}
         <VisualWorldsSection />
-        <BrandingSection />
 
         {/* 9. My Startup (PETALS Creative Studio) */}
         <StartupStudioSection />

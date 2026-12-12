@@ -100,15 +100,26 @@ export const OriginalIPSection: React.FC = () => {
     };
   }, [selectedCharacter]);
 
-  const filterTabs = ['All Characters', 'MoonMist Series', "Children's Storybook", 'The Crystal Rose Saga', 'Indian Heritage'];
+  const filterTabs = [
+    'All Characters',
+    'The Crystal Rose Saga',
+    "Children's Stories",
+    'Flora: Whispers in the Wind',
+    'Starberry Skies',
+  ];
 
   const visibleCharacters = ORIGINAL_CHARACTERS.filter((char) => {
     if (universeFilter === 'All Characters') return true;
-    if (universeFilter === "Children's Storybook") {
-      return char.universe.includes("Children's") || char.universe.includes('Coco');
+    if (universeFilter === 'The Crystal Rose Saga') {
+      return char.universe.includes('Crystal Rose');
     }
-    if (universeFilter === 'Indian Heritage') {
-      return char.universe.includes('Heritage');
+    if (universeFilter === "Children's Stories") {
+      return (
+        char.universe.includes('Forest That Forgot to Smile') ||
+        char.universe.includes('Little Pencil') ||
+        char.universe.includes('Little Mermaid') ||
+        char.universe.includes('Starberry Skies')
+      );
     }
     return char.universe.includes(universeFilter);
   });
@@ -133,8 +144,8 @@ export const OriginalIPSection: React.FC = () => {
             </p>
           </div>
 
-          {/* A & B: Fantasy Universes */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+          {/* Fantasy Universes */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
             {FANTASY_UNIVERSES.map((universe) => (
               <article
                 key={universe.id}

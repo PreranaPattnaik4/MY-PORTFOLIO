@@ -7,11 +7,11 @@ interface NavbarProps {
 }
 
 const TOP_BAR_LINKS = [
-  { label: 'Artistic Journey', href: '#artistic-journey' },
-  { label: 'Original IP', href: '#original-ip' },
-  { label: 'Visual Worlds', href: '#visual-development' },
+  { label: 'Expertise', href: '#creative-expertise' },
   { label: 'AI Video', href: '#video-animation' },
-  { label: 'Branding', href: '#branding-design' },
+  { label: 'My Projects', href: '#my-projects' },
+  { label: 'My Startup', href: '#creative-projects' },
+  { label: 'Artistic Journey', href: '#artistic-journey' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
@@ -36,26 +36,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#0B120F]/95 backdrop-blur-md border-b border-[#FAF8F4]/10'
-          : 'bg-[#0B120F]/85 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-white/95 backdrop-blur-md border-b border-[#181B19]/10 shadow-xs'
+          : 'bg-white/85 backdrop-blur-sm border-b border-transparent'
       }`}
     >
       <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#home"
-          className="font-display text-xl md:text-2xl font-semibold tracking-tight text-[#FAF8F4] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9C3A3]"
+          className="font-display text-xl md:text-2xl font-semibold tracking-tight text-[#11241C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
         >
           {ARTIST_PROFILE.shortName}
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#C2C9C3]">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#4E544F]">
           {TOP_BAR_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1 hover:text-[#FAF8F4] transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-[#D99B72] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9C3A3]"
+              className="relative py-1 hover:text-[#11241C] transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-[#93512E] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
             >
               {item.label}
             </a>
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
           <button
             type="button"
             onClick={onContactClick}
-            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide text-[#0B120F] bg-[#FAF8F4] hover:bg-[#D9C3A3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B72]"
+            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide text-[#FAF8F4] bg-[#11241C] hover:bg-[#93512E] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
           >
             Contact
           </button>
@@ -77,23 +77,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open full portfolio menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#FAF8F4] hover:bg-[#16221C] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#11241C] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Full 9-Section Navigation Drawer */}
+      {/* Responsive Full Portfolio Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#121C17] border-t border-[#FAF8F4]/10 px-6 py-6 shadow-2xl max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden bg-white border-t border-[#181B19]/10 px-6 py-6 shadow-xl max-h-[82vh] overflow-y-auto">
           <nav aria-label="Full Section Navigation" className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {PORTFOLIO_NAV_LANDMARKS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => jumpTo(`#${item.id}`)}
-                className="text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#EAE6DF] hover:bg-[#1B2A22] hover:text-[#D9C3A3] transition-colors cursor-pointer"
+                className="text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#181B19] hover:bg-[#F7F7F5] hover:text-[#93512E] transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
               setMobileOpen(false);
               onContactClick();
             }}
-            className="mt-4 w-full py-3.5 px-5 text-sm font-medium text-[#0B120F] bg-[#FAF8F4] hover:bg-[#D9C3A3] rounded-lg transition-colors cursor-pointer"
+            className="mt-4 w-full py-3.5 px-5 text-sm font-medium text-[#FAF8F4] bg-[#11241C] hover:bg-[#93512E] rounded-lg transition-colors cursor-pointer"
           >
             Let&apos;s Connect
           </button>

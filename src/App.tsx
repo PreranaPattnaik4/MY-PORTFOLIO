@@ -1,10 +1,14 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroAndJourney } from './components/HeroAndJourney';
-import { StudioAndOriginalIP } from './components/StudioAndOriginalIP';
-import { StorybooksAndHeritage } from './components/StorybooksAndHeritage';
-import { VisualWorldsAndCinema } from './components/VisualWorldsAndCinema';
-import { BrandingProcessToolsContact } from './components/BrandingProcessToolsContact';
+import { StartupStudioSection, OriginalIPSection } from './components/StudioAndOriginalIP';
+import { StorybooksSection } from './components/StorybooksAndHeritage';
+import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
+import {
+  BrandingSection,
+  EducationArtisticContactSections,
+  ProcessAndToolsSections,
+} from './components/BrandingProcessToolsContact';
 
 export default function App() {
   const scrollTo = (selector: string) => {
@@ -15,18 +19,35 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B120F] text-[#EAE6DF] flex flex-col">
+    <div className="min-h-screen bg-white text-[#181B19] flex flex-col">
       <Navbar onContactClick={() => scrollTo('#contact')} />
 
       <main className="flex-1">
+        {/* 1. Hero · 2. About · 3. Creative Expertise · 4. Skills Summary */}
         <HeroAndJourney
-          onExploreWork={() => scrollTo('#original-ip')}
+          onExploreWork={() => scrollTo('#my-projects')}
           onContact={() => scrollTo('#contact')}
         />
-        <StudioAndOriginalIP />
-        <StorybooksAndHeritage />
-        <VisualWorldsAndCinema />
-        <BrandingProcessToolsContact />
+
+        {/* 5. My Creative Process · 6. AI Creative Tools & Production Workflow */}
+        <ProcessAndToolsSections />
+
+        {/* 7. AI Video, Animation & Cinematic Production */}
+        <VideoAnimationSection />
+
+        {/* 8. My Projects (Visual Worlds · Visual Identity) */}
+        <VisualWorldsSection />
+        <BrandingSection />
+
+        {/* 9. My Startup (PETALS Creative Studio) */}
+        <StartupStudioSection />
+
+        {/* 10. Original Creative IP & Children's Books */}
+        <OriginalIPSection />
+        <StorybooksSection />
+
+        {/* Education & Certifications · 11. Artistic Journey · 12. Dark Contact & Footer */}
+        <EducationArtisticContactSections />
       </main>
     </div>
   );

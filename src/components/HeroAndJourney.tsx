@@ -272,25 +272,57 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {SKILLS_SUMMARY.groups.map((group, idx) => {
-              const isFullRow =
-                group.category === 'Generative AI Tools' || idx === SKILLS_SUMMARY.groups.length - 1;
-              return (
-                <div
-                  key={group.category}
-                  className={`p-4 md:p-5 rounded-xl floating-card ${isFullRow ? 'md:col-span-3' : ''}`}
-                >
-                <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                  <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{group.category}</h3>
-                  <span className="font-mono text-xs tabular-nums text-[#93512E]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+          <div className="space-y-6">
+            {[
+              {
+                label: 'GENERATIVE AI & CREATIVE PRODUCTION',
+                columns: 'grid-cols-1 md:grid-cols-3',
+                start: 0,
+                end: 3,
+              },
+              {
+                label: 'CREATIVE TECHNOLOGY TOOLKIT',
+                columns: 'grid-cols-1',
+                start: 3,
+                end: 4,
+              },
+              {
+                label: 'VISUAL DEVELOPMENT & ARTISTIC PRACTICE',
+                columns: 'grid-cols-1 md:grid-cols-3',
+                start: 4,
+                end: 7,
+              },
+              {
+                label: 'AI CREATIVE PROTOTYPING & DEPLOYMENT',
+                columns: 'grid-cols-1',
+                start: 7,
+                end: 8,
+              },
+            ].map((section) => (
+              <div key={section.label}>
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2.5">
+                  {section.label}
+                </p>
+                <div className={`grid ${section.columns} gap-4`}>
+                  {SKILLS_SUMMARY.groups.slice(section.start, section.end).map((group, localIdx) => {
+                    const cardNumber = String(section.start + localIdx + 1).padStart(2, '0');
+                    return (
+                      <div key={group.category} className="p-4 md:p-5 rounded-xl floating-card">
+                        <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                          <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">
+                            {group.category}
+                          </h3>
+                          <span className="font-mono text-xs tabular-nums text-[#93512E]">{cardNumber}</span>
+                        </div>
+                        <p className="text-base md:text-[17px] leading-relaxed text-[#4E544F]">
+                          {group.items.join(' · ')}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
-                  <p className="text-base md:text-[17px] leading-relaxed text-[#4E544F]">{group.items.join(' · ')}</p>
-                </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -147,12 +147,12 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
           aria-label="Portfolio Sections Directory"
           className="relative w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 mt-6 pt-4 border-t border-[#181B19]/10"
         >
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-[#5F7367]">
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 text-sm md:text-[15px] text-[#11241C]">
             {PORTFOLIO_NAV_LANDMARKS.map((landmark) => (
               <a
                 key={landmark.id}
                 href={`#${landmark.id}`}
-                className="hover:text-[#93512E] transition-colors font-medium whitespace-nowrap"
+                className="hover:text-[#93512E] transition-colors font-bold whitespace-nowrap"
               >
                 {landmark.label}
               </a>

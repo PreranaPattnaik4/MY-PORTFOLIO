@@ -50,12 +50,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#4E544F]">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8 text-base font-bold text-[#11241C]">
           {TOP_BAR_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1 hover:text-[#11241C] transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-px after:w-0 after:bg-[#93512E] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
+              className="relative py-1 hover:text-[#93512E] transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 after:bg-[#93512E] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
             >
               {item.label}
             </a>
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
           <button
             type="button"
             onClick={onContactClick}
-            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide text-[#FAF8F4] bg-[#11241C] hover:bg-[#93512E] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
+            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold tracking-wide text-[#FAF8F4] bg-[#11241C] hover:bg-[#93512E] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
           >
             Contact
           </button>
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
                 key={item.id}
                 type="button"
                 onClick={() => jumpTo(`#${item.id}`)}
-                className="text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#181B19] hover:bg-[#F7F7F5] hover:text-[#93512E] transition-colors cursor-pointer"
+                className="text-left py-2.5 px-3 rounded-lg text-base font-bold text-[#11241C] hover:bg-[#F7F7F5] hover:text-[#93512E] transition-colors cursor-pointer"
               >
                 {item.label}
               </button>

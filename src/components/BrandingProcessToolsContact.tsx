@@ -609,9 +609,9 @@ export const EducationArtisticContactSections: React.FC = () => {
             <p>
               © {new Date().getFullYear()} Prerana Kailash Pattnaik · petals.illustrations · PETALS Creative Studio
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-[#EAE6DF]">
               {PORTFOLIO_NAV_LANDMARKS.map((item) => (
-                <a key={item.id} href={`#${item.id}`} className="hover:text-[#FAF8F4] transition-colors">
+                <a key={item.id} href={`#${item.id}`} className="hover:text-[#D9C3A3] transition-colors">
                   {item.label}
                 </a>
               ))}

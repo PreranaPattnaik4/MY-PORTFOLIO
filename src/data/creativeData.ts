@@ -118,7 +118,6 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'video-animation', label: 'AI Video & Animation' },
   { id: 'my-projects', label: 'My Projects' },
   { id: 'creative-projects', label: 'My Startup (PETALS)' },
-  { id: 'original-ip', label: 'Original IP & Books' },
   { id: 'education', label: 'Education' },
   { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'contact', label: 'Contact' },

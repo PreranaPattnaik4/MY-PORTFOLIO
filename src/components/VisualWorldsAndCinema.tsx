@@ -31,7 +31,7 @@ export const VideoAnimationSection: React.FC = () => {
               FROM STILL IMAGINATION TO MOVING STORIES
             </h2>
           </div>
-          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
             Exploring storyboards, character motion, fantasy trailers, storybook animation, and sound experiments
             using playable video placeholders while reels remain in active development.
           </p>
@@ -60,7 +60,7 @@ export const VideoAnimationSection: React.FC = () => {
                     <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-[#D9C3A3]' : 'text-[#93512E]'}`}>
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <p className="text-sm font-medium mt-0.5">{category}</p>
+                    <p className="text-base font-medium mt-0.5">{category}</p>
                   </div>
                   <Film className={`w-4 h-4 shrink-0 ${active ? 'text-[#D9C3A3]' : 'text-[#5F7367]'}`} />
                 </button>
@@ -71,7 +71,7 @@ export const VideoAnimationSection: React.FC = () => {
               <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-1.5">
                 Tools Explored in Video &amp; Sound
               </p>
-              <p className="text-sm leading-relaxed text-[#4E544F]">
+              <p className="text-base leading-relaxed text-[#4E544F]">
                 {AI_VIDEO_TOOLS_EXPLORED.join(' · ')}
               </p>
             </div>
@@ -123,7 +123,7 @@ export const VideoAnimationSection: React.FC = () => {
             </div>
 
             <div className="p-5 md:p-6 space-y-4 bg-white text-[#181B19]">
-              <p className="text-base leading-[1.65] text-[#4E544F]">{activeVideoProject.concept}</p>
+              <p className="text-base md:text-[17px] leading-[1.65] text-[#4E544F]">{activeVideoProject.concept}</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#181B19]/10">
                 <div>
@@ -131,7 +131,7 @@ export const VideoAnimationSection: React.FC = () => {
                     <Layers className="w-3.5 h-3.5" />
                     <span>Production Exploration Pipeline</span>
                   </h4>
-                  <ul className="space-y-2 text-[15px] text-[#4E544F]">
+                  <ul className="space-y-2 text-base text-[#4E544F]">
                     {activeVideoProject.pipeline.map((step, i) => (
                       <li key={step} className="flex items-baseline gap-2.5">
                         <span className="font-mono text-xs text-[#93512E] tabular-nums">
@@ -147,7 +147,7 @@ export const VideoAnimationSection: React.FC = () => {
                   <h4 className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-3">
                     Camera, Lighting &amp; Storyboard Notes
                   </h4>
-                  <ul className="space-y-2 text-[15px] text-[#4E544F]">
+                  <ul className="space-y-2 text-base text-[#4E544F]">
                     {activeVideoProject.cameraAndLightingNotes.map((note) => (
                       <li key={note} className="leading-relaxed">
                         · {note}
@@ -210,7 +210,7 @@ export const VisualWorldsSection: React.FC = () => {
               MY PROJECTS
             </h2>
           </div>
-          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
             Visual Worlds &amp; AI Visual Development and Visual Identity &amp; Branding works crafted across painterly
             and generative mediums.
           </p>
@@ -226,7 +226,7 @@ export const VisualWorldsSection: React.FC = () => {
               VISUAL WORLDS — AI Art &amp; Visual Development
             </h3>
           </div>
-          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
             {PETALS_STUDIO_DATA.masterPaintingStyle} Click any artwork to open the full-screen gallery view.
           </p>
         </div>
@@ -296,7 +296,7 @@ export const VisualWorldsSection: React.FC = () => {
 
               <figcaption className="p-4">
                 <h4 className="font-display text-xl font-medium text-[#11241C]">{work.title}</h4>
-                <p className="mt-0.5 text-sm text-[#5F7367]">
+                <p className="mt-0.5 text-base text-[#5F7367]">
                   {work.series} · {work.technique}
                 </p>
               </figcaption>
@@ -380,10 +380,10 @@ export const VisualWorldsSection: React.FC = () => {
             <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
               {activeLightboxWork.title}
             </h3>
-            <p className="text-sm text-[#D9C3A3]">
+            <p className="text-base text-[#D9C3A3]">
               {activeLightboxWork.series} · {activeLightboxWork.technique}
             </p>
-            <p className="text-base text-[#FAF8F4]/75 max-w-2xl mx-auto">{activeLightboxWork.notes}</p>
+            <p className="text-base md:text-[17px] text-[#FAF8F4]/75 max-w-2xl mx-auto">{activeLightboxWork.notes}</p>
           </div>
         </div>
       )}

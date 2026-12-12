@@ -41,7 +41,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
               className="lg:col-span-7 flex flex-col justify-between py-1 lg:py-2"
             >
               <div>
-                <p className="text-sm md:text-[15px] font-medium text-[#5F7367] mb-3">
+                <p className="text-base font-medium text-[#5F7367] mb-3">
                   {ARTIST_PROFILE.roles.join(' · ')}
                 </p>
 
@@ -57,7 +57,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
                   &ldquo;{ARTIST_PROFILE.philosophy}&rdquo;
                 </blockquote>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#5F7367]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-[#5F7367]">
                   <span>
                     Personal Artist Brand:{' '}
                     <a
@@ -190,20 +190,20 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
 
             <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-base">
               <div>
-                <p className="font-medium text-[#11241C]">Visual Development</p>
-                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
+                <p className="font-semibold text-[17px] text-[#11241C]">Visual Development</p>
+                <p className="mt-1 text-base text-[#5F7367] leading-relaxed">
                   Fantasy universes, environment keys, color scripts &amp; watercolor-gouache hybrids.
                 </p>
               </div>
               <div>
-                <p className="font-medium text-[#11241C]">Character &amp; Storybook IP</p>
-                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
+                <p className="font-semibold text-[17px] text-[#11241C]">Character &amp; Storybook IP</p>
+                <p className="mt-1 text-base text-[#5F7367] leading-relaxed">
                   Consistent character sheets, children&apos;s picture books &amp; heritage storytelling.
                 </p>
               </div>
               <div>
-                <p className="font-medium text-[#11241C]">AI Cinema &amp; Branding</p>
-                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
+                <p className="font-semibold text-[17px] text-[#11241C]">AI Cinema &amp; Branding</p>
+                <p className="mt-1 text-base text-[#5F7367] leading-relaxed">
                   Storyboards, moving-image studies, studio identities &amp; creative campaigns.
                 </p>
               </div>
@@ -243,12 +243,13 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
               digital illustration, my practice combines creative experimentation with evolving technologies.
             </p>
 
-            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm font-medium text-[#11241C]">
+            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-3 text-base font-medium text-[#11241C]">
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">AI-Powered Image Creation</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Character Development</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Animation</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Cinematic Video Production</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Digital Illustration</div>
+              <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">AI Prototyping &amp; Development</div>
             </div>
           </div>
         </div>
@@ -271,23 +272,25 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SKILLS_SUMMARY.groups.map((group, idx) => (
-              <div
-                key={group.category}
-                className={`p-4 md:p-5 rounded-xl floating-card ${
-                  idx === SKILLS_SUMMARY.groups.length - 1 ? 'md:col-span-2 lg:col-span-3' : ''
-                }`}
-              >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {SKILLS_SUMMARY.groups.map((group, idx) => {
+              const isFullRow =
+                group.category === 'Generative AI Tools' || idx === SKILLS_SUMMARY.groups.length - 1;
+              return (
+                <div
+                  key={group.category}
+                  className={`p-4 md:p-5 rounded-xl floating-card ${isFullRow ? 'md:col-span-3' : ''}`}
+                >
                 <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                  <h3 className="text-base font-semibold tracking-tight text-[#11241C]">{group.category}</h3>
+                  <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{group.category}</h3>
                   <span className="font-mono text-xs tabular-nums text-[#93512E]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-sm md:text-[15px] leading-relaxed text-[#4E544F]">{group.items.join(' · ')}</p>
-              </div>
-            ))}
+                  <p className="text-base md:text-[17px] leading-relaxed text-[#4E544F]">{group.items.join(' · ')}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

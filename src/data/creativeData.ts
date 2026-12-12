@@ -798,6 +798,11 @@ export const CREATIVE_PROCESS_STEPS = [
   },
   {
     step: '07',
+    title: 'Prototype & Deploy',
+    summary: 'Interactive AI prototypes, Gemini API apps, rapid multimodal workflows, and live web deployment.',
+  },
+  {
+    step: '08',
     title: 'Final Creative Delivery',
     summary: 'Cohesive illustrations, storybook spreads, concept trailers, brand visuals, and digital experiences.',
   },
@@ -899,6 +904,24 @@ export const SKILLS_SUMMARY = {
       ],
     },
     {
+      category: 'Generative AI Tools',
+      items: [
+        'Google Gemini',
+        'Google Flow',
+        'Google Veo',
+        'Google Imagen',
+        'Google AI Studio',
+        'OpenAI Sora',
+        'Midjourney',
+        'Kling AI',
+        'Seedance 2.0',
+        'Leonardo AI',
+        'Adobe Firefly',
+        'OpenArt',
+        'ElevenLabs',
+      ],
+    },
+    {
       category: 'AI Video & Animation Production',
       items: [
         'AI Filmmaking',
@@ -926,24 +949,6 @@ export const SKILLS_SUMMARY = {
       ],
     },
     {
-      category: 'Generative AI Tools',
-      items: [
-        'Google Gemini',
-        'Google Flow',
-        'Google Veo',
-        'Google Imagen',
-        'Google AI Studio',
-        'OpenAI Sora',
-        'Midjourney',
-        'Kling AI',
-        'Seedance 2.0',
-        'Leonardo AI',
-        'Adobe Firefly',
-        'OpenArt',
-        'ElevenLabs',
-      ],
-    },
-    {
       category: 'Creative Software & Production',
       items: [
         'Adobe Photoshop',
@@ -966,6 +971,19 @@ export const SKILLS_SUMMARY = {
         'AI Voice Generation',
         'Creative Asset Development',
         'End-to-End Creative Production',
+      ],
+    },
+    {
+      category: 'AI Creative Prototyping & Deployment',
+      items: [
+        'Google AI Studio',
+        'Gemini API',
+        'AI-Powered Application Development',
+        'Rapid Prototyping',
+        'Interactive AI Experiences',
+        'Multimodal AI Prototypes',
+        'Firebase Integration',
+        'Prototype Deployment',
       ],
     },
   ],

@@ -25,8 +25,8 @@ export const ProcessAndToolsSections: React.FC = () => (
               MY CREATIVE PROCESS — From Imagination to Production
             </h2>
           </div>
-          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
-            A seven-stage creative workflow uniting story first principles, visual development discipline, and
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
+            An eight-stage creative workflow uniting story first principles, visual development discipline, and
             generative experimentation.
           </p>
         </div>
@@ -42,7 +42,7 @@ export const ProcessAndToolsSections: React.FC = () => (
                   <span className="font-mono text-xs tabular-nums text-[#93512E]">{stage.step}</span>
                   <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{stage.title}</h3>
                 </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#4E544F]">{stage.summary}</p>
+                <p className="mt-2 text-base leading-relaxed text-[#4E544F]">{stage.summary}</p>
               </div>
             </div>
           ))}
@@ -62,7 +62,7 @@ export const ProcessAndToolsSections: React.FC = () => (
               AI Creative Tools &amp; Production Workflow
             </h2>
           </div>
-          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
             Tools explored and integrated across image synthesis, motion studies, hand-painted refinement, and
             multimedia post-production.
           </p>
@@ -81,10 +81,10 @@ export const ProcessAndToolsSections: React.FC = () => (
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-sm md:text-[15px] text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
+                <p className="text-base text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
               </div>
 
-              <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 gap-x-3 gap-y-2 text-sm md:text-[15px] font-medium text-[#11241C]">
+              <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 gap-x-3 gap-y-2 text-base font-medium text-[#11241C]">
                 {group.tools.map((tool) => (
                   <span key={tool} className="truncate">
                     · {tool}
@@ -111,7 +111,7 @@ export const BrandingSection: React.FC = () => (
             VISUAL IDENTITY — Branding &amp; Creative Design
           </h2>
         </div>
-        <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+        <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
           Studio branding, Indian ethnic fashion direction, original watercolor creator assets, and graphic design
           experiments.
         </p>
@@ -146,11 +146,11 @@ export const BrandingSection: React.FC = () => (
               <div>
                 <p className="text-xs font-medium text-[#93512E]">{item.kicker}</p>
                 <h3 className="font-display text-2xl font-medium text-[#11241C] mt-0.5">{item.title}</h3>
-                <p className="text-sm font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
-                <p className="mt-2.5 text-[15px] leading-[1.65] text-[#4E544F]">{item.description}</p>
+                <p className="text-base font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
+                <p className="mt-2.5 text-base md:text-[17px] leading-[1.65] text-[#4E544F]">{item.description}</p>
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-sm text-[#181B19]">
+              <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-base text-[#181B19]">
                 {item.deliverables.join(' · ')}
               </div>
             </div>
@@ -208,7 +208,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 Education &amp; Certifications
               </h2>
             </div>
-            <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
+            <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
               Academic foundations in computer applications and mathematics paired with specialized Generative AI and
               creative problem-solving credentials.
             </p>
@@ -278,7 +278,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                     <h4 className="font-display text-xl font-medium text-[#11241C] leading-snug">{cred.title}</h4>
                   </div>
 
-                  <p className="text-sm md:text-[15px] font-medium text-[#4E544F] leading-relaxed">{cred.meta}</p>
+                  <p className="text-base font-medium text-[#4E544F] leading-relaxed">{cred.meta}</p>
                 </div>
               ))}
             </div>
@@ -300,7 +300,7 @@ export const EducationArtisticContactSections: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-5">
-              <div className="text-[15px] text-[#4E544F] lg:text-right space-y-1">
+              <div className="text-base md:text-[17px] text-[#4E544F] lg:text-right space-y-1">
                 {ARTIST_PROFILE.instagramBio.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -334,7 +334,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h3 className="font-display text-2xl font-medium text-[#11241C] mt-1">
                   {ARTISTIC_JOURNEY_HIGHLIGHTS[0].title}
                 </h3>
-                <p className="mt-2 text-[15px] text-[#4E544F] leading-relaxed">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].note}</p>
+                <p className="mt-2 text-base md:text-[17px] text-[#4E544F] leading-relaxed">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].note}</p>
               </figcaption>
             </figure>
 
@@ -376,7 +376,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                     <figcaption className="p-5">
                       <p className="text-xs font-medium text-[#93512E]">{item.medium}</p>
                       <h4 className="font-display text-xl font-medium text-[#11241C] mt-1">{item.title}</h4>
-                      <p className="mt-1.5 text-sm text-[#4E544F] leading-relaxed">{item.note}</p>
+                      <p className="mt-1.5 text-base text-[#4E544F] leading-relaxed">{item.note}</p>
                     </figcaption>
                   </figure>
                 ))}
@@ -455,7 +455,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                   >
                     <div>
                       <p className="text-xs text-[#95A69B]">Personal Artist Brand</p>
-                      <p className="text-sm font-medium text-[#FAF8F4] mt-1">petals.illustrations</p>
+                      <p className="text-base font-medium text-[#FAF8F4] mt-1">petals.illustrations</p>
                     </div>
                     <Instagram className="w-4 h-4 text-[#D99B72] shrink-0" />
                   </a>
@@ -468,7 +468,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                   >
                     <div>
                       <p className="text-xs text-[#95A69B]">Creative Studio</p>
-                      <p className="text-sm font-medium text-[#FAF8F4] mt-1">petalscreativestudio.com</p>
+                      <p className="text-base font-medium text-[#FAF8F4] mt-1">petalscreativestudio.com</p>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-[#D99B72] shrink-0" />
                   </a>
@@ -482,16 +482,16 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
                   Start a Creative Inquiry
                 </h3>
-                <p className="mt-1.5 text-base text-[#C2C9C3]">
+                <p className="mt-1.5 text-base md:text-[17px] text-[#C2C9C3]">
                   Share your project vision, illustration brief, or studio collaboration idea.
                 </p>
 
                 {submitted ? (
                   <div className="mt-8 p-6 rounded-xl bg-[#0B1410] border border-[#FAF8F4]/10 space-y-4">
-                    <p className="font-medium text-[#FAF8F4]">
+                    <p className="text-base md:text-[17px] font-medium text-[#FAF8F4]">
                       Thank you, {name}. Your creative brief is ready to send.
                     </p>
-                    <p className="text-sm text-[#C2C9C3] leading-relaxed">
+                    <p className="text-base text-[#C2C9C3] leading-relaxed">
                       Launch your email app with this note pre-addressed to{' '}
                       <span className="font-medium text-[#FAF8F4]">{ARTIST_PROFILE.email}</span>.
                     </p>
@@ -519,7 +519,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                   <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="contact-name" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-[#C2C9C3] mb-1.5">
                           Your Name
                         </label>
                         <input
@@ -528,11 +528,11 @@ export const EducationArtisticContactSections: React.FC = () => {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Maya Lin"
-                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
+                          className="w-full px-4 py-2.5 text-base rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
                         />
                       </div>
                       <div>
-                        <label htmlFor="contact-email" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-[#C2C9C3] mb-1.5">
                           Email Address
                         </label>
                         <input
@@ -541,20 +541,20 @@ export const EducationArtisticContactSections: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="maya@studio.com"
-                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
+                          className="w-full px-4 py-2.5 text-base rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="contact-topic" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
+                      <label htmlFor="contact-topic" className="block text-sm font-medium text-[#C2C9C3] mb-1.5">
                         Collaboration Focus
                       </label>
                       <select
                         id="contact-topic"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
-                        className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] focus:outline-none focus:border-[#D99B72]"
+                        className="w-full px-4 py-2.5 text-base rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] focus:outline-none focus:border-[#D99B72]"
                       >
                         <option value="Generative AI Visual Development">Generative AI Visual Development</option>
                         <option value="Children's Book Illustration & Publishing">
@@ -567,7 +567,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-message" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-[#C2C9C3] mb-1.5">
                         Creative Vision &amp; Details
                       </label>
                       <textarea
@@ -576,7 +576,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Tell me about the story, visual world, or project you are imagining..."
-                        className="w-full px-4 py-3 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72] resize-y"
+                        className="w-full px-4 py-3 text-base rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72] resize-y"
                       />
                     </div>
 

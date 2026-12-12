@@ -41,26 +41,26 @@ export const StudioAndOriginalIP: React.FC = () => {
   return (
     <>
       {/* SECTION 4: PETALS CREATIVE STUDIO */}
-      <section id="creative-projects" className="py-16 lg:py-22 bg-white text-[#181B19] border-b border-[#181B19]/10">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section id="creative-projects" className="py-12 lg:py-14 bg-[#0B120F] text-[#EAE6DF] border-b border-[#FAF8F4]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Official Studio Brand Lockup & Positioning */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="p-6 md:p-7 rounded-2xl floating-card text-[#181B19] flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+            <div className="lg:col-span-5">
+              <div className="p-6 md:p-7 rounded-2xl floating-card text-[#EAE6DF] flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
                 <div className="shrink-0">
-                  <PetalsStudioLogo size="md" />
+                  <PetalsStudioLogo darkSurface size="md" />
                 </div>
-                <div className="flex-1 sm:border-l sm:border-[#181B19]/10 sm:pl-6">
-                  <p className="font-display italic text-xl text-[#11241C] leading-snug">
+                <div className="flex-1 sm:border-l sm:border-[#FAF8F4]/10 sm:pl-5">
+                  <p className="font-display italic text-xl text-[#FAF8F4] leading-snug">
                     &ldquo;{PETALS_STUDIO_DATA.tagline}&rdquo;
                   </p>
-                  <div className="mt-4 pt-3.5 border-t border-[#181B19]/10 flex flex-col gap-1.5 text-xs text-[#5F7367]">
+                  <div className="mt-4 pt-3.5 border-t border-[#FAF8F4]/10 flex flex-col gap-1.5 text-xs text-[#95A69B]">
                     <span>Founder &amp; Creative Director: Prerana Kailash Pattnaik</span>
                     <a
                       href={PETALS_STUDIO_DATA.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center sm:justify-start gap-1.5 font-medium text-[#93512E] hover:text-[#11241C] underline underline-offset-4 transition-colors"
+                      className="inline-flex items-center justify-center sm:justify-start gap-1.5 font-medium text-[#D99B72] hover:text-[#FAF8F4] underline underline-offset-4 transition-colors"
                     >
                       <span>petalscreativestudio.com</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -71,33 +71,33 @@ export const StudioAndOriginalIP: React.FC = () => {
             </div>
 
             {/* Right Studio Vision & Master Painting Style */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-7 space-y-4">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D99B72] mb-2">
                   Featured Creative Studio · {PETALS_STUDIO_DATA.role}
                 </p>
-                <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C] text-balance">
+                <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#FAF8F4] text-balance">
                   PETALS Creative Studio
                 </h2>
-                <p className="mt-3.5 text-base leading-[1.7] text-[#4E544F]">
+                <p className="mt-3 text-base leading-[1.68] text-[#C2C9C3]">
                   A fantasy storytelling, illustration, and animation studio created as my flagship creative venture—distinct
                   from my personal sketchbook identity—dedicated to building enduring illustrated worlds, character lore,
                   storybooks, and AI-assisted cinematic visual development.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl floating-card">
-                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-1.5">
+              <div className="p-4 md:p-5 rounded-2xl floating-card">
+                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#D99B72] mb-1.5">
                   PETALS Master Painting Style
                 </p>
-                <p className="text-sm leading-relaxed text-[#181B19]">
+                <p className="text-sm leading-relaxed text-[#EAE6DF]">
                   {PETALS_STUDIO_DATA.masterPaintingStyle}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#4E544F]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-xs md:text-sm text-[#C2C9C3]">
                 {PETALS_STUDIO_DATA.pillars.map((pillar) => (
-                  <p key={pillar} className="py-1.5 border-b border-[#181B19]/10">
+                  <p key={pillar} className="py-1.5 border-b border-[#FAF8F4]/10">
                     · {pillar}
                   </p>
                 ))}
@@ -108,31 +108,31 @@ export const StudioAndOriginalIP: React.FC = () => {
       </section>
 
       {/* SECTION 5: WORLDS OF IMAGINATION — ORIGINAL CREATIVE IP */}
-      <section id="original-ip" className="py-16 lg:py-24 bg-white">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#181B19]/10">
+      <section id="original-ip" className="py-12 lg:py-14 bg-[#0B120F]">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#FAF8F4]/10">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-3">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D99B72] mb-2">
                 Original Creative IP
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#FAF8F4] text-balance">
                 WORLDS OF IMAGINATION — Original Creative IP
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-md leading-relaxed">
+            <p className="text-sm text-[#C2C9C3] max-w-lg leading-relaxed">
               Original interconnected fantasy universes and established character canons crafted in the PETALS
               watercolor-and-gouache painting style.
             </p>
           </div>
 
           {/* A & B: Fantasy Universes */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 mb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
             {FANTASY_UNIVERSES.map((universe) => (
               <article
                 key={universe.id}
                 className="rounded-2xl overflow-hidden floating-card flex flex-col"
               >
-                <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#11241C]">
+                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-[#11241C]">
                   <EditorialImage
                     src={universe.imageUrl}
                     alt={`${universe.title} — ${universe.featuredStory}`}
@@ -144,22 +144,22 @@ export const StudioAndOriginalIP: React.FC = () => {
 
                 <div className="p-5 md:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-[#5F7367] mb-2">
-                      <span className="font-mono text-[#93512E]">{universe.index}</span>
+                    <div className="flex items-center gap-2 text-xs text-[#95A69B] mb-2">
+                      <span className="font-mono text-[#D99B72]">{universe.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{universe.subtitle}</span>
                     </div>
 
-                    <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C]">{universe.title}</h3>
-                    <p className="mt-1 font-display italic text-base text-[#93512E]">{universe.featuredStory}</p>
-                    <p className="mt-2.5 text-sm leading-[1.65] text-[#4E544F]">{universe.overview}</p>
+                    <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">{universe.title}</h3>
+                    <p className="mt-1 font-display italic text-base text-[#D99B72]">{universe.featuredStory}</p>
+                    <p className="mt-2.5 text-sm leading-[1.65] text-[#C2C9C3]">{universe.overview}</p>
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-[#181B19]/10">
-                    <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#5F7367] mb-2">
+                  <div className="mt-4 pt-4 border-t border-[#FAF8F4]/10">
+                    <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#95A69B] mb-2">
                       Canon &amp; Creative Elements
                     </p>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#181B19]">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs text-[#EAE6DF]">
                       {universe.creativeElements.map((el) => (
                         <li key={el} className="leading-relaxed">
                           · {el}
@@ -174,12 +174,12 @@ export const StudioAndOriginalIP: React.FC = () => {
 
           {/* C: Original Character Development */}
           <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D99B72] mb-1.5">
                   C. Original Character Development
                 </p>
-                <h3 className="font-display text-3xl md:text-4xl font-medium text-[#11241C]">
+                <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
                   Established Character Profiles &amp; Consistency Sheets
                 </h3>
               </div>
@@ -196,8 +196,8 @@ export const StudioAndOriginalIP: React.FC = () => {
                       onClick={() => setUniverseFilter(tab)}
                       className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#11241C] text-[#FAF8F4]'
-                          : 'bg-[#F7F7F5] text-[#4E544F] hover:bg-[#E5DEC9] hover:text-[#11241C]'
+                          ? 'bg-[#B46B43] text-[#FAF8F4]'
+                          : 'bg-[#121C17] border border-[#FAF8F4]/10 text-[#C2C9C3] hover:bg-[#1B2A22] hover:text-[#FAF8F4]'
                       }`}
                     >
                       {tab}
@@ -207,7 +207,7 @@ export const StudioAndOriginalIP: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {visibleCharacters.map((char) => (
                 <article
                   key={char.id}
@@ -220,10 +220,10 @@ export const StudioAndOriginalIP: React.FC = () => {
                       setSelectedCharacter(char);
                     }
                   }}
-                  className="group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B46B43]"
+                  className="group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9C3A3]"
                 >
                   <div>
-                    <div className="h-44 sm:h-48 w-full overflow-hidden bg-[#17211D]">
+                    <div className="h-44 w-full overflow-hidden bg-[#17211D]">
                       {char.imageUrl ? (
                         <EditorialImage
                           src={char.imageUrl}
@@ -241,25 +241,25 @@ export const StudioAndOriginalIP: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="p-4 md:p-5">
-                      <p className="text-[11px] font-medium text-[#93512E] truncate">{char.universe}</p>
-                      <h4 className="font-display text-2xl font-medium text-[#11241C] mt-0.5">{char.name}</h4>
-                      <p className="text-xs text-[#5F7367] mt-0.5 truncate">{char.role}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-[#4E544F] line-clamp-2">{char.visualIdentity}</p>
+                    <div className="p-4">
+                      <p className="text-[11px] font-medium text-[#D99B72]">{char.universe}</p>
+                      <h4 className="font-display text-xl font-medium text-[#FAF8F4] mt-0.5">{char.name}</h4>
+                      <p className="text-xs text-[#95A69B] mt-0.5">{char.role}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#C2C9C3]">{char.visualIdentity}</p>
                     </div>
                   </div>
 
-                  <div className="px-4 md:px-5 pb-3.5 pt-2.5 border-t border-[#181B19]/8 flex items-center justify-between">
+                  <div className="px-4 pb-3.5 pt-2.5 border-t border-[#FAF8F4]/10 flex items-center justify-between">
                     <div className="flex items-center gap-1.5" aria-label="Character palette">
                       {char.palette.map((hex) => (
                         <span
                           key={hex}
-                          className="w-3.5 h-3.5 rounded-full border border-[#181B19]/15"
+                          className="w-3.5 h-3.5 rounded-full border border-[#FAF8F4]/20"
                           style={{ backgroundColor: hex }}
                         />
                       ))}
                     </div>
-                    <span className="text-xs font-medium text-[#11241C] group-hover:text-[#B46B43] transition-colors">
+                    <span className="text-xs font-medium text-[#FAF8F4] group-hover:text-[#D9C3A3] transition-colors">
                       View Sheet →
                     </span>
                   </div>
@@ -276,22 +276,22 @@ export const StudioAndOriginalIP: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="character-modal-title"
-          className="fixed inset-0 z-50 bg-[#11241C]/82 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#050A08]/88 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 overflow-y-auto"
           onClick={() => setSelectedCharacter(null)}
         >
           <div
-            className="w-full max-w-4xl bg-white text-[#181B19] rounded-2xl border border-[#181B19]/12 overflow-hidden shadow-2xl my-auto"
+            className="w-full max-w-4xl bg-[#121C17] text-[#EAE6DF] rounded-2xl border border-[#D9C3A3]/20 overflow-hidden shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 bg-[#F7F7F5] border-b border-[#181B19]/10">
-              <p className="text-xs font-medium text-[#5F7367]">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#0B120F] border-b border-[#FAF8F4]/10">
+              <p className="text-xs font-medium text-[#95A69B]">
                 Character Reference Sheet · {selectedCharacter.universe}
               </p>
               <button
                 type="button"
                 onClick={() => setSelectedCharacter(null)}
                 aria-label="Close character profile"
-                className="w-10 h-10 rounded-lg bg-white hover:bg-[#E5DEC9] text-[#11241C] inline-flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-lg bg-[#16221C] hover:bg-[#B46B43] text-[#FAF8F4] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -314,16 +314,16 @@ export const StudioAndOriginalIP: React.FC = () => {
 
               <div className="md:col-span-7 p-6 md:p-8 space-y-5">
                 <div>
-                  <p className="text-xs font-medium text-[#93512E]">{selectedCharacter.universe}</p>
-                  <h3 id="character-modal-title" className="font-display text-3xl md:text-4xl font-medium text-[#11241C]">
+                  <p className="text-xs font-medium text-[#D99B72]">{selectedCharacter.universe}</p>
+                  <h3 id="character-modal-title" className="font-display text-3xl md:text-4xl font-medium text-[#FAF8F4]">
                     {selectedCharacter.name}
                   </h3>
-                  <p className="text-sm text-[#5F7367] mt-1">{selectedCharacter.role}</p>
+                  <p className="text-sm text-[#95A69B] mt-1">{selectedCharacter.role}</p>
                 </div>
 
-                <div className="space-y-4 text-sm leading-relaxed text-[#4E544F] pt-3 border-t border-[#181B19]/10">
+                <div className="space-y-4 text-sm leading-relaxed text-[#C2C9C3] pt-3 border-t border-[#FAF8F4]/10">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#11241C]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
                       Personality &amp; Visual Identity
                     </p>
                     <p className="mt-1">
@@ -332,24 +332,24 @@ export const StudioAndOriginalIP: React.FC = () => {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#11241C]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
                       Costume &amp; Accessory Development
                     </p>
                     <p className="mt-1">{selectedCharacter.costumeAndAccessories}</p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#11241C]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF8F4]">
                       Facial Expressions &amp; Pose Explorations
                     </p>
                     <p className="mt-1">{selectedCharacter.expressionsAndPoses}</p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#F7F7F5]">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E]">
+                  <div className="p-4 rounded-xl bg-[#0B120F] border border-[#FAF8F4]/10">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D99B72]">
                       Character Consistency Reference
                     </p>
-                    <p className="mt-1 text-xs text-[#181B19]">{selectedCharacter.consistencyNotes}</p>
+                    <p className="mt-1 text-xs text-[#EAE6DF]">{selectedCharacter.consistencyNotes}</p>
                   </div>
                 </div>
               </div>

@@ -15,7 +15,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#181B19] flex flex-col">
+    <div className="min-h-screen bg-[#0B120F] text-[#EAE6DF] flex flex-col">
       <Navbar onContactClick={() => scrollTo('#contact')} />
 
       <main className="flex-1">

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Check, Copy, Instagram, Mail, Send, ArrowUpRight } from 'lucide-react';
+import { Check, Copy, Instagram, Linkedin, Mail, Send, ArrowUpRight, GraduationCap, Award } from 'lucide-react';
 import {
   ARTIST_PROFILE,
+  ARTISTIC_JOURNEY_HIGHLIGHTS,
   BRANDING_AND_DESIGN_ITEMS,
   CREATIVE_PROCESS_STEPS,
+  EDUCATION_CREDENTIALS,
   PORTFOLIO_NAV_LANDMARKS,
   TOOL_WORKFLOW_GROUPS,
 } from '../data/creativeData';
-import { CustomArtworkPlate, PetalsStudioLogo } from './ArtworkPlates';
+import { CustomArtworkPlate, EditorialImage, PetalsStudioLogo } from './ArtworkPlates';
 
 export const BrandingProcessToolsContact: React.FC = () => {
   const [name, setName] = useState('');
@@ -45,59 +47,59 @@ export const BrandingProcessToolsContact: React.FC = () => {
   return (
     <>
       {/* SECTION 10: VISUAL IDENTITY — BRANDING & CREATIVE DESIGN */}
-      <section id="branding-design" className="py-16 lg:py-24 bg-white border-t border-[#181B19]/10">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#181B19]/10">
+      <section id="branding-design" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-3">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
                 Branding &amp; Visual Design
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
                 VISUAL IDENTITY — Branding &amp; Creative Design
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-md leading-relaxed">
+            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
               Studio branding, Indian ethnic fashion direction, original watercolor creator assets, and graphic design
               experiments.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {BRANDING_AND_DESIGN_ITEMS.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl overflow-hidden floating-card flex flex-col justify-between"
+                className="rounded-2xl overflow-hidden floating-card grid grid-cols-1 sm:grid-cols-12"
               >
-                <div>
-                  <div className="h-44 sm:h-48 w-full overflow-hidden bg-white flex items-center justify-center border-b border-[#181B19]/8">
-                    {item.id === 'brand-petals' ? (
-                      <div className="p-5 flex flex-col items-center justify-center">
-                        <PetalsStudioLogo size="md" />
-                        <div className="mt-3 flex items-center gap-2" aria-label="PETALS Brand Color Palette">
-                          {['#FFFFFF', '#F7F7F5', '#5F7367', '#11241C', '#B46B43'].map((hex) => (
-                            <span
-                              key={hex}
-                              className="w-4 h-4 rounded-full border border-[#181B19]/15"
-                              style={{ backgroundColor: hex }}
-                            />
-                          ))}
-                        </div>
+                <div className="sm:col-span-5 min-h-[180px] sm:min-h-full overflow-hidden bg-white flex items-center justify-center border-b sm:border-b-0 sm:border-r border-[#181B19]/8">
+                  {item.id === 'brand-petals' ? (
+                    <div className="p-5 flex flex-col items-center justify-center">
+                      <PetalsStudioLogo size="md" />
+                      <div className="mt-3 flex items-center gap-2" aria-label="PETALS Brand Color Palette">
+                        {['#FFFFFF', '#F7F7F5', '#5F7367', '#11241C', '#B46B43'].map((hex) => (
+                          <span
+                            key={hex}
+                            className="w-4 h-4 rounded-full border border-[#181B19]/15"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
                       </div>
-                    ) : (
-                      <CustomArtworkPlate variant={item.plateVariant} title={item.title} />
-                    )}
-                  </div>
-
-                  <div className="p-5 md:p-6">
-                    <p className="text-xs font-medium text-[#93512E]">{item.kicker}</p>
-                    <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C] mt-0.5">{item.title}</h3>
-                    <p className="text-xs font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
-                    <p className="mt-2.5 text-sm leading-[1.6] text-[#4E544F] line-clamp-2">{item.description}</p>
-                  </div>
+                    </div>
+                  ) : (
+                    <CustomArtworkPlate variant={item.plateVariant} title={item.title} />
+                  )}
                 </div>
 
-                <div className="px-5 md:px-6 pb-4 pt-3.5 border-t border-[#181B19]/8 text-xs text-[#181B19]">
-                  {item.deliverables.join(' · ')}
+                <div className="sm:col-span-7 p-5 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-medium text-[#93512E]">{item.kicker}</p>
+                    <h3 className="font-display text-2xl font-medium text-[#11241C] mt-0.5">{item.title}</h3>
+                    <p className="text-xs font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
+                    <p className="mt-2.5 text-sm leading-[1.6] text-[#4E544F]">{item.description}</p>
+                  </div>
+
+                  <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-xs text-[#181B19]">
+                    {item.deliverables.join(' · ')}
+                  </div>
                 </div>
               </article>
             ))}
@@ -106,24 +108,24 @@ export const BrandingProcessToolsContact: React.FC = () => {
       </section>
 
       {/* SECTION 11: MY CREATIVE PROCESS — FROM IMAGINATION TO PRODUCTION */}
-      <section id="process" className="py-16 lg:py-22 bg-white border-t border-[#181B19]/10">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#181B19]/10">
+      <section id="process" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-3">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
                 Production Pipeline
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
                 MY CREATIVE PROCESS — From Imagination to Production
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-md leading-relaxed">
+            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
               A seven-stage creative workflow uniting story first principles, visual development discipline, and
               generative experimentation.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CREATIVE_PROCESS_STEPS.map((stage) => (
               <div
                 key={stage.step}
@@ -143,28 +145,28 @@ export const BrandingProcessToolsContact: React.FC = () => {
       </section>
 
       {/* SECTION 12: AI CREATIVE TOOLS & PRODUCTION WORKFLOW */}
-      <section id="tools" className="py-16 lg:py-22 bg-white border-t border-[#181B19]/10">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#181B19]/10">
+      <section id="tools" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-3">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
                 Studio Ecosystem
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium text-[#11241C] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
                 AI Creative Tools &amp; Production Workflow
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-md leading-relaxed">
+            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
               Tools explored and integrated across image synthesis, motion studies, hand-painted refinement, and
               multimedia post-production.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
             {TOOL_WORKFLOW_GROUPS.map((group, idx) => (
               <div
                 key={group.title}
-                className="p-5 md:p-6 rounded-2xl floating-card flex flex-col justify-between"
+                className="p-5 rounded-2xl floating-card flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
@@ -173,10 +175,10 @@ export const BrandingProcessToolsContact: React.FC = () => {
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <p className="text-sm text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
+                  <p className="text-xs md:text-sm text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
                 </div>
 
-                <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm font-medium text-[#11241C]">
+                <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 gap-x-3 gap-y-2 text-xs md:text-sm font-medium text-[#11241C]">
                   {group.tools.map((tool) => (
                     <span key={tool} className="truncate">
                       · {tool}
@@ -189,102 +191,309 @@ export const BrandingProcessToolsContact: React.FC = () => {
         </div>
       </section>
 
+      {/* EDUCATION & SPECIALIZATION */}
+      <section id="education" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
+            <div>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
+                Academic &amp; Specialized Credentials
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
+                Education &amp; Certifications
+              </h2>
+            </div>
+            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+              Academic foundations in computer applications and mathematics paired with specialized Generative AI and
+              creative problem-solving credentials.
+            </p>
+          </div>
+
+          {/* Unified Education Card */}
+          <article className="p-5 md:p-6 rounded-2xl floating-card mb-5">
+            <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#181B19]/8">
+              <div className="flex items-center gap-2.5">
+                <GraduationCap className="w-4 h-4 text-[#93512E] shrink-0" />
+                <h3 className="font-display text-2xl font-medium text-[#11241C]">Education</h3>
+              </div>
+              <span className="text-xs font-medium tracking-[0.08em] uppercase text-[#5F7367]">
+                Academic Degrees
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+              {EDUCATION_CREDENTIALS.filter((cred) => cred.type === 'degree').map((cred, idx) => (
+                <div
+                  key={cred.id}
+                  className={idx > 0 ? 'pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-[#181B19]/8 md:pl-8' : ''}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-xs font-medium tracking-[0.08em] uppercase text-[#93512E]">
+                      {cred.category}
+                    </span>
+                    <span className="font-mono text-xs tabular-nums text-[#5F7367]">{cred.index}</span>
+                  </div>
+                  <p className="text-base md:text-[17px] font-medium text-[#11241C] tabular-nums leading-snug">
+                    {cred.title} – {cred.meta}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* Unified Specializations & Certifications Card */}
+          <article className="p-5 md:p-6 rounded-2xl floating-card">
+            <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#181B19]/8">
+              <div className="flex items-center gap-2.5">
+                <Award className="w-4 h-4 text-[#93512E] shrink-0" />
+                <h3 className="font-display text-2xl font-medium text-[#11241C]">
+                  Specializations &amp; Certifications
+                </h3>
+              </div>
+              <span className="text-xs font-medium tracking-[0.08em] uppercase text-[#5F7367]">
+                Generative AI &amp; Creative Thinking
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+              {EDUCATION_CREDENTIALS.filter((cred) => cred.type === 'certification').map((cred, idx) => (
+                <div
+                  key={cred.id}
+                  className={`flex flex-col justify-between gap-2.5 ${
+                    idx > 0 ? 'pt-4 sm:pt-0 border-t sm:border-t-0 xl:border-l border-[#181B19]/8 xl:pl-5' : ''
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[11px] font-medium tracking-[0.08em] uppercase text-[#93512E]">
+                        {cred.category}
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums text-[#5F7367]">{cred.index}</span>
+                    </div>
+                    <h4 className="font-display text-xl font-medium text-[#11241C] leading-snug">{cred.title}</h4>
+                  </div>
+
+                  <p className="text-xs md:text-[13px] font-medium text-[#4E544F] leading-relaxed">{cred.meta}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* MY ARTISTIC JOURNEY — petals.illustrations */}
+      <section id="artistic-journey" className="py-20 lg:py-28 bg-white border-t border-[#181B19]/10">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end mb-14 pb-8 border-b border-[#181B19]/10">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-3">
+                Personal Artist Brand · petals.illustrations
+              </p>
+              <h2 className="font-display text-4xl md:text-5xl font-medium leading-[1.08] text-[#11241C] text-balance">
+                MY ARTISTIC JOURNEY — Every Creation Holds a Piece of Me
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-5">
+              <div className="text-sm text-[#4E544F] lg:text-right space-y-1">
+                {ARTIST_PROFILE.instagramBio.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+              <a
+                href={ARTIST_PROFILE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-5 py-3 text-xs font-medium text-[#FAF8F4] bg-[#11241C] hover:bg-[#B46B43] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Follow @petals.illustrations</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Large Signature Personal Sketchbook Plate */}
+            <figure className="lg:col-span-5 rounded-2xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 flex flex-col">
+              <div className="aspect-[3/4] w-full overflow-hidden bg-white border-b border-[#181B19]/10">
+                <EditorialImage
+                  src={ARTISTIC_JOURNEY_HIGHLIGHTS[0].imageUrl}
+                  alt="Hand-drawn character sketch with watercolor palette and Prerana Kailash Pattnaik editorial signature card"
+                  fallbackTitle="petals.illustrations Sketchbook & Watercolor Art"
+                  plateVariant="botanical"
+                  className="w-full h-full object-contain bg-white"
+                />
+              </div>
+              <figcaption className="p-6">
+                <p className="text-xs text-[#93512E] font-medium">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].medium}</p>
+                <h3 className="font-display text-2xl font-medium text-[#11241C] mt-1">
+                  {ARTISTIC_JOURNEY_HIGHLIGHTS[0].title}
+                </h3>
+                <p className="mt-2 text-sm text-[#4E544F] leading-relaxed">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].note}</p>
+              </figcaption>
+            </figure>
+
+            {/* Right Column: Artistic Evolution Story + Secondary Visual Plates */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+              <div className="p-8 rounded-2xl bg-[#F7F7F5] border border-[#181B19]/10 space-y-4">
+                <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C]">
+                  From Sketchbook Watercolors to Generative Worlds
+                </h3>
+                <p className="text-sm md:text-[15px] leading-[1.75] text-[#4E544F]">
+                  Before creative studios or AI tools, my path began quietly as a self-taught artist—exploring
+                  botanical petals, delicate linework, and expressive color washes on paper. Under{' '}
+                  <strong className="font-semibold text-[#11241C]">petals.illustrations</strong>, I share personal
+                  artwork, floral and botanical paintings, watercolor-inspired studies, and experiments that keep my
+                  creative voice grounded and deeply personal.
+                </p>
+                <p className="text-sm md:text-[15px] leading-[1.75] text-[#4E544F]">
+                  While <strong className="font-semibold text-[#11241C]">PETALS Creative Studio</strong> serves as my
+                  creative production and storytelling venture, <strong className="font-semibold text-[#11241C]">petals.illustrations</strong>{' '}
+                  remains the living sketchbook—honest, intimate, and driven by pure artistic wonder.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
+                {ARTISTIC_JOURNEY_HIGHLIGHTS.slice(1).map((item) => (
+                  <figure
+                    key={item.title}
+                    className="rounded-2xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 flex flex-col"
+                  >
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#11241C]">
+                      <EditorialImage
+                        src={item.imageUrl}
+                        alt={item.title}
+                        fallbackTitle={item.title}
+                        plateVariant={item.plateVariant}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="p-5">
+                      <p className="text-[11px] font-medium text-[#93512E]">{item.medium}</p>
+                      <h4 className="font-display text-xl font-medium text-[#11241C] mt-1">{item.title}</h4>
+                      <p className="mt-1.5 text-xs text-[#4E544F] leading-relaxed">{item.note}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 13: CONTACT & EDITORIAL FOOTER */}
-      <footer id="contact" className="bg-white text-[#181B19] border-t border-[#181B19]/10 pt-16 lg:pt-24 pb-10">
-        <div className="max-w-[1540px] mx-auto px-5 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#181B19]/10">
+      <footer id="contact" className="bg-[#0B1410] text-[#EAE6DF] border-t border-[#FAF8F4]/10 pt-12 lg:pt-14 pb-8">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-[#FAF8F4]/10">
             {/* Left Direct Channels */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-4">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#D99B72] mb-2">
                   Contact &amp; Creative Collaboration
                 </p>
-                <h2 className="font-display text-4xl md:text-5xl font-medium leading-[1.08] text-[#11241C] text-balance">
+                <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium leading-[1.08] text-[#FAF8F4] text-balance">
                   Let&apos;s Shape a Visual World Together
                 </h2>
-                <p className="mt-6 text-base leading-[1.75] text-[#4E544F] max-w-xl">
+                <p className="mt-4 text-base leading-[1.68] text-[#C2C9C3] max-w-xl">
                   Open to collaborations across Generative AI art direction, visual development, illustrated storytelling,
                   storybook design, and AI creative production.
                 </p>
               </div>
 
-              <div className="mt-10 space-y-4">
+              <div className="mt-6 space-y-3.5">
                 {/* Email */}
-                <div className="p-5 rounded-xl floating-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-5 rounded-xl floating-card-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs text-[#5F7367]">Email</p>
+                    <p className="text-xs text-[#95A69B]">Email</p>
                     <a
                       href={`mailto:${ARTIST_PROFILE.email}`}
-                      className="mt-1 inline-flex items-center gap-2 text-base font-medium text-[#11241C] hover:text-[#B46B43] transition-colors"
+                      className="mt-1 inline-flex items-center gap-2 text-base font-medium text-[#FAF8F4] hover:text-[#D9C3A3] transition-colors"
                     >
-                      <Mail className="w-4 h-4 text-[#B46B43]" />
+                      <Mail className="w-4 h-4 text-[#D99B72]" />
                       <span>{ARTIST_PROFILE.email}</span>
                     </a>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-white border border-[#181B19]/12 hover:bg-[#EFEFED] text-[#11241C] transition-colors cursor-pointer self-start sm:self-center whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 hover:bg-[#1B2D24] text-[#FAF8F4] transition-colors cursor-pointer self-start sm:self-center whitespace-nowrap shrink-0"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-[#5F7367]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[#D9C3A3]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy Email'}</span>
                   </button>
                 </div>
 
+                {/* LinkedIn */}
+                <a
+                  href={ARTIST_PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-5 rounded-xl floating-card-dark floating-card-dark-interactive flex items-center justify-between gap-4"
+                >
+                  <div>
+                    <p className="text-xs text-[#95A69B]">LinkedIn</p>
+                    <p className="mt-1 inline-flex items-center gap-2 text-base font-medium text-[#FAF8F4]">
+                      <Linkedin className="w-4 h-4 text-[#D99B72] shrink-0" />
+                      <span>linkedin.com/in/prerana-pattnaik</span>
+                    </p>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#D99B72] shrink-0" />
+                </a>
+
                 {/* Instagram & Studio Links */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <a
                     href={ARTIST_PROFILE.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-4 rounded-xl floating-card floating-card-interactive flex items-center justify-between gap-3"
+                    className="p-4 rounded-xl floating-card-dark floating-card-dark-interactive flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-xs text-[#5F7367]">Personal Artist Brand</p>
-                      <p className="text-sm font-medium text-[#11241C] mt-1">petals.illustrations</p>
+                      <p className="text-xs text-[#95A69B]">Personal Artist Brand</p>
+                      <p className="text-sm font-medium text-[#FAF8F4] mt-1">petals.illustrations</p>
                     </div>
-                    <Instagram className="w-4 h-4 text-[#B46B43] shrink-0" />
+                    <Instagram className="w-4 h-4 text-[#D99B72] shrink-0" />
                   </a>
 
                   <a
                     href={ARTIST_PROFILE.studioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-4 rounded-xl floating-card floating-card-interactive flex items-center justify-between gap-3"
+                    className="p-4 rounded-xl floating-card-dark floating-card-dark-interactive flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-xs text-[#5F7367]">Creative Studio</p>
-                      <p className="text-sm font-medium text-[#11241C] mt-1">petalscreativestudio.com</p>
+                      <p className="text-xs text-[#95A69B]">Creative Studio</p>
+                      <p className="text-sm font-medium text-[#FAF8F4] mt-1">petalscreativestudio.com</p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#B46B43] shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-[#D99B72] shrink-0" />
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Right Collaboration Inquiry Form */}
-            <div className="lg:col-span-6">
-              <div className="p-5 md:p-7 rounded-2xl floating-card text-[#181B19]">
-                <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C]">
+            <div className="lg:col-span-7">
+              <div className="p-5 md:p-6 rounded-2xl floating-card-dark text-[#EAE6DF]">
+                <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
                   Start a Creative Inquiry
                 </h3>
-                <p className="mt-1.5 text-sm text-[#4E544F]">
+                <p className="mt-1.5 text-sm text-[#C2C9C3]">
                   Share your project vision, illustration brief, or studio collaboration idea.
                 </p>
 
                 {submitted ? (
-                  <div className="mt-8 p-6 rounded-xl bg-white border border-[#181B19]/10 space-y-4">
-                    <p className="font-medium text-[#11241C]">
+                  <div className="mt-8 p-6 rounded-xl bg-[#0B1410] border border-[#FAF8F4]/10 space-y-4">
+                    <p className="font-medium text-[#FAF8F4]">
                       Thank you, {name}. Your creative brief is ready to send.
                     </p>
-                    <p className="text-sm text-[#4E544F] leading-relaxed">
+                    <p className="text-sm text-[#C2C9C3] leading-relaxed">
                       Launch your email app with this note pre-addressed to{' '}
-                      <span className="font-medium text-[#11241C]">{ARTIST_PROFILE.email}</span>.
+                      <span className="font-medium text-[#FAF8F4]">{ARTIST_PROFILE.email}</span>.
                     </p>
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <a
                         href={mailtoHref}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#11241C] hover:bg-[#1B372B] rounded-lg transition-colors"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-[#0B1410] bg-[#FAF8F4] hover:bg-[#D9C3A3] rounded-lg transition-colors"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Open in Email App</span>
@@ -295,7 +504,7 @@ export const BrandingProcessToolsContact: React.FC = () => {
                           setSubmitted(false);
                           setMessage('');
                         }}
-                        className="px-4 py-2.5 text-xs font-medium text-[#4E544F] hover:text-[#11241C] cursor-pointer"
+                        className="px-4 py-2.5 text-xs font-medium text-[#C2C9C3] hover:text-[#FAF8F4] cursor-pointer"
                       >
                         Write Another Note
                       </button>
@@ -305,7 +514,7 @@ export const BrandingProcessToolsContact: React.FC = () => {
                   <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="contact-name" className="block text-xs font-medium text-[#4E544F] mb-1.5">
+                        <label htmlFor="contact-name" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
                           Your Name
                         </label>
                         <input
@@ -314,11 +523,11 @@ export const BrandingProcessToolsContact: React.FC = () => {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Maya Lin"
-                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-white border border-[#181B19]/12 text-[#181B19] focus:outline-none focus:border-[#B46B43]"
+                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
                         />
                       </div>
                       <div>
-                        <label htmlFor="contact-email" className="block text-xs font-medium text-[#4E544F] mb-1.5">
+                        <label htmlFor="contact-email" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
                           Email Address
                         </label>
                         <input
@@ -327,20 +536,20 @@ export const BrandingProcessToolsContact: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="maya@studio.com"
-                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-white border border-[#181B19]/12 text-[#181B19] focus:outline-none focus:border-[#B46B43]"
+                          className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="contact-topic" className="block text-xs font-medium text-[#4E544F] mb-1.5">
+                      <label htmlFor="contact-topic" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
                         Collaboration Focus
                       </label>
                       <select
                         id="contact-topic"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
-                        className="w-full px-4 py-2.5 text-sm rounded-lg bg-white border border-[#181B19]/12 text-[#181B19] focus:outline-none focus:border-[#B46B43]"
+                        className="w-full px-4 py-2.5 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] focus:outline-none focus:border-[#D99B72]"
                       >
                         <option value="Generative AI Visual Development">Generative AI Visual Development</option>
                         <option value="Children's Book Illustration & Publishing">
@@ -353,7 +562,7 @@ export const BrandingProcessToolsContact: React.FC = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-message" className="block text-xs font-medium text-[#4E544F] mb-1.5">
+                      <label htmlFor="contact-message" className="block text-xs font-medium text-[#C2C9C3] mb-1.5">
                         Creative Vision &amp; Details
                       </label>
                       <textarea
@@ -362,12 +571,12 @@ export const BrandingProcessToolsContact: React.FC = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Tell me about the story, visual world, or project you are imagining..."
-                        className="w-full px-4 py-3 text-sm rounded-lg bg-white border border-[#181B19]/12 text-[#181B19] focus:outline-none focus:border-[#B46B43] resize-y"
+                        className="w-full px-4 py-3 text-sm rounded-lg bg-[#0B1410] border border-[#FAF8F4]/15 text-[#FAF8F4] placeholder:text-[#7F8F84] focus:outline-none focus:border-[#D99B72] resize-y"
                       />
                     </div>
 
                     {errorMsg && (
-                      <p role="alert" className="text-xs font-medium text-[#93512E]">
+                      <p role="alert" className="text-xs font-medium text-[#D99B72]">
                         {errorMsg}
                       </p>
                     )}
@@ -375,12 +584,12 @@ export const BrandingProcessToolsContact: React.FC = () => {
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#11241C] hover:bg-[#1B372B] rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#0B1410] bg-[#FAF8F4] hover:bg-[#D9C3A3] rounded-lg transition-colors cursor-pointer"
                       >
                         <Send className="w-4 h-4" />
                         <span>Prepare Inquiry</span>
                       </button>
-                      <a href={mailtoHref} className="text-xs font-medium text-[#93512E] hover:underline">
+                      <a href={mailtoHref} className="text-xs font-medium text-[#D99B72] hover:underline">
                         Or open email directly →
                       </a>
                     </div>
@@ -391,13 +600,13 @@ export const BrandingProcessToolsContact: React.FC = () => {
           </div>
 
           {/* Quiet Editorial Footer */}
-          <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#5F7367]">
+          <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#95A69B]">
             <p>
               © {new Date().getFullYear()} Prerana Kailash Pattnaik · petals.illustrations · PETALS Creative Studio
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {PORTFOLIO_NAV_LANDMARKS.map((item) => (
-                <a key={item.id} href={`#${item.id}`} className="hover:text-[#11241C] transition-colors">
+                <a key={item.id} href={`#${item.id}`} className="hover:text-[#FAF8F4] transition-colors">
                   {item.label}
                 </a>
               ))}

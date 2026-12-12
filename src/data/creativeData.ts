@@ -104,6 +104,7 @@ export const ARTIST_PROFILE = {
     '🌸 Illustrations • Art • Imagination',
   ],
   studioUrl: 'https://petalscreativestudio.com/',
+  linkedinUrl: 'https://www.linkedin.com/in/prerana-pattnaik/',
   heroPortrait: '/src/assets/images/hero_creative_director_1797057872522.jpg',
 };
 
@@ -111,12 +112,13 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'creative-expertise', label: 'Creative Expertise' },
-  { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'creative-projects', label: 'Creative Projects' },
   { id: 'original-ip', label: 'Original IP' },
   { id: 'visual-development', label: 'Visual Development' },
   { id: 'video-animation', label: 'AI Video & Animation' },
   { id: 'branding-design', label: 'Branding & Design' },
+  { id: 'education', label: 'Education' },
+  { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -967,3 +969,80 @@ export const SKILLS_SUMMARY = {
     },
   ],
 };
+
+export interface EducationCredential {
+  id: string;
+  index: string;
+  type: 'degree' | 'certification';
+  category: string;
+  title: string;
+  institutionOrIssuer: string;
+  meta: string;
+}
+
+export const EDUCATION_CREDENTIALS: EducationCredential[] = [
+  {
+    id: 'mca-berhampur',
+    index: '01',
+    type: 'degree',
+    category: 'Postgraduate Degree',
+    title: 'Master of Computer Applications (MCA)',
+    institutionOrIssuer: 'Berhampur University',
+    meta: 'Berhampur University | 74% | 2009',
+  },
+  {
+    id: 'ba-math-khalikote',
+    index: '02',
+    type: 'degree',
+    category: 'Undergraduate Honours',
+    title: 'B.A. Mathematics (Hons)',
+    institutionOrIssuer: 'Khalikote (Auto) College',
+    meta: 'Khalikote (Auto) College | 60% | 2006',
+  },
+  {
+    id: 'adobe-genai-specialization',
+    index: '03',
+    type: 'certification',
+    category: 'Specialization',
+    title: 'Adobe',
+    institutionOrIssuer: 'Adobe',
+    meta: 'Generative AI for Creative Workflows Specialization',
+  },
+  {
+    id: 'ibm-prompt-engineering',
+    index: '04',
+    type: 'certification',
+    category: 'Certification',
+    title: 'IBM',
+    institutionOrIssuer: 'IBM',
+    meta: 'Prompt Engineering for Generative AI: Build Better AI Prompts',
+  },
+  {
+    id: 'ibm-creative-critical-thinking',
+    index: '05',
+    type: 'certification',
+    category: 'Certification',
+    title: 'IBM',
+    institutionOrIssuer: 'IBM',
+    meta: 'Solving Problems with Creative and Critical Thinking',
+  },
+  {
+    id: 'ibm-genai-essentials',
+    index: '06',
+    type: 'certification',
+    category: 'Certification',
+    title: 'IBM',
+    institutionOrIssuer: 'IBM',
+    meta: 'Generative AI Essentials: From Fundamentals to Real-World Applications',
+  },
+  {
+    id: 'google-startups-prompt-to-prototype',
+    index: '07',
+    type: 'certification',
+    category: 'Startup School',
+    title: 'Google for Startups',
+    institutionOrIssuer: 'Google for Startups',
+    meta: 'Google for Startups – Startup School: Prompt to Prototype',
+  },
+];
+

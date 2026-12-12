@@ -41,7 +41,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
               className="lg:col-span-7 flex flex-col justify-between py-1 lg:py-2"
             >
               <div>
-                <p className="text-xs md:text-[13px] font-medium text-[#5F7367] mb-3">
+                <p className="text-sm md:text-[15px] font-medium text-[#5F7367] mb-3">
                   {ARTIST_PROFILE.roles.join(' · ')}
                 </p>
 
@@ -53,11 +53,11 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
                   Generative AI Creative Production &amp; Visual Development
                 </p>
 
-                <blockquote className="mt-5 text-base md:text-[18px] leading-[1.65] text-[#4E544F] max-w-[65ch]">
+                <blockquote className="mt-5 text-[17px] md:text-[20px] leading-[1.65] text-[#4E544F] max-w-[65ch]">
                   &ldquo;{ARTIST_PROFILE.philosophy}&rdquo;
                 </blockquote>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5F7367]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#5F7367]">
                   <span>
                     Personal Artist Brand:{' '}
                     <a
@@ -173,7 +173,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
             </h2>
           </div>
 
-          <div className="lg:col-span-8 space-y-3.5 text-base leading-[1.68] text-[#4E544F]">
+          <div className="lg:col-span-8 space-y-4 text-[17px] leading-[1.68] text-[#4E544F]">
             <p className="text-[#181B19]">
               My creative practice unites hand-painted artistic intuition, character and narrative worldbuilding, and
               emerging Generative AI workflows. As a self-taught illustrator and the Founder &amp; Creative Director of{' '}
@@ -188,22 +188,22 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
               and character soul.
             </p>
 
-            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-base">
               <div>
                 <p className="font-medium text-[#11241C]">Visual Development</p>
-                <p className="mt-1 text-xs text-[#5F7367] leading-relaxed">
+                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
                   Fantasy universes, environment keys, color scripts &amp; watercolor-gouache hybrids.
                 </p>
               </div>
               <div>
                 <p className="font-medium text-[#11241C]">Character &amp; Storybook IP</p>
-                <p className="mt-1 text-xs text-[#5F7367] leading-relaxed">
+                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
                   Consistent character sheets, children&apos;s picture books &amp; heritage storytelling.
                 </p>
               </div>
               <div>
                 <p className="font-medium text-[#11241C]">AI Cinema &amp; Branding</p>
-                <p className="mt-1 text-xs text-[#5F7367] leading-relaxed">
+                <p className="mt-1 text-sm text-[#5F7367] leading-relaxed">
                   Storyboards, moving-image studies, studio identities &amp; creative campaigns.
                 </p>
               </div>
@@ -233,7 +233,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
             </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-3.5 text-base leading-[1.68] text-[#4E544F]">
+          <div className="lg:col-span-8 space-y-4 text-[17px] leading-[1.68] text-[#4E544F]">
             <p className="text-[#181B19]">
               I bring together artistic foundations, Generative AI technologies and visual storytelling to transform
               creative ideas into compelling visual experiences.
@@ -243,7 +243,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
               digital illustration, my practice combines creative experimentation with evolving technologies.
             </p>
 
-            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs font-medium text-[#11241C]">
+            <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm font-medium text-[#11241C]">
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">AI-Powered Image Creation</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Character Development</div>
               <div className="py-1.5 border-l-2 border-[#93512E]/60 pl-3">Animation</div>
@@ -266,7 +266,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
                 {SKILLS_SUMMARY.heading}
               </h2>
             </div>
-            <p className="lg:col-span-8 text-sm md:text-base leading-[1.65] text-[#181B19] font-medium">
+            <p className="lg:col-span-8 text-base md:text-[17px] leading-[1.65] text-[#181B19] font-medium">
               {SKILLS_SUMMARY.lead}
             </p>
           </div>
@@ -280,12 +280,12 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
                 }`}
               >
                 <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                  <h3 className="text-sm font-semibold tracking-tight text-[#11241C]">{group.category}</h3>
-                  <span className="font-mono text-[11px] tabular-nums text-[#93512E]">
+                  <h3 className="text-base font-semibold tracking-tight text-[#11241C]">{group.category}</h3>
+                  <span className="font-mono text-xs tabular-nums text-[#93512E]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-xs md:text-[13px] leading-relaxed text-[#4E544F]">{group.items.join(' · ')}</p>
+                <p className="text-sm md:text-[15px] leading-relaxed text-[#4E544F]">{group.items.join(' · ')}</p>
               </div>
             ))}
           </div>

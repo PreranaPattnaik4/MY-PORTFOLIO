@@ -36,7 +36,7 @@ export const StorybooksSection: React.FC = () => {
                 STORIES THAT BLOOM — Children&apos;s Books &amp; Illustrated Publishing
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+            <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
               Picture-book storytelling, watercolor interior explorations, character consistency, and page layout
               concepts designed for young readers and dreamers.
             </p>
@@ -86,13 +86,13 @@ export const StorybooksSection: React.FC = () => {
                     <h3 className="font-display text-2xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors">
                       {book.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4E544F]">{book.summary}</p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#4E544F]">{book.summary}</p>
                   </div>
                 </div>
 
                 <div className="px-4 md:px-5 pb-4 pt-3 border-t border-[#181B19]/10 flex items-center justify-between gap-3">
-                  <span className="text-[11px] text-[#5F7367]">{book.statusNote}</span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
+                  <span className="text-xs text-[#5F7367]">{book.statusNote}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>Inspect Book</span>
                   </span>
@@ -150,10 +150,10 @@ export const StorybooksSection: React.FC = () => {
                   <h3 id="book-modal-title" className="font-display text-3xl font-medium text-[#11241C]">
                     {activeBook.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#4E544F] leading-relaxed">{activeBook.summary}</p>
+                  <p className="mt-2 text-[15px] text-[#4E544F] leading-relaxed">{activeBook.summary}</p>
                 </div>
 
-                <div className="pt-4 border-t border-[#181B19]/10 space-y-3 text-sm">
+                <div className="pt-4 border-t border-[#181B19]/10 space-y-3 text-[15px]">
                   <p>
                     <strong className="text-[#11241C]">Featured Characters:</strong>{' '}
                     <span className="text-[#4E544F]">{activeBook.characters}</span>
@@ -168,7 +168,7 @@ export const StorybooksSection: React.FC = () => {
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-2.5">
                     Publishing &amp; Production Showcase
                   </p>
-                  <ul className="space-y-1.5 text-sm text-[#4E544F]">
+                  <ul className="space-y-1.5 text-[15px] text-[#4E544F]">
                     {activeBook.productionShowcase.map((step) => (
                       <li key={step}>· {step}</li>
                     ))}

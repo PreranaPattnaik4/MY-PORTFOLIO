@@ -54,7 +54,7 @@ export const StartupStudioSection: React.FC = () => (
             <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
               PETALS Creative Studio
             </h2>
-            <p className="mt-3 text-base leading-[1.68] text-[#4E544F]">
+            <p className="mt-3 text-[17px] leading-[1.68] text-[#4E544F]">
               A fantasy storytelling, illustration, and animation studio created as my flagship creative venture—distinct
               from my personal sketchbook identity—dedicated to building enduring illustrated worlds, character lore,
               storybooks, and AI-assisted cinematic visual development.
@@ -65,12 +65,12 @@ export const StartupStudioSection: React.FC = () => (
             <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-1.5">
               PETALS Master Painting Style
             </p>
-            <p className="text-sm leading-relaxed text-[#181B19]">
+            <p className="text-[15px] leading-relaxed text-[#181B19]">
               {PETALS_STUDIO_DATA.masterPaintingStyle}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-xs md:text-sm text-[#4E544F]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-sm md:text-[15px] text-[#4E544F]">
             {PETALS_STUDIO_DATA.pillars.map((pillar) => (
               <p key={pillar} className="py-1.5 border-b border-[#181B19]/10">
                 · {pillar}
@@ -127,7 +127,7 @@ export const OriginalIPSection: React.FC = () => {
                 WORLDS OF IMAGINATION — Original Creative IP
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+            <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
               Original interconnected fantasy universes and established character canons crafted in the PETALS
               watercolor-and-gouache painting style.
             </p>
@@ -159,15 +159,15 @@ export const OriginalIPSection: React.FC = () => {
                     </div>
 
                     <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C]">{universe.title}</h3>
-                    <p className="mt-1 font-display italic text-base text-[#93512E]">{universe.featuredStory}</p>
-                    <p className="mt-2.5 text-sm leading-[1.65] text-[#4E544F]">{universe.overview}</p>
+                    <p className="mt-1 font-display italic text-[17px] text-[#93512E]">{universe.featuredStory}</p>
+                    <p className="mt-2.5 text-[15px] leading-[1.68] text-[#4E544F]">{universe.overview}</p>
                   </div>
 
                   <div className="mt-4 pt-4 border-t border-[#181B19]/10">
                     <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#5F7367] mb-2">
                       Canon &amp; Creative Elements
                     </p>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs text-[#181B19]">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm text-[#181B19]">
                       {universe.creativeElements.map((el) => (
                         <li key={el} className="leading-relaxed">
                           · {el}
@@ -250,10 +250,10 @@ export const OriginalIPSection: React.FC = () => {
                     </div>
 
                     <div className="p-4">
-                      <p className="text-[11px] font-medium text-[#93512E]">{char.universe}</p>
+                      <p className="text-xs font-medium text-[#93512E]">{char.universe}</p>
                       <h4 className="font-display text-xl font-medium text-[#11241C] mt-0.5">{char.name}</h4>
-                      <p className="text-xs text-[#5F7367] mt-0.5">{char.role}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-[#4E544F]">{char.visualIdentity}</p>
+                      <p className="text-sm text-[#5F7367] mt-0.5">{char.role}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#4E544F]">{char.visualIdentity}</p>
                     </div>
                   </div>
 
@@ -326,10 +326,10 @@ export const OriginalIPSection: React.FC = () => {
                   <h3 id="character-modal-title" className="font-display text-3xl md:text-4xl font-medium text-[#11241C]">
                     {selectedCharacter.name}
                   </h3>
-                  <p className="text-sm text-[#5F7367] mt-1">{selectedCharacter.role}</p>
+                  <p className="text-[15px] text-[#5F7367] mt-1">{selectedCharacter.role}</p>
                 </div>
 
-                <div className="space-y-4 text-sm leading-relaxed text-[#4E544F] pt-3 border-t border-[#181B19]/10">
+                <div className="space-y-4 text-[15px] leading-relaxed text-[#4E544F] pt-3 border-t border-[#181B19]/10">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#11241C]">
                       Personality &amp; Visual Identity
@@ -357,7 +357,7 @@ export const OriginalIPSection: React.FC = () => {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E]">
                       Character Consistency Reference
                     </p>
-                    <p className="mt-1 text-xs text-[#181B19]">{selectedCharacter.consistencyNotes}</p>
+                    <p className="mt-1 text-sm text-[#181B19]">{selectedCharacter.consistencyNotes}</p>
                   </div>
                 </div>
               </div>

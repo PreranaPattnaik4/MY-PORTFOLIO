@@ -25,7 +25,7 @@ export const ProcessAndToolsSections: React.FC = () => (
               MY CREATIVE PROCESS — From Imagination to Production
             </h2>
           </div>
-          <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
             A seven-stage creative workflow uniting story first principles, visual development discipline, and
             generative experimentation.
           </p>
@@ -40,9 +40,9 @@ export const ProcessAndToolsSections: React.FC = () => (
               <div>
                 <div className="flex items-center gap-2.5">
                   <span className="font-mono text-xs tabular-nums text-[#93512E]">{stage.step}</span>
-                  <h3 className="text-base font-semibold tracking-tight text-[#11241C]">{stage.title}</h3>
+                  <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{stage.title}</h3>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#4E544F]">{stage.summary}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#4E544F]">{stage.summary}</p>
               </div>
             </div>
           ))}
@@ -62,7 +62,7 @@ export const ProcessAndToolsSections: React.FC = () => (
               AI Creative Tools &amp; Production Workflow
             </h2>
           </div>
-          <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+          <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
             Tools explored and integrated across image synthesis, motion studies, hand-painted refinement, and
             multimedia post-production.
           </p>
@@ -81,10 +81,10 @@ export const ProcessAndToolsSections: React.FC = () => (
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-xs md:text-sm text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
+                <p className="text-sm md:text-[15px] text-[#4E544F] leading-relaxed mb-4">{group.subtitle}</p>
               </div>
 
-              <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 gap-x-3 gap-y-2 text-xs md:text-sm font-medium text-[#11241C]">
+              <div className="pt-4 border-t border-[#181B19]/10 grid grid-cols-2 gap-x-3 gap-y-2 text-sm md:text-[15px] font-medium text-[#11241C]">
                 {group.tools.map((tool) => (
                   <span key={tool} className="truncate">
                     · {tool}
@@ -111,7 +111,7 @@ export const BrandingSection: React.FC = () => (
             VISUAL IDENTITY — Branding &amp; Creative Design
           </h2>
         </div>
-        <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+        <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
           Studio branding, Indian ethnic fashion direction, original watercolor creator assets, and graphic design
           experiments.
         </p>
@@ -146,11 +146,11 @@ export const BrandingSection: React.FC = () => (
               <div>
                 <p className="text-xs font-medium text-[#93512E]">{item.kicker}</p>
                 <h3 className="font-display text-2xl font-medium text-[#11241C] mt-0.5">{item.title}</h3>
-                <p className="text-xs font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
-                <p className="mt-2.5 text-sm leading-[1.6] text-[#4E544F]">{item.description}</p>
+                <p className="text-sm font-medium text-[#5F7367] mt-0.5">{item.tagline}</p>
+                <p className="mt-2.5 text-[15px] leading-[1.65] text-[#4E544F]">{item.description}</p>
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-xs text-[#181B19]">
+              <div className="mt-4 pt-3.5 border-t border-[#181B19]/8 text-sm text-[#181B19]">
                 {item.deliverables.join(' · ')}
               </div>
             </div>
@@ -208,7 +208,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 Education &amp; Certifications
               </h2>
             </div>
-            <p className="text-sm text-[#4E544F] max-w-lg leading-relaxed">
+            <p className="text-base text-[#4E544F] max-w-lg leading-relaxed">
               Academic foundations in computer applications and mathematics paired with specialized Generative AI and
               creative problem-solving credentials.
             </p>
@@ -238,7 +238,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                     </span>
                     <span className="font-mono text-xs tabular-nums text-[#5F7367]">{cred.index}</span>
                   </div>
-                  <p className="text-base md:text-[17px] font-medium text-[#11241C] tabular-nums leading-snug">
+                  <p className="text-[17px] md:text-lg font-medium text-[#11241C] tabular-nums leading-snug">
                     {cred.title} – {cred.meta}
                   </p>
                 </div>
@@ -278,7 +278,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                     <h4 className="font-display text-xl font-medium text-[#11241C] leading-snug">{cred.title}</h4>
                   </div>
 
-                  <p className="text-xs md:text-[13px] font-medium text-[#4E544F] leading-relaxed">{cred.meta}</p>
+                  <p className="text-sm md:text-[15px] font-medium text-[#4E544F] leading-relaxed">{cred.meta}</p>
                 </div>
               ))}
             </div>
@@ -300,7 +300,7 @@ export const EducationArtisticContactSections: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-5">
-              <div className="text-sm text-[#4E544F] lg:text-right space-y-1">
+              <div className="text-[15px] text-[#4E544F] lg:text-right space-y-1">
                 {ARTIST_PROFILE.instagramBio.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -334,7 +334,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h3 className="font-display text-2xl font-medium text-[#11241C] mt-1">
                   {ARTISTIC_JOURNEY_HIGHLIGHTS[0].title}
                 </h3>
-                <p className="mt-2 text-sm text-[#4E544F] leading-relaxed">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].note}</p>
+                <p className="mt-2 text-[15px] text-[#4E544F] leading-relaxed">{ARTISTIC_JOURNEY_HIGHLIGHTS[0].note}</p>
               </figcaption>
             </figure>
 
@@ -344,14 +344,14 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C]">
                   From Sketchbook Watercolors to Generative Worlds
                 </h3>
-                <p className="text-sm md:text-[15px] leading-[1.75] text-[#4E544F]">
+                <p className="text-base md:text-[17px] leading-[1.75] text-[#4E544F]">
                   Before creative studios or AI tools, my path began quietly as a self-taught artist—exploring
                   botanical petals, delicate linework, and expressive color washes on paper. Under{' '}
                   <strong className="font-semibold text-[#11241C]">petals.illustrations</strong>, I share personal
                   artwork, floral and botanical paintings, watercolor-inspired studies, and experiments that keep my
                   creative voice grounded and deeply personal.
                 </p>
-                <p className="text-sm md:text-[15px] leading-[1.75] text-[#4E544F]">
+                <p className="text-base md:text-[17px] leading-[1.75] text-[#4E544F]">
                   While <strong className="font-semibold text-[#11241C]">PETALS Creative Studio</strong> serves as my
                   creative production and storytelling venture, <strong className="font-semibold text-[#11241C]">petals.illustrations</strong>{' '}
                   remains the living sketchbook—honest, intimate, and driven by pure artistic wonder.
@@ -374,9 +374,9 @@ export const EducationArtisticContactSections: React.FC = () => {
                       />
                     </div>
                     <figcaption className="p-5">
-                      <p className="text-[11px] font-medium text-[#93512E]">{item.medium}</p>
+                      <p className="text-xs font-medium text-[#93512E]">{item.medium}</p>
                       <h4 className="font-display text-xl font-medium text-[#11241C] mt-1">{item.title}</h4>
-                      <p className="mt-1.5 text-xs text-[#4E544F] leading-relaxed">{item.note}</p>
+                      <p className="mt-1.5 text-sm text-[#4E544F] leading-relaxed">{item.note}</p>
                     </figcaption>
                   </figure>
                 ))}
@@ -399,7 +399,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium leading-[1.08] text-[#FAF8F4] text-balance">
                   Let&apos;s Shape a Visual World Together
                 </h2>
-                <p className="mt-4 text-base leading-[1.68] text-[#C2C9C3] max-w-xl">
+                <p className="mt-4 text-[17px] leading-[1.68] text-[#C2C9C3] max-w-xl">
                   Open to collaborations across Generative AI art direction, visual development, illustrated storytelling,
                   storybook design, and AI creative production.
                 </p>
@@ -482,7 +482,7 @@ export const EducationArtisticContactSections: React.FC = () => {
                 <h3 className="font-display text-2xl md:text-3xl font-medium text-[#FAF8F4]">
                   Start a Creative Inquiry
                 </h3>
-                <p className="mt-1.5 text-sm text-[#C2C9C3]">
+                <p className="mt-1.5 text-base text-[#C2C9C3]">
                   Share your project vision, illustration brief, or studio collaboration idea.
                 </p>
 

@@ -134,7 +134,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
                 <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between text-[#FAF8F4]">
                   <div>
                     <p className="font-display text-xl font-medium">Prerana Kailash Pattnaik</p>
-                    <p className="text-xs text-[#D9C3A3] mt-0.5">Illustrator · AI Visual Development Artist</p>
+                    <p className="text-xs text-[#D9C3A3] mt-0.5">Generative AI Creative Specialist · AI Visual Development Artist</p>
                   </div>
                 </div>
               </motion.div>

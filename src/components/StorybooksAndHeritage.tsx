@@ -104,7 +104,10 @@ export const StorybooksSection: React.FC<{ embedded?: boolean }> = ({ embedded =
     <>
       {/* CHILDREN'S BOOKS & ILLUSTRATED PUBLISHING */}
       {embedded ? (
-        <div id="storybooks" className="scroll-mt-20 pt-10 mt-10 border-t border-[#181B19]/10">
+        <div
+          id="storybooks"
+          className="scroll-mt-20 p-6 md:p-8 rounded-2xl bg-[#F7F7F5] border border-[#181B19]/10"
+        >
           {innerContent}
         </div>
       ) : (

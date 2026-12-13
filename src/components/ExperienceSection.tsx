@@ -6,9 +6,9 @@ import { StorybooksSection } from './StorybooksAndHeritage';
 
 export const ExperienceSection: React.FC = () => (
   <section id="experience" className="scroll-mt-20 py-12 lg:py-14 bg-white text-[#181B19] border-t border-[#181B19]/10">
-    <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+    <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 space-y-8">
       {/* EXPERIENCE Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#181B19]/10">
         <div>
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
             Creative Leadership, Studio &amp; Publishing
@@ -22,6 +22,9 @@ export const ExperienceSection: React.FC = () => (
           publishing, and Generative AI visual production.
         </p>
       </div>
+
+      {/* MY STARTUP — Featured Creative Studio · Founder & Creative Director */}
+      <StartupStudioSection embedded />
 
       {/* Creative Experience Roles */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -47,10 +50,7 @@ export const ExperienceSection: React.FC = () => (
         ))}
       </div>
 
-      {/* Moved Startup Section (PETALS Creative Studio) */}
-      <StartupStudioSection embedded />
-
-      {/* Moved STORIES THAT BLOOM — Children's Books & Illustrated Publishing Section */}
+      {/* STORIES THAT BLOOM — Children's Books & Illustrated Publishing */}
       <StorybooksSection embedded />
     </div>
   </section>

@@ -82,7 +82,10 @@ export const StartupStudioSection: React.FC<{ embedded?: boolean }> = ({ embedde
 
   if (embedded) {
     return (
-      <div id="creative-projects" className="scroll-mt-20 pt-10 mt-10 border-t border-[#181B19]/10">
+      <div
+        id="creative-projects"
+        className="scroll-mt-20 p-6 md:p-8 rounded-2xl bg-[#F7F7F5] border border-[#181B19]/10"
+      >
         {inner}
       </div>
     );

@@ -2,7 +2,6 @@ import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroAndJourney } from './components/HeroAndJourney';
 import { ExperienceSection } from './components/ExperienceSection';
-import { OriginalIPSection } from './components/StudioAndOriginalIP';
 import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
 import {
   EducationArtisticContactSections,
@@ -40,10 +39,7 @@ export default function App() {
         {/* 9. Experience (Leadership, My Startup PETALS Creative Studio & Stories That Bloom) */}
         <ExperienceSection />
 
-        {/* 10. Original Creative IP */}
-        <OriginalIPSection />
-
-        {/* Education & Certifications · 11. Artistic Journey · 12. Dark Contact & Footer */}
+        {/* Education & Certifications · 10. Artistic Journey · 11. Dark Contact & Footer */}
         <EducationArtisticContactSections />
       </main>
     </div>

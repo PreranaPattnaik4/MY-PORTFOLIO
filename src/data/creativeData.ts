@@ -53,6 +53,8 @@ export interface StorybookItem {
   characters: string;
   aesthetic: string;
   productionShowcase: string[];
+  universeIds?: string[];
+  characterIds?: string[];
 }
 
 export type ProjectFilterGroup =
@@ -453,6 +455,7 @@ export const CHILDRENS_STORYBOOKS: StorybookItem[] = [
       'Forest environment illustrations & key story scenes',
       'Book cover design & selected interior pages',
     ],
+    characterIds: ['char-lumina', 'char-pip'],
   },
   {
     id: 'book-little-pencil',
@@ -470,6 +473,7 @@ export const CHILDRENS_STORYBOOKS: StorybookItem[] = [
       'Selected story scene illustrations & expressive poses',
       'Book cover & sample interior pages',
     ],
+    characterIds: ['char-dottie-pencil'],
   },
   {
     id: 'book-alora-mermaid',
@@ -487,6 +491,7 @@ export const CHILDRENS_STORYBOOKS: StorybookItem[] = [
       'Selected story scenes & storybook pages',
       'Connected animated storytelling clips',
     ],
+    characterIds: ['char-alora'],
   },
   {
     id: 'book-starberry-skies',
@@ -504,6 +509,65 @@ export const CHILDRENS_STORYBOOKS: StorybookItem[] = [
       'Candy cottages, floating clouds & fantasy environment visuals',
       'Planned original illustrated storybooks & animated stories',
     ],
+    universeIds: ['aura-starberry-skies'],
+    characterIds: ['char-aura'],
+  },
+  {
+    id: 'book-crystal-rose',
+    index: '05',
+    title: 'The Crystal Rose Saga',
+    seriesOrFocus: 'Project 01 · Original Fantasy Storytelling Universe',
+    statusNote: 'Fantasy Worldbuilding · Character Development · Interconnected Saga',
+    imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
+    plateVariant: 'rosebella',
+    summary:
+      'An interconnected fantasy universe exploring mermaids, magical kingdoms, family relationships, forgotten memories, ancient magic, mysteries, emotional conflicts and redemption.',
+    characters: 'RoseBella, Vespera, and Lumina',
+    aesthetic: 'Luminous PETALS watercolor-and-gouache fantasy storytelling style',
+    productionShowcase: [
+      'Fantasy universe and story-world development',
+      'Character portraits & visual continuity across interconnected stories',
+      'Magical kingdom environments & scene development',
+    ],
+    universeIds: ['crystal-rose-saga'],
+    characterIds: ['char-rosebella', 'char-vespera', 'char-lumina'],
+  },
+  {
+    id: 'book-moonlight-veils',
+    index: '06',
+    title: 'Moonlight Veils: The MoonMist Series',
+    seriesOrFocus: 'Project 02 · Original Fantasy Universe',
+    statusNote: 'Developed under PETALS Creative Studio · Atmospheric Worldbuilding',
+    imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
+    plateVariant: 'moonmist',
+    summary:
+      'Explores imaginative fantasy storytelling through atmospheric visual environments, distinctive character concepts, and illustrated story worlds developed under PETALS Creative Studio.',
+    characters: 'MoonMist Series Ensembles & Atmospheric Guides',
+    aesthetic: 'Twilight sanctuary watercolor washes, silver moonlight & atmospheric fantasy color palette',
+    productionShowcase: [
+      'Fantasy world & atmospheric environment design',
+      'Character visual development & story-inspired illustrations',
+      'Series colour palette, mood exploration & visual consistency',
+    ],
+    universeIds: ['moonlight-veils-moonmist'],
+  },
+  {
+    id: 'book-flora-whispers',
+    index: '07',
+    title: 'Flora: Whispers in the Wind',
+    seriesOrFocus: 'Project 04 · Character Illustration & Short-Video Story',
+    statusNote: 'Character Visual Development · AI Illustration · Still-to-Motion',
+    plateVariant: 'flora',
+    summary:
+      'A character-focused story project exploring how an original protagonist can be expressed through distinctive botanical visual identity, expressive illustrations, and still-to-motion storytelling.',
+    characters: 'Flora (dark brown-black hair in a long braid, small flower hair accessory, ivory/off-white dress)',
+    aesthetic: 'Soft botanical watercolor & gentle wind-lit portrait storytelling',
+    productionShowcase: [
+      'Flora character portrait & visual identity consistency studies',
+      'Expressive poses, botanical references & story compositions',
+      'Short-video still-to-motion storytelling exploration',
+    ],
+    characterIds: ['char-flora'],
   },
 ];
 

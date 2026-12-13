@@ -6,7 +6,7 @@ import {
 } from '../data/creativeData';
 import { CustomArtworkPlate, EditorialImage } from './ArtworkPlates';
 
-export const StorybooksSection: React.FC = () => {
+export const StorybooksSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [activeBook, setActiveBook] = useState<StorybookItem | null>(null);
 
   useEffect(() => {
@@ -22,86 +22,96 @@ export const StorybooksSection: React.FC = () => {
     };
   }, [activeBook]);
 
+  const innerContent = (
+    <>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
+        <div>
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
+            Children&apos;s Books &amp; Illustrated Publishing
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
+            STORIES THAT BLOOM — Children&apos;s Books &amp; Illustrated Publishing
+          </h2>
+        </div>
+        <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
+          Picture-book storytelling, watercolor interior explorations, character consistency, and page layout
+          concepts designed for young readers and dreamers.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {CHILDRENS_STORYBOOKS.map((book) => (
+          <article
+            key={book.id}
+            onClick={() => setActiveBook(book)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveBook(book);
+              }
+            }}
+            className="group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
+          >
+            <div>
+              <div className="h-44 sm:h-48 w-full overflow-hidden bg-[#F7F7F5]">
+                {book.imageUrl ? (
+                  <EditorialImage
+                    src={book.imageUrl}
+                    alt={book.title}
+                    fallbackTitle={book.title}
+                    plateVariant={book.plateVariant}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <CustomArtworkPlate
+                    variant={book.plateVariant}
+                    title={book.title}
+                    className="transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                )}
+              </div>
+
+              <div className="p-4 md:p-5">
+                <div className="flex items-center gap-2 text-xs text-[#5F7367] mb-1.5">
+                  <span className="font-mono text-[#93512E] tabular-nums">{book.index}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{book.seriesOrFocus}</span>
+                </div>
+
+                <h3 className="font-display text-2xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors">
+                  {book.title}
+                </h3>
+                <p className="mt-1.5 text-base md:text-[17px] leading-relaxed text-[#4E544F]">{book.summary}</p>
+              </div>
+            </div>
+
+            <div className="px-4 md:px-5 pb-4 pt-3 border-t border-[#181B19]/10 flex items-center justify-between gap-3">
+              <span className="text-sm text-[#5F7367]">{book.statusNote}</span>
+              <span className="inline-flex items-center gap-1.5 text-base font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
+                <BookOpen className="w-4 h-4" />
+                <span>Inspect Book</span>
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+
   return (
     <>
       {/* CHILDREN'S BOOKS & ILLUSTRATED PUBLISHING */}
-      <section id="storybooks" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
-        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#181B19]/10">
-            <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
-                Children&apos;s Books &amp; Illustrated Publishing
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
-                STORIES THAT BLOOM — Children&apos;s Books &amp; Illustrated Publishing
-              </h2>
-            </div>
-            <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
-              Picture-book storytelling, watercolor interior explorations, character consistency, and page layout
-              concepts designed for young readers and dreamers.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {CHILDRENS_STORYBOOKS.map((book) => (
-              <article
-                key={book.id}
-                onClick={() => setActiveBook(book)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveBook(book);
-                  }
-                }}
-                className="group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
-              >
-                <div>
-                  <div className="h-44 sm:h-48 w-full overflow-hidden bg-[#F7F7F5]">
-                    {book.imageUrl ? (
-                      <EditorialImage
-                        src={book.imageUrl}
-                        alt={book.title}
-                        fallbackTitle={book.title}
-                        plateVariant={book.plateVariant}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <CustomArtworkPlate
-                        variant={book.plateVariant}
-                        title={book.title}
-                        className="transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    )}
-                  </div>
-
-                  <div className="p-4 md:p-5">
-                    <div className="flex items-center gap-2 text-xs text-[#5F7367] mb-1.5">
-                      <span className="font-mono text-[#93512E] tabular-nums">{book.index}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{book.seriesOrFocus}</span>
-                    </div>
-
-                    <h3 className="font-display text-2xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors">
-                      {book.title}
-                    </h3>
-                    <p className="mt-1.5 text-base md:text-[17px] leading-relaxed text-[#4E544F]">{book.summary}</p>
-                  </div>
-                </div>
-
-                <div className="px-4 md:px-5 pb-4 pt-3 border-t border-[#181B19]/10 flex items-center justify-between gap-3">
-                  <span className="text-sm text-[#5F7367]">{book.statusNote}</span>
-                  <span className="inline-flex items-center gap-1.5 text-base font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
-                    <BookOpen className="w-4 h-4" />
-                    <span>Inspect Book</span>
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
+      {embedded ? (
+        <div id="storybooks" className="scroll-mt-20 pt-10 mt-10 border-t border-[#181B19]/10">
+          {innerContent}
         </div>
-      </section>
+      ) : (
+        <section id="storybooks" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+          <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">{innerContent}</div>
+        </section>
+      )}
 
       {/* Storybook Production & Layout Modal */}
       {activeBook && (

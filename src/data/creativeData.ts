@@ -77,12 +77,20 @@ export interface OriginalCreativeProject {
   }[];
   creativeDevelopment: string[];
   aiAssistedWorkflow: string[];
+  aiToolsAndTech: string[];
   plannedOutputs?: string[];
   portfolioPresentation: string;
   creativeSkills: string;
   projectStatus?: string;
+  liveUrl: string;
+  liveLabel?: string;
   imageUrl?: string;
   plateVariant: PlateVariant;
+  relatedIllustrations?: {
+    label: string;
+    imageUrl?: string;
+    plateVariant: PlateVariant;
+  }[];
 }
 
 export interface VideoCategoryProject {
@@ -137,10 +145,45 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'tools', label: 'AI Tools' },
   { id: 'video-animation', label: 'AI Video & Animation' },
   { id: 'my-projects', label: 'My Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'creative-projects', label: 'My Startup (PETALS)' },
+  { id: 'storybooks', label: "Children's Books" },
   { id: 'education', label: 'Education' },
   { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'contact', label: 'Contact' },
+];
+
+export const EXPERIENCE_ROLES = [
+  {
+    index: '01',
+    role: 'Founder & Creative Director',
+    organization: 'PETALS Creative Studio',
+    focus: 'Fantasy Storytelling, Illustration & Animation Studio',
+    highlights: [
+      'Direct original interconnected fantasy universes, character lore, children’s illustrated storybooks, and AI-assisted cinematic visual development.',
+      'Defined the signature PETALS Master Painting Style uniting translucent watercolor washes, paper textures, and opaque gouache highlights.',
+    ],
+  },
+  {
+    index: '02',
+    role: 'Illustrator & Visual Artist',
+    organization: 'petals.illustrations',
+    focus: 'Personal Artist Brand & Botanical Sketchbook Practice',
+    highlights: [
+      'Self-taught artist crafting botanical and floral watercolors, hand-drawn character studies, and expressive watercolor-gouache explorations.',
+      'Translate traditional hand-painted warmth and composition into cohesive digital illustration and storybook publishing workflows.',
+    ],
+  },
+  {
+    index: '03',
+    role: 'Generative AI Creative Specialist & Producer',
+    organization: 'Visual Development & Rapid AI Prototyping',
+    focus: 'End-to-End AI Visual Pipelines & Publishing Concepts',
+    highlights: [
+      'Build 8-stage creative workflows across prompt engineering, character consistency sheets, children’s book page layouts, and AI video motion tests.',
+      'Prototype and deploy interactive AI creative concepts using Google AI Studio and Gemini.',
+    ],
+  },
 ];
 
 export const ARTISTIC_JOURNEY_HIGHLIGHTS = [
@@ -505,12 +548,19 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Generate and refine illustrations using AI-assisted workflows.',
       'Curate selected visuals into a cohesive saga presentation.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Google AI Studio', 'Adobe Photoshop', 'PETALS Watercolor-Gouache Style'],
     portfolioPresentation:
       'Showcase the project through a cinematic title visual, character portraits, fantasy environments and selected story illustrations.',
     creativeSkills:
       'Fantasy Visual Development, Character Development, Worldbuilding, Generative AI Illustration and Visual Storytelling.',
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg',
     plateVariant: 'rosebella',
+    relatedIllustrations: [
+      { label: 'RoseBella — Crystal Rose Key Art', imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg', plateVariant: 'rosebella' },
+      { label: 'Vespera — Twilight Study', plateVariant: 'vespera' },
+    ],
   },
   {
     id: 'project-02-moonlight-veils',
@@ -539,12 +589,19 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Refine selected visuals to maintain the intended artistic identity.',
       'Organize the artwork into a cohesive visual presentation.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Google Veo', 'Google Flow', 'Adobe Photoshop'],
     portfolioPresentation:
       'Present Moonlight Veils through a cinematic hero artwork, fantasy environment gallery, character studies and selected visual-development explorations.',
     creativeSkills:
       'Fantasy Concept Development, Visual Worldbuilding, Character Illustration, AI-Assisted Visual Production and Art Direction.',
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg',
     plateVariant: 'moonmist',
+    relatedIllustrations: [
+      { label: 'MoonMist Twilight Sanctuary', imageUrl: '/src/assets/images/petals_moonmist_artwork_1797057872306.jpg', plateVariant: 'moonmist' },
+      { label: 'Atmospheric Sanctuary Study', imageUrl: '/src/assets/images/cinema_ai_film_still_1797057874847.jpg', plateVariant: 'cinema' },
+    ],
   },
   {
     id: 'project-03-lumina-forest',
@@ -597,12 +654,19 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Generate and refine illustrations using AI-assisted tools.',
       'Arrange the selected artwork into a cohesive storybook sequence.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Nano Banana', 'Adobe Photoshop', 'Canva'],
     portfolioPresentation:
       'Include character reference sheets, forest environment illustrations, story scenes, book cover design and selected interior pages.',
     creativeSkills:
       "Children's Visual Storytelling, Character Design, Character Consistency, Storybook Illustration and AI-Assisted Creative Production.",
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg',
     plateVariant: 'lumina',
+    relatedIllustrations: [
+      { label: 'Lumina in the Woodland World', imageUrl: '/src/assets/images/lumina_storybook_forest_1797059163585.jpg', plateVariant: 'lumina' },
+      { label: 'Pip — Squirrel Companion Study', plateVariant: 'pip' },
+    ],
   },
   {
     id: 'project-04-flora-whispers',
@@ -642,11 +706,18 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Explore AI-assisted video generation.',
       'Review the final visuals for character consistency and presentation quality.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Kling AI', 'Runway', 'Google Veo', 'Adobe Photoshop'],
     portfolioPresentation:
       "Show Flora's character portrait, selected illustrations, visual references and the short video together.",
     creativeSkills:
       'Character Visual Development, Generative AI Illustration, Visual Consistency, AI Video Exploration and Creative Production.',
+    liveUrl: 'https://www.instagram.com/petals.illustrations/',
+    liveLabel: 'Explore Project',
     plateVariant: 'flora',
+    relatedIllustrations: [
+      { label: 'Flora — Botanical Portrait Plate', plateVariant: 'flora' },
+      { label: 'Botanical Watercolor Reference', imageUrl: '/src/assets/images/petals_botanical_watercolor_1797059165370.jpg', plateVariant: 'botanical' },
+    ],
   },
   {
     id: 'project-05-little-pencil',
@@ -686,11 +757,18 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Generate and refine illustrations using AI-assisted workflows.',
       "Arrange the illustrations into a cohesive children's book.",
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Canva', 'Adobe Photoshop', 'Adobe Illustrator'],
     portfolioPresentation:
       'Showcase Dottie Pencil, the crayon character lineup, selected story illustrations, book cover and sample interior pages.',
     creativeSkills:
       "Children's Storytelling, Character Design, Character Development, Illustration Direction and Illustrated Publishing.",
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     plateVariant: 'dottie',
+    relatedIllustrations: [
+      { label: 'Dottie Pencil & The Crayons Lineup', plateVariant: 'dottie' },
+      { label: 'Storybook Spread Layout Study', plateVariant: 'storybook_spread' },
+    ],
   },
   {
     id: 'project-06-alora-mermaid',
@@ -719,11 +797,18 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Develop AI-assisted visual and motion content using the tools actually used.',
       'Present the illustrations, book and animation as connected creative outputs.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Imagen', 'Google Veo', 'Kling AI', 'After Effects', 'Canva'],
     portfolioPresentation:
       "Include Alora's character artwork, underwater environment illustrations, selected story scenes, book pages and available animation clips.",
     creativeSkills:
       "Fantasy Character Development, Environment Design, Children's Visual Storytelling, AI Illustration and Animation Exploration.",
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     plateVariant: 'alora',
+    relatedIllustrations: [
+      { label: 'Alora — The Little Mermaid Study', plateVariant: 'alora' },
+      { label: 'Underwater World Mood Reference', imageUrl: '/src/assets/images/rosebella_crystal_saga_1797059163369.jpg', plateVariant: 'rosebella' },
+    ],
   },
   {
     id: 'project-07-starberry-skies',
@@ -754,6 +839,7 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
       'Develop and refine teaser visuals and motion using the tools actually used.',
       'Present the teaser as the introduction to a developing story universe.',
     ],
+    aiToolsAndTech: ['Google Gemini', 'Google Flow', 'Google Veo', 'Imagen', 'Lyria', 'After Effects', 'Adobe Premiere Pro'],
     plannedOutputs: [
       'Original illustrated storybooks',
       'Enchanting fantasy illustrations',
@@ -766,7 +852,13 @@ export const ORIGINAL_CREATIVE_PROJECTS: OriginalCreativeProject[] = [
     creativeSkills:
       "Whimsical Visual Development, Fantasy Worldbuilding, Children's Creative Storytelling, Generative AI Illustration and Teaser Production.",
     projectStatus: 'Teaser introduction. Future storybooks and animated stories are coming soon.',
+    liveUrl: 'https://petalscreativestudio.com/',
+    liveLabel: 'Explore Project',
     plateVariant: 'aura',
+    relatedIllustrations: [
+      { label: 'Aura — Starberry Skies Concept Plate', plateVariant: 'aura' },
+      { label: 'Whimsical Storybook Framing', plateVariant: 'storybook_spread' },
+    ],
   },
 ];
 

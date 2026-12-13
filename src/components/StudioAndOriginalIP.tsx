@@ -8,80 +8,92 @@ import {
 } from '../data/creativeData';
 import { CustomArtworkPlate, EditorialImage } from './ArtworkPlates';
 
-export const StartupStudioSection: React.FC = () => (
-  <section id="creative-projects" className="py-12 lg:py-14 bg-white text-[#181B19] border-t border-[#181B19]/10">
-    <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Official Studio Brand Lockup & Positioning — Square Card */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div className="w-full max-w-[400px] sm:aspect-square p-6 md:p-7 rounded-2xl floating-card text-[#181B19] flex flex-col items-center justify-between text-center gap-3.5">
-            <div className="shrink-0 flex items-center justify-center">
-              <img
-                src="/src/assets/images/petals_creative_studio_logo.png"
-                alt="PETALS Creative Studio official watercolor logo"
-                className="w-36 sm:w-44 h-auto object-contain mix-blend-multiply"
-              />
-            </div>
-
-            <p className="font-display italic text-lg sm:text-xl text-[#11241C] leading-snug max-w-[26ch]">
-              &ldquo;{PETALS_STUDIO_DATA.tagline}&rdquo;
-            </p>
-
-            <div className="w-full pt-4 border-t border-[#181B19]/10 flex flex-col items-center gap-1.5 text-xs text-[#5F7367]">
-              <span>Founder &amp; Creative Director: Prerana Kailash Pattnaik</span>
-              <a
-                href={PETALS_STUDIO_DATA.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 font-medium text-[#93512E] hover:text-[#11241C] underline underline-offset-4 transition-colors"
-              >
-                <span>petalscreativestudio.com</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Studio Vision & Master Painting Style */}
-        <div className="lg:col-span-7 space-y-4">
-          <div>
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-1">
-              MY STARTUP
-            </p>
-            <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#5F7367] mb-2">
-              Featured Creative Studio · {PETALS_STUDIO_DATA.role}
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
-              PETALS Creative Studio
-            </h2>
-            <p className="mt-3 text-[17px] leading-[1.68] text-[#4E544F]">
-              A fantasy storytelling, illustration, and animation studio created as my flagship creative venture—distinct
-              from my personal sketchbook identity—dedicated to building enduring illustrated worlds, character lore,
-              storybooks, and AI-assisted cinematic visual development.
-            </p>
+export const StartupStudioSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
+  const inner = (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      {/* Left Official Studio Brand Lockup & Positioning — Square Card */}
+      <div className="lg:col-span-5 flex justify-center">
+        <div className="w-full max-w-[400px] sm:aspect-square p-6 md:p-7 rounded-2xl floating-card text-[#181B19] flex flex-col items-center justify-between text-center gap-3.5">
+          <div className="shrink-0 flex items-center justify-center">
+            <img
+              src="/src/assets/images/petals_creative_studio_logo.png"
+              alt="PETALS Creative Studio official watercolor logo"
+              className="w-36 sm:w-44 h-auto object-contain mix-blend-multiply"
+            />
           </div>
 
-          <div className="p-4 md:p-5 rounded-2xl floating-card">
-            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-1.5">
-              PETALS Master Painting Style
-            </p>
-            <p className="text-base md:text-[17px] leading-relaxed text-[#181B19]">
-              {PETALS_STUDIO_DATA.masterPaintingStyle}
-            </p>
-          </div>
+          <p className="font-display italic text-lg sm:text-xl text-[#11241C] leading-snug max-w-[26ch]">
+            &ldquo;{PETALS_STUDIO_DATA.tagline}&rdquo;
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-base text-[#4E544F]">
-            {PETALS_STUDIO_DATA.pillars.map((pillar) => (
-              <p key={pillar} className="py-1.5 border-b border-[#181B19]/10">
-                · {pillar}
-              </p>
-            ))}
+          <div className="w-full pt-4 border-t border-[#181B19]/10 flex flex-col items-center gap-1.5 text-xs text-[#5F7367]">
+            <span>Founder &amp; Creative Director: Prerana Kailash Pattnaik</span>
+            <a
+              href={PETALS_STUDIO_DATA.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 font-medium text-[#93512E] hover:text-[#11241C] underline underline-offset-4 transition-colors"
+            >
+              <span>petalscreativestudio.com</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </div>
+
+      {/* Right Studio Vision & Master Painting Style */}
+      <div className="lg:col-span-7 space-y-4">
+        <div>
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-1">
+            MY STARTUP
+          </p>
+          <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#5F7367] mb-2">
+            Featured Creative Studio · {PETALS_STUDIO_DATA.role}
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
+            PETALS Creative Studio
+          </h2>
+          <p className="mt-3 text-[17px] leading-[1.68] text-[#4E544F]">
+            A fantasy storytelling, illustration, and animation studio created as my flagship creative venture—distinct
+            from my personal sketchbook identity—dedicated to building enduring illustrated worlds, character lore,
+            storybooks, and AI-assisted cinematic visual development.
+          </p>
+        </div>
+
+        <div className="p-4 md:p-5 rounded-2xl floating-card">
+          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#93512E] mb-1.5">
+            PETALS Master Painting Style
+          </p>
+          <p className="text-base md:text-[17px] leading-relaxed text-[#181B19]">
+            {PETALS_STUDIO_DATA.masterPaintingStyle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-base text-[#4E544F]">
+          {PETALS_STUDIO_DATA.pillars.map((pillar) => (
+            <p key={pillar} className="py-1.5 border-b border-[#181B19]/10">
+              · {pillar}
+            </p>
+          ))}
+        </div>
+      </div>
     </div>
-  </section>
-);
+  );
+
+  if (embedded) {
+    return (
+      <div id="creative-projects" className="scroll-mt-20 pt-10 mt-10 border-t border-[#181B19]/10">
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <section id="creative-projects" className="py-12 lg:py-14 bg-white text-[#181B19] border-t border-[#181B19]/10">
+      <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">{inner}</div>
+    </section>
+  );
+};
 
 export const OriginalIPSection: React.FC = () => {
   const [selectedCharacter, setSelectedCharacter] = useState<OriginalCharacter | null>(null);

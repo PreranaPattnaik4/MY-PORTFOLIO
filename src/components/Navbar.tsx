@@ -10,7 +10,7 @@ const TOP_BAR_LINKS = [
   { label: 'Expertise', href: '#creative-expertise' },
   { label: 'AI Video', href: '#video-animation' },
   { label: 'My Projects', href: '#my-projects' },
-  { label: 'My Startup', href: '#creative-projects' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Artistic Journey', href: '#artistic-journey' },
 ];
 

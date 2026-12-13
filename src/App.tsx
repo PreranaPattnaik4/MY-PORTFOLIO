@@ -1,8 +1,8 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroAndJourney } from './components/HeroAndJourney';
-import { StartupStudioSection, OriginalIPSection } from './components/StudioAndOriginalIP';
-import { StorybooksSection } from './components/StorybooksAndHeritage';
+import { ExperienceSection } from './components/ExperienceSection';
+import { OriginalIPSection } from './components/StudioAndOriginalIP';
 import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
 import {
   EducationArtisticContactSections,
@@ -37,12 +37,11 @@ export default function App() {
         {/* 8. My Projects (Original Creative Projects 01-07) */}
         <VisualWorldsSection />
 
-        {/* 9. My Startup (PETALS Creative Studio) */}
-        <StartupStudioSection />
+        {/* 9. Experience (Leadership, My Startup PETALS Creative Studio & Stories That Bloom) */}
+        <ExperienceSection />
 
-        {/* 10. Original Creative IP & Children's Books */}
+        {/* 10. Original Creative IP */}
         <OriginalIPSection />
-        <StorybooksSection />
 
         {/* Education & Certifications · 11. Artistic Journey · 12. Dark Contact & Footer */}
         <EducationArtisticContactSections />

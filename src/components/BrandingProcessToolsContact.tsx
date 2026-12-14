@@ -1,6 +1,20 @@
 import React, { useState } from 'react';
-import { Check, Copy, Instagram, Linkedin, Mail, Send, ArrowUpRight, GraduationCap, Award } from 'lucide-react';
 import {
+  Check,
+  Copy,
+  Instagram,
+  Linkedin,
+  Mail,
+  Send,
+  ArrowUpRight,
+  GraduationCap,
+  Award,
+  BadgeCheck,
+  Building2,
+  Calendar,
+} from 'lucide-react';
+import {
+  ACHIEVEMENTS_AND_RECOGNITION,
   ARTIST_PROFILE,
   ARTISTIC_JOURNEY_HIGHLIGHTS,
   CREATIVE_PROCESS_STEPS,
@@ -197,12 +211,12 @@ export const EducationArtisticContactSections: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {EDUCATION_CREDENTIALS.filter((cred) => cred.type === 'certification').map((cred, idx) => (
                 <div
                   key={cred.id}
                   className={`flex flex-col justify-between gap-2.5 ${
-                    idx > 0 ? 'pt-4 sm:pt-0 border-t sm:border-t-0 xl:border-l border-[#181B19]/8 xl:pl-5' : ''
+                    idx > 0 ? 'pt-4 sm:pt-0 border-t sm:border-t-0 lg:border-l border-[#181B19]/8 lg:pl-5' : ''
                   }`}
                 >
                   <div>
@@ -220,6 +234,127 @@ export const EducationArtisticContactSections: React.FC = () => {
               ))}
             </div>
           </article>
+        </div>
+      </section>
+
+      {/* ACHIEVEMENTS & RECOGNITION */}
+      <section id="achievements" className="scroll-mt-20 py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
+            <div>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
+                Learning Milestones &amp; Startup Programs
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
+                Achievements &amp; Recognition
+              </h2>
+            </div>
+            <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
+              Reflecting an ongoing commitment to continuous learning, AI innovation, startup building, and
+              future-ready creative and technical growth.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {ACHIEVEMENTS_AND_RECOGNITION.map((achievement) => (
+              <article
+                key={achievement.id}
+                className="p-6 md:p-7 rounded-2xl floating-card floating-card-interactive flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-4">
+                  {/* Card Top Metadata & Recognition Badge */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#93512E]">
+                      Achievement {achievement.index}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#F7F7F5] border border-[#181B19]/10 text-xs font-medium text-[#11241C]">
+                      {achievement.badge}
+                    </span>
+                  </div>
+
+                  {/* Title, Organization & Program Dates */}
+                  <div>
+                    <h3 className="font-display text-2xl md:text-[28px] font-medium text-[#11241C] leading-snug">
+                      {achievement.title}
+                    </h3>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[#5F7367]">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[#93512E]">
+                        <Building2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{achievement.organization}</span>
+                      </span>
+                      {achievement.programType && (
+                        <span className="text-[#4E544F]">· {achievement.programType}</span>
+                      )}
+                      {achievement.duration && (
+                        <span className="inline-flex items-center gap-1.5 text-[#4E544F]">
+                          <Calendar className="w-3.5 h-3.5 text-[#5F7367] shrink-0" />
+                          <span>{achievement.duration}</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Descriptions */}
+                  <div className="space-y-2.5 text-base leading-[1.68] text-[#4E544F]">
+                    {achievement.descriptions.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+
+                  {/* Key Learning / Focus Areas */}
+                  <div className="pt-4 border-t border-[#181B19]/10">
+                    <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#93512E] mb-2.5">
+                      {achievement.areasHeading}
+                    </p>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-sm sm:text-base text-[#181B19]">
+                      {achievement.areas.map((area) => (
+                        <li key={area} className="leading-relaxed">
+                          · {area}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Professional Relevance */}
+                  {achievement.relevanceItems && achievement.relevanceItems.length > 0 && (
+                    <div className="pt-4 border-t border-[#181B19]/10">
+                      <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#93512E] mb-2.5">
+                        {achievement.relevanceHeading ?? 'Professional Relevance'}
+                      </p>
+                      <ul className="space-y-1.5 text-sm sm:text-base text-[#4E544F]">
+                        {achievement.relevanceItems.map((item) => (
+                          <li key={item} className="leading-relaxed">
+                            · {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Key Takeaway */}
+                  {achievement.keyTakeaway && (
+                    <div className="p-4 rounded-xl bg-[#F7F7F5] border border-[#181B19]/10">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#93512E] mb-1">
+                        Key Takeaway
+                      </p>
+                      <p className="text-sm sm:text-base text-[#181B19] leading-relaxed">
+                        {achievement.keyTakeaway}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Supporting Footer */}
+                <div className="pt-4 border-t border-[#181B19]/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                  <span className="inline-flex items-center gap-2 font-medium text-[#11241C]">
+                    <BadgeCheck className="w-4 h-4 text-[#93512E] shrink-0" />
+                    <span>{achievement.recognition}</span>
+                  </span>
+                  <span className="text-[#5F7367]">{achievement.organization}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

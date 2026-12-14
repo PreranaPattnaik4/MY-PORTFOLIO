@@ -151,6 +151,7 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'creative-projects', label: 'My Startup (PETALS)' },
   { id: 'storybooks', label: "Children's Books" },
   { id: 'education', label: 'Education' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -1274,14 +1275,78 @@ export const EDUCATION_CREDENTIALS: EducationCredential[] = [
     institutionOrIssuer: 'IBM',
     meta: 'Generative AI Essentials: From Fundamentals to Real-World Applications',
   },
+];
+
+export interface AchievementRecognition {
+  id: string;
+  index: string;
+  badge: string;
+  title: string;
+  organization: string;
+  programType?: string;
+  duration?: string;
+  descriptions: string[];
+  areasHeading: string;
+  areas: string[];
+  relevanceHeading?: string;
+  relevanceItems?: string[];
+  keyTakeaway?: string;
+  recognition: string;
+}
+
+export const ACHIEVEMENTS_AND_RECOGNITION: AchievementRecognition[] = [
   {
     id: 'google-startups-prompt-to-prototype',
-    index: '07',
-    type: 'certification',
-    category: 'Startup School',
-    title: 'Google for Startups',
-    institutionOrIssuer: 'Google for Startups',
-    meta: 'Google for Startups – Startup School: Prompt to Prototype',
+    index: '01',
+    badge: 'Startup Program · Official Certificate',
+    title: 'Google Startup School: Prompt to Prototype',
+    organization: 'Google for Startups × Scaler Startup School',
+    programType: '6-Day Intensive Program',
+    descriptions: [
+      'Successfully completed the six-day Google for Startups × Scaler Startup School: Prompt to Prototype program and earned the official certificate.',
+      'An intensive learning journey covering AI-powered prompt engineering, deep research, Retrieval-Augmented Generation (RAG), AI creative workflows, rapid prototyping, developer tools, and AI orchestration.',
+      'Strengthened my ability to transform creative and product ideas into working AI-powered prototypes by combining structured prompting, design thinking, visual exploration, experimentation, and AI-assisted development workflows.',
+    ],
+    areasHeading: 'Key Learning Areas',
+    areas: [
+      'Prompt Engineering & PTCF Framework',
+      'Deep Research & Retrieval-Augmented Generation (RAG)',
+      'AI Creative Studio & Design Workflows',
+      'AI Prototyping & Model Exploration',
+      'Visual-to-Code Development',
+      'AI Orchestration & Deployment',
+    ],
+    relevanceHeading: 'Professional Relevance',
+    relevanceItems: [
+      'Translating creative concepts into structured AI-powered prototypes.',
+      'Integrating Generative AI into visual development and creative workflows.',
+      'Connecting design thinking with AI-assisted development.',
+      'Exploring rapid prototyping and end-to-end creative technology workflows.',
+    ],
+    keyTakeaway:
+      'Strengthened my ability to move from idea to prototype by combining AI, research, creativity, design thinking, and product development.',
+    recognition: 'Successfully Completed · Official Certificate Earned',
+  },
+  {
+    id: 'infosys-springboard-pragati-cohort-4',
+    index: '02',
+    badge: 'Apprenticeship · Cohort 4',
+    title: 'Infosys Springboard Pragati: Path to Future Cohort 4',
+    organization: 'Infosys Springboard',
+    programType: 'Apprenticeship',
+    duration: 'February 2025 – June 2025 (5 months)',
+    descriptions: [
+      'Participated in the Infosys Springboard Pragati: Path to Future Cohort 4 apprenticeship program, focused on strengthening foundational technology knowledge and developing future-ready digital skills.',
+      'This learning journey supported my continued development in computer science, artificial intelligence, programming, and emerging technologies.',
+    ],
+    areasHeading: 'Key Focus Areas',
+    areas: [
+      'Technology and digital skills development',
+      'Programming and computer science foundations',
+      'Artificial Intelligence and emerging technologies',
+      'Continuous learning and professional development',
+    ],
+    recognition: 'Infosys Springboard · Apprenticeship',
   },
 ];
 

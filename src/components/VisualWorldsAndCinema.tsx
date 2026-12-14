@@ -230,7 +230,7 @@ export const VisualWorldsSection: React.FC = () => {
         </div>
 
         {/* Projects Grid: Featured Project 01 + 3 + 3 on Desktop when All Projects is shown */}
-        <div id="visual-development" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="visual-development" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleProjects.map((project, idx) => {
             const isLeadFeature = filterGroup === 'All Projects' && idx === 0;
             const isActiveModal = selectedProject?.id === project.id;
@@ -238,73 +238,63 @@ export const VisualWorldsSection: React.FC = () => {
             return (
               <article
                 key={project.id}
-                className={`group rounded-2xl overflow-hidden floating-card ${
-                  isLeadFeature ? 'md:col-span-2 lg:col-span-3 grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col'
+                className={`group rounded-2xl overflow-hidden floating-card flex items-center justify-between gap-4 ${
+                  isLeadFeature ? 'md:col-span-2 lg:col-span-3 p-5 md:p-6 flex-col sm:flex-row' : 'p-4 sm:p-5'
                 }`}
               >
-                <div
-                  className={
-                    isLeadFeature
-                      ? 'lg:col-span-5 h-56 sm:h-64 lg:h-full min-h-[220px] overflow-hidden bg-[#F7F7F5]'
-                      : 'h-48 sm:h-52 w-full overflow-hidden bg-[#F7F7F5]'
-                  }
-                >
-                  {project.imageUrl ? (
-                    <EditorialImage
-                      src={project.imageUrl}
-                      alt={`${project.number} — ${project.title}`}
-                      fallbackTitle={project.title}
-                      plateVariant={project.plateVariant}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <CustomArtworkPlate
-                      variant={project.plateVariant}
-                      title={project.title}
-                      className="transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  )}
-                </div>
-
-                <div
-                  className={
-                    isLeadFeature
-                      ? 'lg:col-span-7 p-6 md:p-7 flex flex-col justify-center'
-                      : 'p-5 md:p-6 flex-1 flex flex-col justify-between'
-                  }
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <span className="font-mono text-xs font-semibold text-[#93512E] block mb-1">
-                        {project.number}
-                      </span>
-
-                      <h3
-                        className={`font-display font-medium text-[#11241C] ${
-                          isLeadFeature ? 'text-2xl md:text-3xl' : 'text-2xl'
-                        }`}
-                      >
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-1.5 text-sm font-medium text-[#5F7367]">{project.category}</p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      aria-haspopup="dialog"
-                      aria-expanded={isActiveModal}
-                      aria-label={`Open details for ${project.title}`}
-                      className="group/arrow w-10 h-10 rounded-full border border-[#181B19]/15 bg-[#FAF8F4] text-[#11241C] hover:bg-[#11241C] hover:border-[#11241C] hover:text-[#FAF8F4] hover:scale-105 hover:shadow-sm inline-flex items-center justify-center shrink-0 cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
-                    >
-                      <ChevronDown
-                        strokeWidth={1.75}
-                        className="w-4 h-4 transition-transform duration-200 group-hover/arrow:translate-y-0.5"
+                <div className="flex items-center gap-4 min-w-0 flex-1 w-full">
+                  <div
+                    className={`rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 shrink-0 ${
+                      isLeadFeature ? 'w-28 h-28 sm:w-44 sm:h-36' : 'w-28 h-28 sm:w-32 sm:h-32'
+                    }`}
+                  >
+                    {project.imageUrl ? (
+                      <EditorialImage
+                        src={project.imageUrl}
+                        alt={`${project.number} — ${project.title}`}
+                        fallbackTitle={project.title}
+                        plateVariant={project.plateVariant}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                    </button>
+                    ) : (
+                      <CustomArtworkPlate
+                        variant={project.plateVariant}
+                        title={project.title}
+                        className="!p-3 transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono text-xs font-semibold text-[#93512E] block mb-0.5">
+                      {project.number}
+                    </span>
+
+                    <h3
+                      className={`font-display font-medium text-[#11241C] leading-snug ${
+                        isLeadFeature ? 'text-2xl md:text-3xl' : 'text-xl sm:text-2xl'
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-1 text-sm font-medium text-[#5F7367]">{project.category}</p>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-haspopup="dialog"
+                  aria-expanded={isActiveModal}
+                  aria-label={`Open details for ${project.title}`}
+                  className="group/arrow w-10 h-10 rounded-full border border-[#181B19]/15 bg-[#FAF8F4] text-[#11241C] hover:bg-[#11241C] hover:border-[#11241C] hover:text-[#FAF8F4] hover:scale-105 hover:shadow-sm inline-flex items-center justify-center shrink-0 self-end sm:self-center cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
+                >
+                  <ChevronDown
+                    strokeWidth={1.75}
+                    className="w-4 h-4 transition-transform duration-200 group-hover/arrow:translate-y-0.5"
+                  />
+                </button>
               </article>
             );
           })}

@@ -150,8 +150,8 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'storybooks', label: "Children's Books" },
   { id: 'experience', label: 'Experience' },
   { id: 'creative-projects', label: 'My Startup (PETALS)' },
-  { id: 'education', label: 'Education' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'education', label: 'Education & Certifications' },
+  { id: 'achievements', label: 'Achievements & Recognition' },
   { id: 'artistic-journey', label: 'Artistic Journey' },
   { id: 'contact', label: 'Contact' },
 ];

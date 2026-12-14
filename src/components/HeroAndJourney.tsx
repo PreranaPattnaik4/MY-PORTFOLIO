@@ -162,7 +162,7 @@ export const HeroAndJourney: React.FC<HeroAndJourneyProps> = ({ onExploreWork, o
       </section>
 
       {/* SECTION 2: ABOUT — ARTIST & CREATIVE DIRECTOR POSITIONING */}
-      <section id="about" className="py-10 lg:py-12 bg-white border-y border-[#181B19]/10">
+      <section id="about" className="scroll-mt-20 py-10 lg:py-12 bg-white border-y border-[#181B19]/10">
         <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">

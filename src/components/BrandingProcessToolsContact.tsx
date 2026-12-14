@@ -148,7 +148,7 @@ export const EducationArtisticContactSections: React.FC = () => {
   return (
     <>
       {/* EDUCATION & SPECIALIZATION */}
-      <section id="education" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+      <section id="education" className="scroll-mt-20 py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
         <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
             <div>

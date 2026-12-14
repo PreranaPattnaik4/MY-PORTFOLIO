@@ -2,6 +2,7 @@ import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroAndJourney } from './components/HeroAndJourney';
 import { ExperienceSection } from './components/ExperienceSection';
+import { StorybooksSection } from './components/StorybooksAndHeritage';
 import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
 import {
   EducationArtisticContactSections,
@@ -36,10 +37,13 @@ export default function App() {
         {/* 8. My Projects (Original Creative Projects 01-07) */}
         <VisualWorldsSection />
 
-        {/* 9. Experience (Leadership, My Startup PETALS Creative Studio & Stories That Bloom) */}
+        {/* 9. Stories That Bloom — Children's Books & Illustrated Publishing */}
+        <StorybooksSection />
+
+        {/* 10. Experience (Leadership & My Startup PETALS Creative Studio) */}
         <ExperienceSection />
 
-        {/* Education & Certifications · 10. Artistic Journey · 11. Dark Contact & Footer */}
+        {/* Education & Certifications · Achievements · Artistic Journey · Dark Contact & Footer */}
         <EducationArtisticContactSections />
       </main>
     </div>

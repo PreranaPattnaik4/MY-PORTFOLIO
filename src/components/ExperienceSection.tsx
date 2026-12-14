@@ -2,7 +2,6 @@ import React from 'react';
 import { Briefcase } from 'lucide-react';
 import { EXPERIENCE_ROLES } from '../data/creativeData';
 import { StartupStudioSection } from './StudioAndOriginalIP';
-import { StorybooksSection } from './StorybooksAndHeritage';
 
 export const ExperienceSection: React.FC = () => (
   <section id="experience" className="scroll-mt-20 py-12 lg:py-14 bg-white text-[#181B19] border-t border-[#181B19]/10">
@@ -49,9 +48,6 @@ export const ExperienceSection: React.FC = () => (
           </article>
         ))}
       </div>
-
-      {/* STORIES THAT BLOOM — Children's Books & Illustrated Publishing */}
-      <StorybooksSection embedded />
     </div>
   </section>
 );

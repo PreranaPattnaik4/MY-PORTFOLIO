@@ -83,19 +83,40 @@ Generative AI Creative Specialist, AI Visual Development Artist, and self-taught
 
 ## ACHIEVEMENTS & RECOGNITION
 
-### Google Startup School: Prompt to Prototype
+### Achievement 01 · Google Startup School: Prompt to Prototype
 **Google for Startups × Scaler Startup School** · *6-Day Intensive Program · Successfully Completed · Official Certificate Earned*
-- Successfully completed the six-day Google for Startups × Scaler Startup School: Prompt to Prototype program and earned the official certificate.
-- Completed an intensive learning journey covering AI-powered prompt engineering, deep research, Retrieval-Augmented Generation (RAG), AI creative workflows, rapid prototyping, developer tools, and AI orchestration.
-- Strengthened the ability to transform creative and product ideas into working AI-powered prototypes by combining structured prompting, design thinking, visual exploration, experimentation, and AI-assisted development workflows.
-- **Key Learning Areas:** Prompt Engineering & PTCF Framework · Deep Research & Retrieval-Augmented Generation (RAG) · AI Creative Studio & Design Workflows · AI Prototyping & Model Exploration · Visual-to-Code Development · AI Orchestration & Deployment
-- **Professional Relevance:** Translating creative concepts into structured AI-powered prototypes · Integrating Generative AI into visual development and creative workflows · Connecting design thinking with AI-assisted development · Exploring rapid prototyping and end-to-end creative technology workflows
-- **Key Takeaway:** Strengthened the ability to move from idea to prototype by combining AI, research, creativity, design thinking, and product development.
 
-### Infosys Springboard Pragati: Path to Future Cohort 4
+Successfully completed the six-day Google for Startups × Scaler Startup School: Prompt to Prototype program and earned the official certificate.
+
+An intensive learning journey covering AI-powered prompt engineering, deep research, Retrieval-Augmented Generation (RAG), AI creative workflows, rapid prototyping, developer tools, and AI orchestration.
+
+Strengthened my ability to transform creative and product ideas into working AI-powered prototypes by combining structured prompting, design thinking, visual exploration, experimentation, and AI-assisted development workflows.
+
+- **Key Learning Areas:**
+  - Prompt Engineering & PTCF Framework
+  - Deep Research & Retrieval-Augmented Generation (RAG)
+  - AI Creative Studio & Design Workflows
+  - AI Prototyping & Model Exploration
+  - Visual-to-Code Development
+  - AI Orchestration & Deployment
+- **Professional Relevance:**
+  - Translating creative concepts into structured AI-powered prototypes.
+  - Integrating Generative AI into visual development and creative workflows.
+  - Connecting design thinking with AI-assisted development.
+  - Exploring rapid prototyping and end-to-end creative technology workflows.
+- **Key Takeaway:** Strengthened my ability to move from idea to prototype by combining AI, research, creativity, design thinking, and product development.
+- **Recognition:** Successfully Completed · Official Certificate Earned — Google for Startups × Scaler Startup School
+
+### Achievement 02 · Infosys Springboard Pragati: Path to Future Cohort 4
 **Infosys Springboard** · *Apprenticeship · February 2025 – June 2025 (5 months)*
-- Participated in the Infosys Springboard Pragati: Path to Future Cohort 4 apprenticeship program focused on strengthening foundational technology knowledge and developing future-ready digital skills.
-- Supported continued development across computer science, artificial intelligence, programming, and emerging technologies.
-- **Key Focus Areas:** Technology and digital skills development · Programming and computer science foundations · Artificial Intelligence and emerging technologies · Continuous learning and professional development
-- **Recognition:** Infosys Springboard · Apprenticeship
 
+Participated in the Infosys Springboard Pragati: Path to Future Cohort 4 apprenticeship program, focused on strengthening foundational technology knowledge and developing future-ready digital skills.
+
+This learning journey supported my continued development in computer science, artificial intelligence, programming, and emerging technologies.
+
+- **Key Focus Areas:**
+  - Technology and digital skills development
+  - Programming and computer science foundations
+  - Artificial Intelligence and emerging technologies
+  - Continuous learning and professional development
+- **Recognition:** Infosys Springboard · Apprenticeship

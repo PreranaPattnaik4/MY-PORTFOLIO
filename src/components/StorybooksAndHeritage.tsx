@@ -86,9 +86,8 @@ export const StorybooksSection: React.FC<{ embedded?: boolean }> = ({ embedded =
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {CHILDRENS_STORYBOOKS.map((book, idx) => {
-          const isLead = idx === 0;
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {CHILDRENS_STORYBOOKS.map((book) => {
           const ipCount = (book.universeIds?.length ?? 0) + (book.characterIds?.length ?? 0);
 
           return (
@@ -103,101 +102,29 @@ export const StorybooksSection: React.FC<{ embedded?: boolean }> = ({ embedded =
                   setActiveBook(book);
                 }
               }}
-              className={`group cursor-pointer rounded-2xl overflow-hidden floating-card floating-card-interactive focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E] ${
-                isLead ? 'md:col-span-2 grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col justify-between'
-              }`}
+              className="group cursor-pointer rounded-xl overflow-hidden floating-card floating-card-interactive flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
             >
-              <div className={isLead ? 'lg:col-span-5 h-56 sm:h-64 lg:h-full min-h-[220px] bg-[#F7F7F5] overflow-hidden' : ''}>
-                {isLead ? (
-                  book.imageUrl ? (
-                    <EditorialImage
-                      src={book.imageUrl}
-                      alt={book.title}
-                      fallbackTitle={book.title}
-                      plateVariant={book.plateVariant}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <CustomArtworkPlate
-                      variant={book.plateVariant}
-                      title={book.title}
-                      className="transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  )
-                ) : (
-                  <>
-                    <div className="h-44 sm:h-48 w-full overflow-hidden bg-[#F7F7F5]">
-                      {book.imageUrl ? (
-                        <EditorialImage
-                          src={book.imageUrl}
-                          alt={book.title}
-                          fallbackTitle={book.title}
-                          plateVariant={book.plateVariant}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <CustomArtworkPlate
-                          variant={book.plateVariant}
-                          title={book.title}
-                          className="transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                      )}
-                    </div>
+              <div className="p-4">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5F7367] mb-1 min-w-0">
+                  <span className="font-mono text-[#93512E] tabular-nums shrink-0">{book.index}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="truncate">{book.seriesOrFocus}</span>
+                </div>
 
-                    <div className="p-4 md:p-5">
-                      <div className="flex items-center gap-2 text-xs text-[#5F7367] mb-1.5">
-                        <span className="font-mono text-[#93512E] tabular-nums">{book.index}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{book.seriesOrFocus}</span>
-                      </div>
-
-                      <h3 className="font-display text-2xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors">
-                        {book.title}
-                      </h3>
-                      <p className="mt-1.5 text-base md:text-[17px] leading-relaxed text-[#4E544F]">{book.summary}</p>
-                    </div>
-                  </>
-                )}
+                <h3 className="font-display text-lg sm:text-xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors leading-snug">
+                  {book.title}
+                </h3>
               </div>
 
-              {isLead ? (
-                <div className="lg:col-span-7 p-5 md:p-7 flex flex-col justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs text-[#5F7367] mb-2">
-                      <span className="font-mono text-[#93512E] tabular-nums">{book.index}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{book.seriesOrFocus}</span>
-                    </div>
-
-                    <h3 className="font-display text-2xl md:text-3xl font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors">
-                      {book.title}
-                    </h3>
-                    <p className="mt-2 text-base md:text-[17px] leading-relaxed text-[#4E544F]">{book.summary}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#181B19]/10 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-sm text-[#5F7367]">
-                      {book.statusNote}
-                      {ipCount > 0 ? ` · ${ipCount} IP ${ipCount === 1 ? 'card' : 'cards'} inside` : ''}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-base font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
-                      <BookOpen className="w-4 h-4" />
-                      <span>Inspect Story</span>
-                    </span>
-                  </div>
-                </div>
-              ) : (
-                <div className="px-4 md:px-5 pb-4 pt-3 border-t border-[#181B19]/10 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-sm text-[#5F7367]">
-                    {book.statusNote}
-                    {ipCount > 0 ? ` · ${ipCount} IP ${ipCount === 1 ? 'card' : 'cards'} inside` : ''}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-base font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
-                    <BookOpen className="w-4 h-4" />
-                    <span>Inspect Story</span>
-                  </span>
-                </div>
-              )}
+              <div className="px-4 pb-3.5 pt-2.5 border-t border-[#181B19]/10 flex items-center justify-between gap-2 text-xs">
+                <span className="text-[#5F7367] truncate">
+                  {ipCount > 0 ? `${ipCount} IP ${ipCount === 1 ? 'card' : 'cards'} inside` : 'Story details'}
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium text-[#11241C] group-hover:text-[#93512E] whitespace-nowrap shrink-0">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Inspect →</span>
+                </span>
+              </div>
             </article>
           );
         })}
@@ -216,7 +143,7 @@ export const StorybooksSection: React.FC<{ embedded?: boolean }> = ({ embedded =
           {innerContent}
         </div>
       ) : (
-        <section id="storybooks" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <section id="storybooks" className="scroll-mt-20 py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
           <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">{innerContent}</div>
         </section>
       )}

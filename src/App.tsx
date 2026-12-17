@@ -4,6 +4,7 @@ import { HeroAndJourney } from './components/HeroAndJourney';
 import { ExperienceSection } from './components/ExperienceSection';
 import { StorybooksSection } from './components/StorybooksAndHeritage';
 import { VideoAnimationSection, VisualWorldsSection } from './components/VisualWorldsAndCinema';
+import { EditorialProjectsSection } from './components/EditorialProjectsSection';
 import {
   EducationArtisticContactSections,
   ProcessAndToolsSections,
@@ -36,6 +37,9 @@ export default function App() {
 
         {/* 8. My Projects (Original Creative Projects 01-07) */}
         <VisualWorldsSection />
+
+        {/* 9. Fashion Publishing & Brand Editorial Studio Projects */}
+        <EditorialProjectsSection />
 
         {/* 9. Stories That Bloom — Children's Books & Illustrated Publishing */}
         <StorybooksSection />

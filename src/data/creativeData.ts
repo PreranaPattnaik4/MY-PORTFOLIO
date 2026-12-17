@@ -147,6 +147,7 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'tools', label: 'AI Tools' },
   { id: 'video-animation', label: 'AI Video & Animation' },
   { id: 'my-projects', label: 'My Projects' },
+  { id: 'brand-editorial-projects', label: 'Brand & Editorial' },
   { id: 'storybooks', label: "Children's Books" },
   { id: 'experience', label: 'Experience' },
   { id: 'creative-projects', label: 'My Startup (PETALS)' },
@@ -1349,4 +1350,223 @@ export const ACHIEVEMENTS_AND_RECOGNITION: AchievementRecognition[] = [
     recognition: 'Infosys Springboard · Apprenticeship',
   },
 ];
+
+export interface EditorialProjectSectionBlock {
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+  bullets?: { label?: string; text: string }[];
+  galleryImages?: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
+}
+
+export interface EditorialProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  taglineLines: string[];
+  category: string;
+  shortDescription: string;
+  skillsTags: string[];
+  coverImageUrl: string;
+  coverAlt: string;
+  museFeature: {
+    name: string;
+    role: string;
+    imageUrl: string;
+    imageAlt: string;
+    description: string;
+    traits: string[];
+  };
+  metadata: {
+    projectType: string;
+    portfolioCategory: string;
+    industry: string;
+    closingStatement: string;
+  };
+  sections: EditorialProjectSectionBlock[];
+  deliverables: { title: string; detail: string }[];
+  capabilitiesAndTools: string[];
+}
+
+export const BRAND_EDITORIAL_PROJECTS: EditorialProjectItem[] = [
+  {
+    id: 'bella-cult',
+    index: '01',
+    title: 'BELLA CULT',
+    subtitle: 'Fashion Magazine & Editorial Studio',
+    taglineLines: ['Fashion · Beauty · Culture', 'Beauty Beyond Trends'],
+    category: 'Fashion Magazine & Editorial Design',
+    shortDescription:
+      'A self-initiated fashion publishing concept combining luxury brand identity, editorial design, AI-powered fashion photography, creative direction and digital storytelling.',
+    skillsTags: [
+      'Brand Identity',
+      'Creative Direction',
+      'Editorial Design',
+      'AI Visual Production',
+      'Fashion Photography',
+      'Digital Publishing',
+    ],
+    coverImageUrl: '/src/assets/images/bella_cult_1.png',
+    coverAlt: 'BELLA CULT Issue 02 Spring 2027 luxury fashion magazine cover featuring Erica Rose',
+    museFeature: {
+      name: 'ERICA ROSE',
+      role: 'Signature Virtual Fashion Muse',
+      imageUrl: '/src/assets/images/bella_cult_2.png',
+      imageAlt: 'Erica Rose editorial beauty and couture portrait in classical European interior',
+      description:
+        'A recurring AI-generated editorial model developed as the signature face of BELLA CULT. Her consistent facial identity, green eyes and signature chestnut-brown hair establish a recognizable visual identity across magazine covers, fashion editorials and beauty campaigns.',
+      traits: [
+        'Consistent Facial Identity Across Editorial Campaigns',
+        'Green Eyes & Signature Chestnut-Brown Hair',
+        'Recurring Cover Star & European Couture Muse',
+        'Unified Look Across Beauty, Editorial & Digital Formats',
+      ],
+    },
+    metadata: {
+      projectType: 'Self-Initiated Portfolio Concept',
+      portfolioCategory: 'Brand & Digital Design',
+      industry: 'Fashion · Beauty · Media · Publishing',
+      closingStatement: 'BELLA CULT — Beauty Beyond Trends.',
+    },
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Project Overview',
+        paragraphs: [
+          'BELLA CULT is a self-initiated fashion magazine and editorial studio concept built around luxury visual storytelling, contemporary fashion, beauty and creative culture.',
+          'The project explores the creation of a premium fashion publication inspired by European editorial aesthetics, combining brand identity, magazine design, fashion art direction and AI-assisted visual production.',
+          'As a complete creative direction project, it brings together magazine cover design, editorial layouts, fashion photography, model development, campaign visuals and digital publishing concepts.',
+        ],
+      },
+      {
+        id: 'brand-identity',
+        heading: 'Brand Identity & Positioning',
+        paragraphs: [
+          'Designed from the ground up with an enduring high-fashion masthead, editorial serif typography, warm alabaster-to-espresso contrast, and a refined visual system built around the brand ethos: "Beauty Beyond Trends."',
+          'Positioned as an independent European-inspired luxury publication where classic sculptural elegance meets modern editorial minimalism.',
+        ],
+        bullets: [
+          { label: 'Masthead & Logotype', text: 'Bespoke high-contrast serif wordmark paired with clean tracked category headers.' },
+          { label: 'Editorial Palette', text: 'Warm ivory alabaster, espresso ink, sunlit blush, and muted rose accents.' },
+          { label: 'Cultural Ethos', text: 'Fashion · Beauty · Culture united under timeless editorial curation.' },
+        ],
+      },
+      {
+        id: 'creative-vision',
+        heading: 'Creative Vision & Art Direction',
+        paragraphs: [
+          'Directed to bridge classical European fine-art sensibility with contemporary luxury fashion media—balancing sculptural poise, tactile fabric drapery, natural architectural daylight, and restrained editorial composition.',
+          'Every frame, colour harmony, and typographic lockup follows curated moodboards and art-direction benchmarks crafted for aspirational seasonal issues.',
+        ],
+      },
+      {
+        id: 'magazine-covers',
+        heading: 'Magazine Cover Designs',
+        paragraphs: [
+          'Issue 02 (Spring 2027) demonstrates front-cover hierarchy: commanding masthead placement, balanced cover lines ("Erica Rose — The Evolving Icon", "The Spring Edit", "Modern Romance — Fashion for a New Era"), and clean central sculptural framing.',
+        ],
+        galleryImages: [
+          {
+            src: '/src/assets/images/bella_cult_1.png',
+            alt: 'BELLA CULT Issue 02 Spring 2027 Magazine Cover',
+            caption: 'Issue 02 · Spring 2027 — "Modern Romance" Cover Concept',
+          },
+          {
+            src: '/src/assets/images/bella_cult_2.png',
+            alt: 'Erica Rose Couture Beauty Editorial Feature Portrait',
+            caption: 'Signature Beauty & Couture Editorial Portrait — Erica Rose',
+          },
+        ],
+      },
+      {
+        id: 'editorial-layout',
+        heading: 'Editorial Layout & Magazine Design',
+        paragraphs: [
+          'Structured multi-page editorial spreads combining generous negative space, crisp typographic rhythm, pull-quotes, seasonal collection previews, and full-bleed fashion feature pages.',
+        ],
+        bullets: [
+          { text: 'Front cover & seasonal issue architecture (Issue 02 · Spring 2027).' },
+          { text: 'Feature essay spreads balancing portrait photography and refined serif column grids.' },
+          { text: 'Promotional brand pages and curated collection callouts.' },
+        ],
+      },
+      {
+        id: 'fashion-photography',
+        heading: 'Fashion Photography & AI Visual Production',
+        paragraphs: [
+          'Developed an AI-assisted fashion photography and look-development workflow capable of producing cohesive haute-couture garments, luminous skin and fabric textures, classical Parisian interior lighting, and editorial beauty portraits.',
+        ],
+        bullets: [
+          { text: 'Controlled prompt engineering for couture lace, flowing silk drapery, and architectural daylight.' },
+          { text: 'Consistent character seeding and visual post-production grading across varied editorial scenes.' },
+        ],
+      },
+      {
+        id: 'editorial-storytelling',
+        heading: 'Editorial Storytelling',
+        paragraphs: [
+          'Each issue frames fashion beyond fleeting micro-trends—curating themes like "Modern Romance" and "Effortless Chic for a New Season" so styling, photography, and copy speak with one unified editorial voice.',
+        ],
+      },
+      {
+        id: 'social-campaigns',
+        heading: 'Social Media & Campaign Designs',
+        paragraphs: [
+          'Extended the print aesthetic into cohesive digital announcement cards, vertical Instagram cover reveals, beauty campaign teasers, and editorial quote layouts tailored for modern social audiences.',
+        ],
+      },
+      {
+        id: 'digital-experience',
+        heading: 'Digital Magazine Experience',
+        paragraphs: [
+          'Explored interactive digital publishing formats including responsive issue previews, flipbook-style editorial spreads, and web-native interactive lookbooks designed to translate print luxury effortlessly to screen.',
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: 'Brand Identity & Visual Design',
+        detail: 'Magazine branding, masthead, typography, colour palette and visual language.',
+      },
+      {
+        title: 'Editorial & Magazine Design',
+        detail: 'Fashion covers, feature layouts, editorial spreads and promotional pages.',
+      },
+      {
+        title: 'Fashion Art Direction',
+        detail: 'Creative concepts, styling, moodboards, model direction and luxury visual aesthetics.',
+      },
+      {
+        title: 'AI-Assisted Visual Production',
+        detail: 'Consistent virtual model development, fashion editorials, beauty portraits and campaign photography.',
+      },
+      {
+        title: 'Digital & Social Media Campaigns',
+        detail: 'Magazine promotions, Instagram creatives, editorial announcements and campaign visuals.',
+      },
+      {
+        title: 'Digital Publishing Concepts',
+        detail: 'Interactive magazine prototypes, digital flipbooks and responsive magazine experiences.',
+      },
+    ],
+    capabilitiesAndTools: [
+      'Brand Identity',
+      'Creative Direction',
+      'Fashion Art Direction',
+      'Editorial Design',
+      'Magazine Publishing',
+      'AI Image Generation',
+      'Virtual Model Development',
+      'Fashion Photography',
+      'Digital Campaign Design',
+      'Visual Storytelling',
+    ],
+  },
+];
+
 

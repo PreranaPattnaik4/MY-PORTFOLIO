@@ -42,8 +42,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
           : 'bg-white/85 backdrop-blur-sm border-b border-transparent'
       }`}
     >
-      <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-4 xl:gap-6">
-        {/* Mobile/Tablet About anchor (desktop shows About directly inside the cohesive nav row) */}
+      <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6 h-16 flex items-center justify-between xl:justify-end gap-4 xl:gap-7">
+        {/* Mobile/Tablet About anchor (desktop shows About directly inside the cohesive right-aligned nav row) */}
         <a
           href="#about"
           className="xl:hidden font-display text-xl md:text-2xl font-semibold tracking-tight text-[#11241C] hover:text-[#93512E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#93512E]"
@@ -51,10 +51,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
           About
         </a>
 
-        {/* Cohesive single-row horizontal navigation links */}
+        {/* Cohesive single-row horizontal navigation links aligned to the right */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13px] 2xl:text-[15px] font-bold text-[#11241C]"
+          className="hidden xl:flex items-center justify-end gap-4 2xl:gap-6 text-[13px] 2xl:text-[15px] font-bold text-[#11241C]"
         >
           {TOP_BAR_LINKS.map((item) => (
             <a
@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
         </nav>
 
         {/* Right: Contact button separately aligned to far right + mobile menu button */}
-        <div className="flex items-center gap-3 shrink-0 ml-auto">
+        <div className="flex items-center gap-3 shrink-0 ml-auto xl:ml-0">
           <button
             type="button"
             onClick={onContactClick}

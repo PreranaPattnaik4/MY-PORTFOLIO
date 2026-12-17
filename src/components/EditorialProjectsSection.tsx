@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Layers, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Layers, Maximize2, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BRAND_EDITORIAL_PROJECTS, EditorialProjectItem } from '../data/creativeData';
 
@@ -81,6 +81,13 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({ proj
   );
 };
 
+interface LightboxMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  tag?: string;
+}
+
 interface EditorialProjectModalProps {
   project: EditorialProjectItem | null;
   onClose: () => void;
@@ -88,11 +95,24 @@ interface EditorialProjectModalProps {
 
 export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ project, onClose }) => {
   const prefersReducedMotion = useReducedMotion();
+  const [activeGalleryId, setActiveGalleryId] = useState<string>('all');
+  const [expandedMedia, setExpandedMedia] = useState<LightboxMedia | null>(null);
+
+  useEffect(() => {
+    setActiveGalleryId('all');
+    setExpandedMedia(null);
+  }, [project?.id]);
 
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (expandedMedia) {
+          setExpandedMedia(null);
+        } else {
+          onClose();
+        }
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
@@ -100,7 +120,10 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, expandedMedia]);
+
+  const visibleGalleries =
+    project?.visualGalleries?.filter((group) => activeGalleryId === 'all' || group.id === activeGalleryId) ?? [];
 
   return (
     <AnimatePresence>
@@ -123,7 +146,7 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="w-[96vw] max-w-[1400px] max-h-[92vh] bg-white text-[#181B19] rounded-2xl border border-[#181B19]/15 overflow-hidden shadow-2xl my-auto flex flex-col"
+            className="w-[96vw] max-w-[1400px] max-h-[92vh] bg-white text-[#181B19] rounded-2xl border border-[#181B19]/15 overflow-hidden shadow-2xl my-auto flex flex-col relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Modal Header */}
@@ -154,26 +177,55 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pb-8 border-b border-[#181B19]/10 items-start">
                 <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
                   <figure className="rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 shadow-xs">
-                    <div className="aspect-[3/4] w-full overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedMedia({
+                          src: project.coverImageUrl,
+                          alt: project.coverAlt,
+                          caption:
+                            project.id === 'virtual-muse'
+                              ? `${project.museFeature.name} · Model Identity Portrait`
+                              : 'Issue 02 Cover · Spring 2027',
+                          tag: project.title,
+                        })
+                      }
+                      className="aspect-[3/4] w-full overflow-hidden block relative group/img cursor-pointer"
+                      aria-label={`Expand ${project.title} primary image`}
+                    >
                       <img
                         src={project.coverImageUrl}
                         alt={project.coverAlt}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
                       />
-                    </div>
+                    </button>
                     <figcaption className="px-3 py-2 text-[11px] font-medium text-[#11241C] border-t border-[#181B19]/10">
-                      Issue 02 Cover · Spring 2027
+                      {project.id === 'virtual-muse'
+                        ? `${project.museFeature.name} · Model Identity`
+                        : 'Issue 02 Cover · Spring 2027'}
                     </figcaption>
                   </figure>
 
                   <figure className="rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 shadow-xs">
-                    <div className="aspect-[3/4] w-full overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedMedia({
+                          src: project.museFeature.imageUrl,
+                          alt: project.museFeature.imageAlt,
+                          caption: `${project.museFeature.name} · Virtual Muse`,
+                          tag: project.museFeature.role,
+                        })
+                      }
+                      className="aspect-[3/4] w-full overflow-hidden block relative group/img cursor-pointer"
+                      aria-label={`Expand ${project.museFeature.name} portrait`}
+                    >
                       <img
                         src={project.museFeature.imageUrl}
                         alt={project.museFeature.imageAlt}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
                       />
-                    </div>
+                    </button>
                     <figcaption className="px-3 py-2 text-[11px] font-medium text-[#11241C] border-t border-[#181B19]/10">
                       {project.museFeature.name} · Virtual Muse
                     </figcaption>
@@ -219,7 +271,43 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
                       </p>
                       <p className="mt-1 text-sm font-medium text-[#11241C]">{project.metadata.industry}</p>
                     </div>
+
+                    {project.metadata.featuredModel && (
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#181B19]/10">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#93512E]">
+                          Featured Virtual Model
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-[#11241C]">{project.metadata.featuredModel}</p>
+                      </div>
+                    )}
+
+                    {project.metadata.editorialFeature && (
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#181B19]/10 sm:col-span-2">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#93512E]">
+                          Editorial Feature
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-[#11241C]">{project.metadata.editorialFeature}</p>
+                      </div>
+                    )}
                   </div>
+
+                  {project.creativeDirectionPillars && project.creativeDirectionPillars.length > 0 && (
+                    <div className="pt-1">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5F7367] mb-2">
+                        Signature Aesthetic Direction
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.creativeDirectionPillars.map((pillar) => (
+                          <span
+                            key={pillar}
+                            className="px-3 py-1 rounded-md bg-white border border-[#181B19]/12 text-xs font-medium text-[#11241C]"
+                          >
+                            {pillar}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -288,15 +376,27 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
                         {section.galleryImages.map((img) => (
                           <figure
                             key={img.caption}
-                            className="rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10"
+                            className="rounded-xl overflow-hidden bg-[#F7F7F5] border border-[#181B19]/10 group/card"
                           >
-                            <div className="aspect-[3/4] max-h-[420px] w-full overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedMedia({
+                                  src: img.src,
+                                  alt: img.alt,
+                                  caption: img.caption,
+                                  tag: section.heading,
+                                })
+                              }
+                              className="aspect-[3/4] max-h-[420px] w-full overflow-hidden block relative cursor-pointer"
+                              aria-label={`Expand ${img.caption}`}
+                            >
                               <img
                                 src={img.src}
                                 alt={img.alt}
-                                className="w-full h-full object-cover object-top"
+                                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-[1.03]"
                               />
-                            </div>
+                            </button>
                             <figcaption className="px-4 py-2.5 text-xs sm:text-sm font-medium text-[#11241C] border-t border-[#181B19]/10 bg-white">
                               {img.caption}
                             </figcaption>
@@ -307,6 +407,142 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
                   </section>
                 ))}
               </div>
+
+              {/* Categorized Visual Galleries with Expandable Lightbox */}
+              {project.visualGalleries && project.visualGalleries.length > 0 && (
+                <section className="pt-6 border-t border-[#181B19]/10 space-y-6">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93512E]">
+                        Visual Galleries &amp; Editorial Lookbook
+                      </p>
+                      <h4 className="font-display text-3xl font-medium text-[#11241C] mt-1">
+                        {project.museFeature.name} — Multi-Category Visual Portfolio
+                      </h4>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter visual gallery categories">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeGalleryId === 'all'}
+                        onClick={() => setActiveGalleryId('all')}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                          activeGalleryId === 'all'
+                            ? 'bg-[#11241C] text-[#FAF8F4] border-[#11241C]'
+                            : 'bg-[#F7F7F5] text-[#11241C] border-[#181B19]/12 hover:border-[#93512E]'
+                        }`}
+                      >
+                        All Galleries
+                      </button>
+                      {project.visualGalleries.map((group) => (
+                        <button
+                          key={group.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={activeGalleryId === group.id}
+                          onClick={() => setActiveGalleryId(group.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                            activeGalleryId === group.id
+                              ? 'bg-[#11241C] text-[#FAF8F4] border-[#11241C]'
+                              : 'bg-[#F7F7F5] text-[#11241C] border-[#181B19]/12 hover:border-[#93512E]'
+                          }`}
+                        >
+                          {group.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-6">
+                    {visibleGalleries.map((group) => (
+                      <div
+                        key={group.id}
+                        className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F4] border border-[#181B19]/10 space-y-4"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#181B19]/10 pb-3">
+                          <h5 className="font-display text-2xl font-medium text-[#11241C]">{group.title}</h5>
+                          <p className="text-xs sm:text-sm text-[#5F7367]">{group.subtitle}</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          {group.items.map((item) =>
+                            item.src ? (
+                              <figure
+                                key={`${group.id}-${item.caption}`}
+                                className="rounded-xl overflow-hidden bg-white border border-[#181B19]/10 shadow-xs group/gallery"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedMedia({
+                                      src: item.src!,
+                                      alt: item.alt,
+                                      caption: item.caption,
+                                      tag: `${group.title} · ${item.tag}`,
+                                    })
+                                  }
+                                  className="aspect-[3/4] max-h-[460px] w-full overflow-hidden block relative cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
+                                  aria-label={`Expand ${item.caption}`}
+                                >
+                                  <img
+                                    src={item.src}
+                                    alt={item.alt}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/gallery:scale-[1.03]"
+                                  />
+                                  <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/92 backdrop-blur-xs text-[11px] font-medium text-[#11241C] border border-[#181B19]/12 shadow-xs opacity-90 group-hover/gallery:opacity-100 transition-opacity">
+                                    <Maximize2 className="w-3 h-3 text-[#93512E]" />
+                                    <span>Expand</span>
+                                  </span>
+                                </button>
+                                <figcaption className="px-4 py-3 border-t border-[#181B19]/10 flex items-center justify-between gap-3 bg-white">
+                                  <span className="text-xs sm:text-sm font-medium text-[#11241C]">{item.caption}</span>
+                                  <span className="text-[11px] font-medium uppercase tracking-wider text-[#93512E] shrink-0">
+                                    {item.tag}
+                                  </span>
+                                </figcaption>
+                              </figure>
+                            ) : (
+                              <div
+                                key={`${group.id}-${item.caption}`}
+                                className="rounded-xl bg-white border border-[#181B19]/10 p-5 flex flex-col justify-between gap-4"
+                              >
+                                <div className="space-y-2.5">
+                                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93512E]">
+                                    {item.tag}
+                                  </span>
+                                  <h6 className="font-display text-xl font-medium text-[#11241C]">{item.caption}</h6>
+                                  {item.stylingNotes && (
+                                    <p className="text-sm leading-relaxed text-[#4E544F]">{item.stylingNotes}</p>
+                                  )}
+                                </div>
+                                {item.palette && item.palette.length > 0 && (
+                                  <div className="pt-3 border-t border-[#181B19]/10 flex items-center justify-between gap-3">
+                                    <span className="text-[11px] uppercase tracking-wider text-[#5F7367]">
+                                      Editorial Colour Palette
+                                    </span>
+                                    <div className="flex items-center gap-1.5" aria-label="Editorial colour swatches">
+                                      {item.palette.map((hex) => (
+                                        <span
+                                          key={hex}
+                                          title={hex}
+                                          className="w-5 h-5 rounded-full border border-[#181B19]/15"
+                                          style={{ backgroundColor: hex }}
+                                        />
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            ),
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* Creative Deliverables */}
               <section className="pt-6 border-t border-[#181B19]/10 space-y-4">
@@ -331,7 +567,9 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#93512E]" />
                   <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93512E]">
-                    Skills &amp; Tools Demonstrated
+                    {project.id === 'virtual-muse'
+                      ? '12. Professional Skills Demonstrated'
+                      : 'Skills & Tools Demonstrated'}
                   </h4>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -344,12 +582,80 @@ export const EditorialProjectModal: React.FC<EditorialProjectModalProps> = ({ pr
                     </span>
                   ))}
                 </div>
+              </section>
 
-                <p className="pt-4 font-display italic text-xl text-[#11241C] text-right">
+              {/* 13. Project Outcome (if provided) + Closing Statement */}
+              <section className="pt-6 border-t border-[#181B19]/10 space-y-4">
+                {project.projectOutcome && project.projectOutcome.length > 0 && (
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F4] border border-[#181B19]/10 space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#93512E]" />
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93512E]">
+                        13. Project Outcome
+                      </h4>
+                    </div>
+                    {project.projectOutcome.map((outcome) => (
+                      <p key={outcome} className="text-base leading-[1.7] text-[#4E544F]">
+                        {outcome}
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                <p className="pt-2 font-display italic text-xl text-[#11241C] text-right">
                   {project.metadata.closingStatement}
                 </p>
               </section>
             </div>
+
+            {/* Lightbox Image Expansion Overlay */}
+            <AnimatePresence>
+              {expandedMedia && (
+                <motion.div
+                  key="gallery-lightbox"
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={() => setExpandedMedia(null)}
+                  className="absolute inset-0 z-30 bg-[#0B1410]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={expandedMedia.caption}
+                >
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative max-w-4xl w-full max-h-full bg-white rounded-2xl overflow-hidden border border-[#181B19]/15 shadow-2xl flex flex-col"
+                  >
+                    <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#181B19]/10 bg-white">
+                      <div className="min-w-0">
+                        {expandedMedia.tag && (
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93512E] truncate">
+                            {expandedMedia.tag}
+                          </p>
+                        )}
+                        <p className="text-sm font-medium text-[#11241C] truncate">{expandedMedia.caption}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedMedia(null)}
+                        aria-label="Close expanded image preview"
+                        className="w-9 h-9 rounded-full border border-[#181B19]/15 hover:bg-[#11241C] hover:text-[#FAF8F4] text-[#11241C] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="bg-[#F7F7F5] flex items-center justify-center p-3 sm:p-6 overflow-auto max-h-[76vh]">
+                      <img
+                        src={expandedMedia.src}
+                        alt={expandedMedia.alt}
+                        className="max-h-[70vh] w-auto object-contain rounded-lg shadow-sm"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </motion.div>
       )}

@@ -1363,6 +1363,20 @@ export interface EditorialProjectSectionBlock {
   }[];
 }
 
+export interface EditorialVisualGalleryGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: {
+    src?: string;
+    alt: string;
+    caption: string;
+    tag: string;
+    stylingNotes?: string;
+    palette?: string[];
+  }[];
+}
+
 export interface EditorialProjectItem {
   id: string;
   index: string;
@@ -1387,10 +1401,15 @@ export interface EditorialProjectItem {
     portfolioCategory: string;
     industry: string;
     closingStatement: string;
+    featuredModel?: string;
+    editorialFeature?: string;
   };
+  creativeDirectionPillars?: string[];
   sections: EditorialProjectSectionBlock[];
+  visualGalleries?: EditorialVisualGalleryGroup[];
   deliverables: { title: string; detail: string }[];
   capabilitiesAndTools: string[];
+  projectOutcome?: string[];
 }
 
 export const BRAND_EDITORIAL_PROJECTS: EditorialProjectItem[] = [
@@ -1565,6 +1584,294 @@ export const BRAND_EDITORIAL_PROJECTS: EditorialProjectItem[] = [
       'Fashion Photography',
       'Digital Campaign Design',
       'Visual Storytelling',
+    ],
+  },
+  {
+    id: 'virtual-muse',
+    index: '04',
+    title: 'VIRTUAL MUSE',
+    subtitle: 'AI Fashion Model Development & Digital Portfolio',
+    taglineLines: [
+      'One Model. One Identity. Endless Editorials.',
+      'Photorealistic · Premium · Elegant · Editorial · Luxury · Contemporary',
+    ],
+    category: 'AI Creative Direction · Virtual Model Development · Fashion Photography · Digital Portfolio',
+    shortDescription:
+      'An AI-powered virtual model development project creating a consistent digital fashion identity for Erica Rose, featuring luxury fashion editorials, couture photography, beauty campaigns and commercial visual storytelling.',
+    skillsTags: [
+      'Virtual Model Identity',
+      'Character Consistency',
+      'AI Fashion Photography',
+      'Couture & Beauty',
+      'Editorial Direction',
+      'Digital Portfolio',
+    ],
+    coverImageUrl: '/src/assets/images/virtual_muse_about.webp',
+    coverAlt: 'Erica Rose virtual fashion model portrait in tailored tweed couture jacket and pearl earrings',
+    museFeature: {
+      name: 'ERICA ROSE',
+      role: 'Featured Virtual Model — Consistent Digital Identity',
+      imageUrl: '/src/assets/images/bella_cult_2.png',
+      imageAlt: 'Erica Rose couture beauty close-up portrait highlighting consistent facial identity, green eyes, and chestnut hair',
+      description:
+        'Erica Rose is an original AI-generated fashion model with a distinctive editorial identity, recognizable facial features, expressive green eyes and signature chestnut-brown hair. Her identity remains consistent across different fashion concepts, outfits, poses, photoshoots and campaign environments.',
+      traits: [
+        'Recognizable Facial Structure & Proportions',
+        'Expressive Green Eyes & Chestnut-Brown Hair',
+        'Signature Virtual Muse for BELLA CULT Issue 02',
+        'Consistent Identity Across Couture, Western & Beauty Shoots',
+      ],
+    },
+    metadata: {
+      projectType: 'Self-Initiated Creative Concept',
+      portfolioCategory: 'AI Creative Direction & Digital Design',
+      industry: 'Fashion · Luxury · Beauty · Editorial Media',
+      featuredModel: 'Erica Rose',
+      editorialFeature: 'BELLA CULT — Issue 02, Spring 2027',
+      closingStatement: 'One Model. One Identity. Endless Editorials.',
+    },
+    creativeDirectionPillars: [
+      'Photorealistic',
+      'Premium',
+      'Elegant',
+      'Editorial',
+      'Luxury',
+      'Contemporary',
+    ],
+    sections: [
+      {
+        id: 'vm-overview',
+        heading: '01. Project Overview',
+        paragraphs: [
+          'VIRTUAL MUSE is an AI-powered creative project focused on developing an original virtual fashion model, Erica Rose, and building her into a complete digital modeling portfolio.',
+          'The project explores how Generative AI can transform an original virtual character into a versatile fashion identity through consistent facial features, luxury fashion photography, couture editorials, beauty campaigns and commercial visual storytelling.',
+        ],
+      },
+      {
+        id: 'vm-identity',
+        heading: '02. Introducing Erica Rose — Virtual Model Identity',
+        paragraphs: [
+          'Erica Rose was conceived with an unmistakably timeless European editorial silhouette—defined by expressive green eyes, natural skin radiance, wavy chestnut-brown hair, and poised camera presence.',
+          'Rather than generating disconnected one-off portraits, her identity functions as a cohesive digital talent portfolio ready for recurring campaigns, magazine covers, and seasonal fashion editorials.',
+        ],
+      },
+      {
+        id: 'vm-consistency',
+        heading: '03. AI Model Development & Character Consistency',
+        paragraphs: [
+          'Maintained visual continuity across varied focal lengths, lighting scenarios, hair styling (wet editorial slick-back vs. wind-swept waves), and wardrobe shifts while preserving Erica Rose’s exact facial geometry and gaze.',
+        ],
+        bullets: [
+          { label: 'Identity Anchor', text: 'Consistent facial structure, nose bridge, lip proportion, and green eye hue.' },
+          { label: 'Cross-Scene Continuity', text: 'Cohesive Parisian interior daylight and diffused silk studio lighting.' },
+        ],
+      },
+      {
+        id: 'vm-fashion-photo',
+        heading: '04. Professional Fashion Photography',
+        paragraphs: [
+          'Directed photorealistic editorial compositions emphasizing natural shallow depth of field, authentic fabric weave and embroidery detail, and refined color grading reminiscent of European fashion houses.',
+        ],
+      },
+      {
+        id: 'vm-couture',
+        heading: '05. Couture & Luxury Fashion',
+        paragraphs: [
+          'Showcases haute-couture styling including pleated ivory silk draped eveningwear, delicate hand-beaded floral tulle bodices, and sculptural classical studio silhouettes crafted for flagship luxury editorials.',
+        ],
+      },
+      {
+        id: 'vm-ethnic',
+        heading: '06. Ethnic & Traditional Fashion',
+        paragraphs: [
+          'Explores culturally grounded heritage silhouettes, handloom silk weaves, embroidered borders, and heirloom gold-and-pearl jewellery pairings—demonstrating Erica Rose’s adaptability across global traditional fashion narratives.',
+        ],
+      },
+      {
+        id: 'vm-western',
+        heading: '07. Western & Contemporary Fashion',
+        paragraphs: [
+          'Highlights sharp contemporary tailoring—structured charcoal-and-ivory tweed jackets, delicate lace-collared silk blouses, and understated European daywear suited for modern luxury lookbooks.',
+        ],
+      },
+      {
+        id: 'vm-beauty',
+        heading: '08. Beauty, Makeup & Jewellery Campaigns',
+        paragraphs: [
+          'Focused close-up beauty direction highlighting luminous glass-skin texture, soft rose-coral lip and cheek tones, sleek sculpted hair, and botanical gold-and-pearl drop earrings for luxury cosmetics and fine-jewellery storytelling.',
+        ],
+      },
+      {
+        id: 'vm-covers',
+        heading: '09. Magazine Covers & Editorial Design',
+        paragraphs: [
+          'Erica Rose serves as the signature virtual muse for BELLA CULT — Issue 02, Spring 2027 ("The Evolving Icon · Modern Romance"), uniting virtual model creation directly with print-grade editorial cover design.',
+        ],
+      },
+      {
+        id: 'vm-lookbooks',
+        heading: '10. Fashion Lookbooks & Campaign Collections',
+        paragraphs: [
+          'Structured into seasonal campaign chapters—such as "The Spring Edit: Effortless Chic for a New Season"—allowing apparel, beauty, and luxury accessories to be presented as cohesive commercial collections.',
+        ],
+      },
+      {
+        id: 'vm-direction',
+        heading: '11. Creative Direction',
+        paragraphs: [
+          'The visual direction combines photorealistic fashion imagery, premium editorial aesthetics, refined styling, sophisticated environments and luxury visual storytelling across every frame.',
+        ],
+      },
+    ],
+    visualGalleries: [
+      {
+        id: 'gallery-identity',
+        title: 'Erica Rose — Model Identity',
+        subtitle: 'Core facial consistency, green eyes & chestnut-brown hair anchors',
+        items: [
+          {
+            src: '/src/assets/images/virtual_muse_about.webp',
+            alt: 'Erica Rose Model Identity Portrait in Tailored Tweed',
+            caption: 'Primary Identity Reference · Parisian Daylight Study',
+            tag: 'Model Identity',
+          },
+          {
+            src: '/src/assets/images/bella_cult_2.png',
+            alt: 'Erica Rose Beauty Identity Close-Up',
+            caption: 'Facial Continuity & Expression Anchor · Studio Portrait',
+            tag: 'Identity Study',
+          },
+        ],
+      },
+      {
+        id: 'gallery-couture',
+        title: 'Luxury Fashion & Couture',
+        subtitle: 'Haute-couture silk drapery & hand-embellished tulle silhouettes',
+        items: [
+          {
+            src: '/src/assets/images/bella_cult_2.png',
+            alt: 'Erica Rose Floral Embellished Couture Tulle Gown',
+            caption: 'Floral-Appliqué Sheer Couture Gown · Parisian Salon',
+            tag: 'Haute Couture',
+          },
+          {
+            src: '/src/assets/images/virtual_muse_magazine.png',
+            alt: 'Erica Rose Draped Ivory Silk Couture Study',
+            caption: 'Draped Ivory Silk & Wind-Swept Motion Editorial',
+            tag: 'Couture Editorial',
+          },
+        ],
+      },
+      {
+        id: 'gallery-beauty',
+        title: 'Beauty & Jewellery',
+        subtitle: 'Luminous skin direction, cosmetics & floral pearl fine jewellery',
+        items: [
+          {
+            src: '/src/assets/images/bella_cult_2.png',
+            alt: 'Erica Rose Luminous Beauty & Wet-Hair Editorial Campaign',
+            caption: 'Dewy Radiance Beauty Campaign · Soft Rose Editorial Palette',
+            tag: 'Beauty Campaign',
+          },
+          {
+            src: '/src/assets/images/virtual_muse_magazine.png',
+            alt: 'Erica Rose Floral Gold & Pearl Drop Earrings Feature',
+            caption: 'Botanical Gold & Pearl Drop Earrings · Jewellery Focus',
+            tag: 'Fine Jewellery',
+          },
+        ],
+      },
+      {
+        id: 'gallery-ethnic',
+        title: 'Ethnic & Traditional Fashion',
+        subtitle: 'Global heritage silhouettes, artisanal weaves & heirloom styling direction',
+        items: [
+          {
+            alt: 'Ethnic & Traditional Heritage Couture Styling Direction for Erica Rose',
+            caption: 'Heritage Silk Drapery & Artisanal Embroidery Lookbook Concept',
+            tag: 'Ethnic Couture Brief',
+            stylingNotes:
+              'Preserves Erica Rose’s signature green eyes and chestnut waves paired with woven silk borders, warm ivory-gold brocade, and heirloom pearl-and-kundan ear ornaments.',
+            palette: ['#8C4A27', '#D9C3A3', '#F5EDE2', '#11241C'],
+          },
+          {
+            alt: 'Traditional Festive Editorial Direction for Erica Rose',
+            caption: 'Traditional Festive Elegance · Architectural Courtyard Concept',
+            tag: 'Festive Editorial Brief',
+            stylingNotes:
+              'Natural golden-hour courtyard lighting, delicate floral hair accents, and breathable handloom textures tailored to modern heritage editorials.',
+            palette: ['#9E3B33', '#E9C5C7', '#FAF8F4', '#5F7367'],
+          },
+        ],
+      },
+      {
+        id: 'gallery-western',
+        title: 'Western & Contemporary Fashion',
+        subtitle: 'Structured European tailoring, textured bouclé & modern wardrobe',
+        items: [
+          {
+            src: '/src/assets/images/virtual_muse_about.webp',
+            alt: 'Erica Rose Tailored Charcoal Bouclé Jacket & Lace Shirt',
+            caption: 'Contemporary Parisian Tailoring · Tweed Suiting & Lace Collar',
+            tag: 'Western Tailoring',
+          },
+          {
+            src: '/src/assets/images/bella_cult_1.png',
+            alt: 'Sculptural Ivory Drapery Contemporary Concept',
+            caption: 'Modern Romance · Sculptural Silhouette Edition',
+            tag: 'Contemporary Concept',
+          },
+        ],
+      },
+      {
+        id: 'gallery-covers',
+        title: 'Magazine Covers & Editorial Campaigns',
+        subtitle: 'BELLA CULT Issue 02 · Spring 2027 print & campaign lockups',
+        items: [
+          {
+            src: '/src/assets/images/virtual_muse_magazine.png',
+            alt: 'BELLA CULT Issue 02 Spring 2027 Photographic Cover Featuring Erica Rose',
+            caption: 'BELLA CULT Issue 02 · Photographic Cover Edition',
+            tag: 'Magazine Cover',
+          },
+          {
+            src: '/src/assets/images/bella_cult_1.png',
+            alt: 'BELLA CULT Issue 02 Spring 2027 Sculptural Cover Edition',
+            caption: 'BELLA CULT Issue 02 · Sculptural Fine-Art Cover Edition',
+            tag: 'Collector Cover',
+          },
+        ],
+      },
+    ],
+    deliverables: [
+      { title: '01. AI Model Identity & Character Development', detail: 'Consistent facial features, green eyes, chestnut hair & editorial presence.' },
+      { title: '02. Professional Model Photography', detail: 'Editorial portraits, camera presence, and commercial look-dev framing.' },
+      { title: '03. Luxury Fashion Editorial Photography', detail: 'High-fashion location & studio photography tailored for luxury magazines.' },
+      { title: '04. Couture & High-Fashion Collections', detail: 'Flowing silk drapery, beaded tulle gowns, and avant-garde silhouettes.' },
+      { title: '05. Ethnic & Traditional Fashion', detail: 'Culturally expressive heirloom weaves and traditional editorial concepts.' },
+      { title: '06. Western & Contemporary Fashion', detail: 'Structured tweed tailoring and effortless contemporary European styling.' },
+      { title: '07. Beauty, Makeup & Jewellery Campaigns', detail: 'Radiant skin campaigns and botanical fine-jewellery close-ups.' },
+      { title: '08. Magazine Covers & Editorial Design', detail: 'Featured cover star for BELLA CULT — Issue 02, Spring 2027.' },
+      { title: '09. Fashion Lookbooks & Campaign Collections', detail: 'Seasonal multi-look stories and curated commercial collections.' },
+      { title: '10. Digital Model Portfolio', detail: 'Structured multi-category digital talent showcase ready for creative agencies.' },
+    ],
+    capabilitiesAndTools: [
+      'Generative AI & AI Image Creation',
+      'AI Character Development',
+      'Virtual Model Identity Development',
+      'Character Consistency & Visual Continuity',
+      'AI Fashion Photography',
+      'Fashion Art Direction',
+      'Editorial Concept Development',
+      'Luxury Brand Visual Storytelling',
+      'Magazine Cover Design',
+      'Beauty & Commercial Campaign Development',
+      'AI Video & Creative Production',
+      'Digital Portfolio Development',
+    ],
+    projectOutcome: [
+      'VIRTUAL MUSE demonstrates an end-to-end creative approach to developing an original AI fashion model and transforming her identity into a versatile digital modeling portfolio.',
+      'The project brings together character creation, visual identity management, fashion photography, editorial campaigns and digital portfolio development.',
     ],
   },
 ];

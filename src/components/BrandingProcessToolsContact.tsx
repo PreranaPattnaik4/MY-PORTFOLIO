@@ -12,7 +12,10 @@ import {
   BadgeCheck,
   Building2,
   Calendar,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ACHIEVEMENTS_AND_RECOGNITION,
   ARTIST_PROFILE,
@@ -24,44 +27,128 @@ import {
 } from '../data/creativeData';
 import { EditorialImage } from './ArtworkPlates';
 
-export const ProcessAndToolsSections: React.FC = () => (
-  <>
-    {/* SECTION 5: MY CREATIVE PROCESS — FROM IMAGINATION TO PRODUCTION */}
-    <section id="process" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
-      <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b border-[#181B19]/10">
-          <div>
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#93512E] mb-2">
-              Production Pipeline
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-medium text-[#11241C] text-balance">
-              MY CREATIVE PROCESS — From Imagination to Production
-            </h2>
-          </div>
-          <p className="text-base md:text-[17px] text-[#4E544F] max-w-lg leading-relaxed">
-            An eight-stage creative workflow uniting story first principles, visual development discipline, and
-            generative experimentation.
-          </p>
-        </div>
+export const ProcessAndToolsSections: React.FC = () => {
+  const [isProcessExpanded, setIsProcessExpanded] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CREATIVE_PROCESS_STEPS.map((stage) => (
-            <div
-              key={stage.step}
-              className="p-5 rounded-2xl floating-card flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs tabular-nums text-[#93512E]">{stage.step}</span>
-                  <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{stage.title}</h3>
+  return (
+    <>
+      {/* SECTION 5: MY CREATIVE PROCESS — FROM IMAGINATION TO PRODUCTION */}
+      <section id="process" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
+        <div className="w-[92%] max-w-[1640px] mx-auto px-2 sm:px-4 lg:px-6">
+          {/* Entire Clickable Header Banner Card */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-expanded={isProcessExpanded}
+            aria-controls="process-pipeline-content"
+            onClick={() => setIsProcessExpanded((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsProcessExpanded((prev) => !prev);
+              }
+            }}
+            className="group rounded-2xl p-5 sm:p-7 bg-[#FAF8F4] hover:bg-[#F5F2EB] border border-[#181B19]/12 hover:border-[#93512E]/40 transition-all duration-300 cursor-pointer shadow-xs hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93512E]"
+            aria-label={
+              isProcessExpanded
+                ? 'Collapse Creative Process Production Pipeline'
+                : 'Expand Creative Process Production Pipeline'
+            }
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-4xl">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#93512E]">
+                    Production Pipeline
+                  </span>
+                  <span aria-hidden="true" className="text-[#5F7367]">·</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white border border-[#181B19]/10 text-[11px] font-medium text-[#11241C]">
+                    8 Sequential Stages
+                  </span>
                 </div>
-                <p className="mt-2 text-base leading-relaxed text-[#4E544F]">{stage.summary}</p>
+                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium text-[#11241C] group-hover:text-[#93512E] transition-colors text-balance">
+                  MY CREATIVE PROCESS — From Imagination to Production
+                </h2>
+                <p className="text-base md:text-[17px] text-[#4E544F] leading-relaxed">
+                  An eight-stage creative workflow uniting story first principles, visual development discipline, and
+                  generative experimentation.
+                </p>
+
+                {/* Collapsed stage preview teaser tags */}
+                <div className="flex flex-wrap gap-1.5 pt-1 text-xs text-[#5F7367]">
+                  {CREATIVE_PROCESS_STEPS.map((stage) => (
+                    <span
+                      key={stage.step}
+                      className="px-2.5 py-1 rounded-md bg-white/85 border border-[#181B19]/8 text-[#11241C] font-medium text-[11px] sm:text-xs"
+                    >
+                      <strong className="text-[#93512E] font-mono mr-1">{stage.step}</strong>
+                      {stage.title}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Expand / Collapse Action Badge */}
+              <div className="shrink-0 flex items-center lg:self-center">
+                <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#11241C] group-hover:bg-[#93512E] text-[#FAF8F4] text-sm font-medium transition-colors shadow-xs">
+                  <span>{isProcessExpanded ? 'Collapse Process' : 'Expand Process (8 Stages)'}</span>
+                  {isProcessExpanded ? (
+                    <ChevronUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                  )}
+                </div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Expandable Grid of 8 Production Stages */}
+          <AnimatePresence initial={false}>
+            {isProcessExpanded && (
+              <motion.div
+                id="process-pipeline-content"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.1 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="pt-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {CREATIVE_PROCESS_STEPS.map((stage) => (
+                      <div
+                        key={stage.step}
+                        className="p-5 rounded-2xl floating-card bg-white border border-[#181B19]/10 hover:border-[#93512E]/30 transition-all duration-300 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2.5">
+                            <span className="font-mono text-xs tabular-nums text-[#93512E] font-semibold">{stage.step}</span>
+                            <h3 className="text-[17px] font-semibold tracking-tight text-[#11241C]">{stage.title}</h3>
+                          </div>
+                          <p className="mt-2 text-base leading-relaxed text-[#4E544F]">{stage.summary}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Bottom Collapse Helper */}
+                  <div className="mt-6 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setIsProcessExpanded(false)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F7F7F5] hover:bg-[#E3EAE3] text-[#11241C] text-xs font-medium border border-[#181B19]/10 transition-colors cursor-pointer"
+                    >
+                      <span>Collapse Process Pipeline</span>
+                      <ChevronUp className="w-3.5 h-3.5 text-[#93512E]" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </div>
-    </section>
+      </section>
 
     {/* SECTION 6: AI CREATIVE TOOLS & PRODUCTION WORKFLOW */}
     <section id="tools" className="py-12 lg:py-14 bg-white border-t border-[#181B19]/10">
@@ -110,7 +197,8 @@ export const ProcessAndToolsSections: React.FC = () => (
       </div>
     </section>
   </>
-);
+  );
+};
 
 export const EducationArtisticContactSections: React.FC = () => {
   const [name, setName] = useState('');

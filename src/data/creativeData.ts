@@ -157,36 +157,120 @@ export const PORTFOLIO_NAV_LANDMARKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const EXPERIENCE_ROLES = [
+export interface ExperienceRole {
+  index: string;
+  role: string;
+  organization: string;
+  employmentType?: string;
+  focus: string;
+  hasLogo?: boolean;
+  logoType?: 'shecodesherways';
+  logoUrl?: string;
+  motto?: string;
+  milestone?: {
+    badge: string;
+    title: string;
+    program: string;
+    description: string;
+    highlightNote: string;
+  };
+  highlights: string[];
+  skills?: string[];
+  initiative?: {
+    category: string;
+    title: string;
+    cohortStatus: string;
+    tagline: string;
+    description: string;
+    points: string[];
+  };
+}
+
+export const EXPERIENCE_ROLES: ExperienceRole[] = [
   {
     index: '01',
-    role: 'Founder & Creative Director',
-    organization: 'PETALS Creative Studio',
-    focus: 'Fantasy Storytelling, Illustration & Animation Studio',
-    highlights: [
-      'Direct original interconnected fantasy universes, character lore, children’s illustrated storybooks, and AI-assisted cinematic visual development.',
-      'Defined the signature PETALS Master Painting Style uniting translucent watercolor washes, paper textures, and opaque gouache highlights.',
-    ],
-  },
-  {
-    index: '02',
     role: 'Illustrator & Visual Artist',
     organization: 'petals.illustrations',
+    employmentType: 'Independent Practice',
     focus: 'Personal Artist Brand & Botanical Sketchbook Practice',
     highlights: [
       'Self-taught artist crafting botanical and floral watercolors, hand-drawn character studies, and expressive watercolor-gouache explorations.',
       'Translate traditional hand-painted warmth and composition into cohesive digital illustration and storybook publishing workflows.',
     ],
+    skills: [
+      'Botanical Watercolor',
+      'Character Studies',
+      'Traditional Sketching',
+      'Color Theory',
+      'Storybook Illustration',
+    ],
   },
   {
-    index: '03',
+    index: '02',
     role: 'Generative AI Creative Specialist & Producer',
     organization: 'Visual Development & Rapid AI Prototyping',
+    employmentType: 'Creative Production',
     focus: 'End-to-End AI Visual Pipelines & Publishing Concepts',
     highlights: [
       'Build 8-stage creative workflows across prompt engineering, character consistency sheets, children’s book page layouts, and AI video motion tests.',
       'Prototype and deploy interactive AI creative concepts using Google AI Studio and Gemini.',
     ],
+    skills: [
+      'Prompt Engineering',
+      'Character Consistency',
+      'AI Video Production',
+      'Google AI Studio',
+      'Visual Pipelines',
+    ],
+  },
+  {
+    index: '03',
+    role: 'Founder & UX Designer | SheCodesHerWays',
+    organization: 'SheCodesHerWays',
+    employmentType: 'Part-time',
+    focus: 'UX/UI Design, Visual Identity & Women Empowerment Initiatives',
+    hasLogo: true,
+    logoType: 'shecodesherways',
+    logoUrl: '/src/assets/images/shecodesherways_logo.png',
+    motto: 'Build Your Path · Lead Your Way · Leave Your Mark',
+    milestone: {
+      badge: 'Google for Startups · 2025',
+      title: 'Google for Startups – Prompt to Prototype',
+      program: 'Google for Startups: Startup School – Prompt to Prototype',
+      description:
+        'Selected for the Google for Startups: Startup School – Prompt to Prototype program (2025), gaining valuable exposure to AI-powered innovation, rapid prototyping, and startup development.',
+      highlightNote: 'A proud milestone in the journey of SheCodesHerWays.',
+    },
+    highlights: [
+      'Designed user-friendly interfaces and digital experiences.',
+      'Created logos, posters, banners, and promotional graphics.',
+      'Developed visual identity and branding materials.',
+      'Designed digital creatives for social media and community initiatives.',
+      'Applied UX principles, typography, colour theory, and visual composition.',
+    ],
+    skills: [
+      'UX Design',
+      'Graphic Design',
+      'Logo Design',
+      'Poster Design',
+      'Branding',
+      'Visual Communication',
+    ],
+    initiative: {
+      category: 'Women Empowerment Program',
+      title: 'Sangini Udaan : EmpowerFly',
+      cohortStatus: 'Cohort 1 — Launching Soon',
+      tagline: '“Empower Her to Fly Beyond Limits.”',
+      description:
+        'A supportive, women-led empowerment journey designed to help you rise with confidence and fly beyond limits.',
+      points: [
+        'Skill-building across tech, creativity, business, and leadership',
+        'Mentorship and guided support from industry experts',
+        'A supportive, inclusive women-led community',
+        'AI-powered learning assistance to guide your journey',
+        'A clear path from confusion to confidence and independence',
+      ],
+    },
   },
 ];
 
